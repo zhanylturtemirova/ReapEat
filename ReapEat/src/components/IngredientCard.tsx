@@ -34,16 +34,49 @@ export const GHOST_SLOT_HEIGHT =
  * It only guards against a nonsense value.
  */
 export const CARD_FONT_SCALE_CAP = 3.2;
+/** Optional lines that make a card taller. A grid budgets for them only when a card shows one. */
+export interface CardExtras {
+  /** At least one card shows the italic "Sample" line. */
+  sample: boolean;
+  /** At least one card shows a second pill line ("Date has passed"). */
+  note: boolean;
+}
+
+/** The worst case: both optional lines are budgeted. Used when nothing else is known. */
+export const WORST_CASE_EXTRAS: CardExtras = { sample: true, note: true };
+
+/** Which optional lines does this list of cards need? One answer for the whole grid. */
+export function cardExtrasFor(items: Ingredient[], now: Date): CardExtras {
+  return {
+    sample: items.some(i => i.isSample),
+    note: items.some(i => isPastDate(i, now)),
+  };
+}
+
+/** Card border and padding (points). The near-date border is wider; its padding gives it back. */
+export const CARD_BORDER = 1;
+export const CARD_BORDER_NEAR = 2;
+export const CARD_PADDING = 10;
+
 /**
- * Fixed card height (border 2 + padding 20 + gap 8 = 30 that does not scale, plus text that
- * does): name, quantity and "Sample" line about 54 pt and the date pill with its note line
- * about 43 pt at scale 1, rounded up to 100. The stacked layout (very large text) adds the
- * 44 pt picture and a 4 pt gap above the text. Every card has this height whatever its name
- * length, so a row stays level and a short name never shrinks its card.
+ * Fixed card height, one value for every card in a grid. Fixed part: border 2 + padding 20 +
+ * gap 8 = 30 that does not scale. Text that does scale (measured at scale 1): name and quantity
+ * 40 pt, the "Sample" line 14 pt (only when a card shows it), the date pill 28 pt, its second
+ * line 15 pt (only when a card shows a passed date), plus 3 pt of slack. The picture is 44 pt.
+ * Beside the text the top block is at least the picture; in the stacked layout (very large
+ * text) the picture and a 4 pt gap sit above the text. With both optional lines the result
+ * is the earlier worst-case budget (130 pt, stacked 178 pt at scale 1).
  */
-export function cardHeight(fontScale: number, stacked: boolean): number {
+export function cardHeight(
+  fontScale: number,
+  stacked: boolean,
+  extras: CardExtras = WORST_CASE_EXTRAS,
+): number {
   const s = Math.min(Math.max(fontScale, 1), CARD_FONT_SCALE_CAP);
-  return Math.ceil(30 + (stacked ? 48 : 0) + 100 * s);
+  const text = (40 + (extras.sample ? 14 : 0)) * s;
+  const top = stacked ? 48 + text : Math.max(44, text);
+  const pill = (28 + (extras.note ? 15 : 0)) * s;
+  return Math.ceil(30 + top + pill + 3 * s);
 }
 interface Props {
   ingredient: Ingredient;
@@ -52,6 +85,11 @@ interface Props {
   reserveGhostSlot: boolean;
   /** Saved lots only: makes the card a button that opens S05. Sample cards never get it. */
   onPress?: (ingredient: Ingredient) => void;
+  /**
+   * Optional lines the whole grid needs, so every card gets the same height. A card rendered
+   * alone budgets only for what it shows itself.
+   */
+  extras?: CardExtras;
 }
 
 const makeStyles = (t: ThemeTokens) =>
@@ -67,16 +105,21 @@ const makeStyles = (t: ThemeTokens) =>
     card: {
       backgroundColor: t.cardSurface,
       borderColor: t.cardBorder,
-      borderWidth: 1,
+      borderWidth: CARD_BORDER,
       borderRadius: 18,
-      padding: 10,
+      padding: CARD_PADDING,
       justifyContent: 'space-between',
       shadowColor: t.cardShadow,
       shadowOpacity: 1,
       shadowRadius: 6,
       shadowOffset: { width: 0, height: 2 },
     },
-    cardNear: { borderColor: t.datePillNearBackground, borderWidth: 2 },
+    // The wider border takes its extra width out of the padding, so text sits at the same offset.
+    cardNear: {
+      borderColor: t.datePillNearBackground,
+      borderWidth: CARD_BORDER_NEAR,
+      padding: CARD_PADDING - (CARD_BORDER_NEAR - CARD_BORDER),
+    },
     top: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
     topStacked: { flexDirection: 'column', alignItems: 'flex-start' },
     pic: { marginRight: 8 },
@@ -104,13 +147,18 @@ export default function IngredientCard({
   now,
   reserveGhostSlot,
   onPress,
+  extras,
 }: Props) {
   const { tokens } = useTheme();
   const styles = useMemo(() => makeStyles(tokens), [tokens]);
   const stacked = useWindowDimensions().fontScale >= 1.35;
-  const height = cardHeight(PixelRatio.getFontScale(), stacked);
   const near = isNearDate(ingredient, now);
   const past = isPastDate(ingredient, now);
+  const height = cardHeight(
+    PixelRatio.getFontScale(),
+    stacked,
+    extras ?? { sample: !!ingredient.isSample, note: past },
+  );
   const label = dateLabel(ingredient);
   const quantity = formatQuantity(ingredient.quantity, ingredient.unit);
   const spoken = [

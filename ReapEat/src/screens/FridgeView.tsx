@@ -19,7 +19,7 @@ import { ThemeTokens } from '../theme/tokens';
 import { HEADING_MAX_SCALE, serifFamily } from '../theme/typography';
 import FridgeHeaderControls from '../components/FridgeHeaderControls';
 import Ghost from '../components/Ghost';
-import IngredientCard from '../components/IngredientCard';
+import IngredientCard, { cardExtrasFor } from '../components/IngredientCard';
 import KitchenHeader from '../components/KitchenHeader';
 import PillButton from '../components/PillButton';
 import { icons } from '../assets/reference';
@@ -137,6 +137,8 @@ export default function FridgeView({
   // Very large text: one column so names, quantities and dates never truncate.
   const columns = fontScale >= 1.35 ? 1 : 2;
   const rows = useMemo(() => chunk(items, columns), [items, columns]);
+  // One height for every card: budget the optional lines only if some card shows them.
+  const extras = useMemo(() => cardExtrasFor(items, now), [items, now]);
   const sample = mode === 'sample';
   const [sampleAddNote, setSampleAddNote] = useState(false);
   const handleAdd = () => {
@@ -276,6 +278,7 @@ export default function FridgeView({
                         ingredient={item}
                         now={now}
                         reserveGhostSlot={rowHasGhost}
+                        extras={extras}
                         onPress={
                           sample || item.isSample ? undefined : onOpenItem
                         }

@@ -148,7 +148,10 @@ describe('Fridge card', () => {
         reserveGhostSlot={false}
       />,
     );
-    expect(cardStyle('Milk').height).toBe(cardHeight(1.3, false));
+    // Milk shows no "Sample" line and no passed-date note, so only the base budget applies.
+    expect(cardStyle('Milk').height).toBe(
+      cardHeight(1.3, false, { sample: false, note: false }),
+    );
   });
 });
 
@@ -280,6 +283,8 @@ describe('Fridge grid', () => {
     wrap(<FridgeView {...props} items={items} />);
     const heights = items.map(i => cardStyle(i.id).height);
     expect(new Set(heights).size).toBe(1);
-    expect(heights[0]).toBe(cardHeight(scale, true));
+    expect(heights[0]).toBe(
+      cardHeight(scale, true, { sample: false, note: false }),
+    );
   });
 });

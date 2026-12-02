@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { StatusBar } from 'react-native';
 import {
   DefaultTheme,
   NavigationContainer,
@@ -39,7 +38,6 @@ export default function RootNavigator() {
   );
   return (
     <NavigationContainer theme={navTheme}>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
       <Tab.Navigator
         initialRouteName="Fridge"
         tabBar={renderTabBar}
