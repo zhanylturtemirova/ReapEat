@@ -1,0 +1,168 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "0.1 Initialise React Native TypeScript project and pin all dependencies": [
+      {
+        "executionId": "26b8967c-369a-4ab8-8ca3-1c743582d48f",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794132679287
+      },
+      {
+        "executionId": "26b8967c-369a-4ab8-8ca3-1c743582d48f",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794157845941
+      }
+    ],
+    "0.2 Configure free-provisioning signing and install hello-world build on both devices": [
+      {
+        "executionId": "26b8967c-369a-4ab8-8ca3-1c743582d48f",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794157853099
+      },
+      {
+        "executionId": "26b8967c-369a-4ab8-8ca3-1c743582d48f",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794158008442
+      },
+      {
+        "executionId": "d9301d4e-bef6-4438-ab1f-7eb111371da6",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1795123656943
+      }
+    ],
+    "0.3 Create 7-day re-sign procedure document": [
+      {
+        "executionId": "26b8967c-369a-4ab8-8ca3-1c743582d48f",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794157853350
+      },
+      {
+        "executionId": "26b8967c-369a-4ab8-8ca3-1c743582d48f",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794158008652
+      }
+    ],
+    "0.4 Feasibility check — Vision framework OCR on a real product photo": [
+      {
+        "executionId": "26b8967c-369a-4ab8-8ca3-1c743582d48f",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794158016686
+      },
+      {
+        "executionId": "26b8967c-369a-4ab8-8ca3-1c743582d48f",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794161773035
+      },
+      {
+        "executionId": "3594fc14-8e8b-44d7-b02c-e08289ea797d",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794573818629
+      },
+      {
+        "executionId": "d9301d4e-bef6-4438-ab1f-7eb111371da6",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1795123656888
+      }
+    ],
+    "0.5 Feasibility check — TheMealDB API query with a real ingredient": [
+      {
+        "executionId": "26b8967c-369a-4ab8-8ca3-1c743582d48f",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794158016939
+      },
+      {
+        "executionId": "26b8967c-369a-4ab8-8ca3-1c743582d48f",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794161765882
+      }
+    ],
+    "0. Scaffold project and verify device builds": [
+      {
+        "executionId": "26b8967c-369a-4ab8-8ca3-1c743582d48f",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794161773085
+      },
+      {
+        "executionId": "d9301d4e-bef6-4438-ab1f-7eb111371da6",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1795123656995
+      }
+    ],
+    "2.1 Define TypeScript interfaces for all data models": [
+      {
+        "executionId": "3594fc14-8e8b-44d7-b02c-e08289ea797d",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794560851142
+      },
+      {
+        "executionId": "3594fc14-8e8b-44d7-b02c-e08289ea797d",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794561208500
+      }
+    ],
+    "2.2 Implement SQLite schema and migrations": [
+      {
+        "executionId": "3594fc14-8e8b-44d7-b02c-e08289ea797d",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794561216414
+      },
+      {
+        "executionId": "3594fc14-8e8b-44d7-b02c-e08289ea797d",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794586125420
+      }
+    ],
+    "3.1 Implement UserPreferencesStore using AsyncStorage": [
+      {
+        "executionId": "3594fc14-8e8b-44d7-b02c-e08289ea797d",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794561216826
+      },
+      {
+        "executionId": "3594fc14-8e8b-44d7-b02c-e08289ea797d",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794586127023
+      }
+    ],
+    "4.1 Implement ThemeEngine React Context with Day/Night design tokens": [
+      {
+        "executionId": "3594fc14-8e8b-44d7-b02c-e08289ea797d",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794561217230
+      },
+      {
+        "executionId": "3594fc14-8e8b-44d7-b02c-e08289ea797d",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794586127674
+      }
+    ],
+    "2.3 Implement InventoryService (CRUD + atomic deduction)": [
+      {
+        "executionId": "3594fc14-8e8b-44d7-b02c-e08289ea797d",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794586126224
+      }
+    ],
+    "2. Data layer — SQLite schema and InventoryService": [
+      {
+        "executionId": "3594fc14-8e8b-44d7-b02c-e08289ea797d",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794586126268
+      }
+    ],
+    "3. UserPreferences storage": [
+      {
+        "executionId": "3594fc14-8e8b-44d7-b02c-e08289ea797d",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794586127074
+      }
+    ],
+    "4. ThemeEngine": [
+      {
+        "executionId": "3594fc14-8e8b-44d7-b02c-e08289ea797d",
+        "chatSessionId": "sess_e6a20939-810a-4393-96a2-53a27e7bd635",
+        "timestamp": 1794586127715
+      }
+    ]
+  }
+}

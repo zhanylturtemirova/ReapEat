@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "TypeScript and ESLint after task",
+      "description": "After a spec task finishes, run tsc and ESLint in ReapEat/ if any TypeScript or TSX file changed since the last passing run. Documentation-only tasks are skipped.",
+      "trigger": "PostTaskExecution",
+      "action": {
+        "type": "command",
+        "command": "sh .kiro/hooks/scripts/check-typescript.sh"
+      },
+      "timeout": 300
+    }
+  ]
+}

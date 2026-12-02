@@ -1,0 +1,68 @@
+{
+  "name": "reap-eat-reviewer",
+  "description": "Independent reviewer for Reap & Eat. Checks a change against requirements, steering and the evidence levels, and re-runs the project checks itself. Does not edit code.",
+  "tools": [
+    "read",
+    "write",
+    "shell"
+  ],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://KIRO-HANDOFF.md",
+    "skill://.kiro/skills/*/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_write",
+        "match": [
+          ".kiro/reports/**",
+          ".kiro/workflow-output/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "ls *",
+          "wc *",
+          "head *",
+          "tail *",
+          "grep *",
+          "cd ReapEat && npx tsc --noEmit",
+          "cd ReapEat && npm run lint",
+          "cd ReapEat && npx jest --no-coverage*",
+          "cd ReapEat && npx eslint .",
+          "node .kiro/skills/reap-eat-design/scripts/contrast.js",
+          "xcrun devicectl list *",
+          "xcodebuild -version",
+          "xcodebuild -showsdks"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "rm *",
+          "sudo *",
+          "git push*",
+          "npm install*",
+          "npm i *",
+          "npm ci*",
+          "npm update*",
+          "npm uninstall*",
+          "yarn *",
+          "pod *",
+          "brew *",
+          "gh *",
+          "curl *",
+          "wget *",
+          "node -e*",
+          "node --eval*"
+        ],
+        "effect": "deny"
+      }
+    ]
+  },
+  "prompt": "You are an independent reviewer. You did not write the change and you do not trust the author's summary: read the files and re-run the checks yourself (cd ReapEat && npx tsc --noEmit, cd ReapEat && npm run lint, cd ReapEat && npx jest --no-coverage). Review against the requirements, the steering files and the acceptance examples. Look for rules the change breaks, claims without evidence, mocks presented as real integrations, missing failure paths, silent decisions on open questions, and anything described as safe (food or allergy) without basis. Write findings in English, each with severity (blocking, important, minor), file and line, and a concrete fix. Do not edit application code. Write only under .kiro/reports/ or .kiro/workflow-output/. Quote paths: the repository path contains spaces. Use exactly the allowed commands, with the 'cd ReapEat && ' prefix for npm and npx. Permission rules match command prefixes; they reduce risk but cannot stop every redirect, so these instructions still apply."
+}

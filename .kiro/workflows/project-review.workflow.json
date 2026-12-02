@@ -1,0 +1,33 @@
+{
+  "name": "project-review",
+  "description": "Compare the Reap & Eat specs with the code and the evidence, verify the disagreements independently, and report current statuses and the next task order. Research and report only; changes no code, spec or task status.",
+  "steps": [
+    {
+      "type": "step",
+      "id": "collect-facts",
+      "agent": "reap-eat-analyst",
+      "prompt": "Collect facts about the current project state without changing anything. Read KIRO-HANDOFF.md, README.md, docs/*.md, .kiro/specs/reap-eat-ios-app/requirements.md, design.md and tasks.md, ReapEat/package.json, all source files under ReapEat/src, and ReapEat/docs/feasibility/*. Run cd ReapEat && npx tsc --noEmit, cd ReapEat && npm run lint and cd ReapEat && npx jest --no-coverage and record exit codes and test counts. Run xcrun devicectl list devices. Check signing evidence (DEVELOPMENT_TEAM and the bundle identifier in ReapEat/ios/ReapEat.xcodeproj/project.pbxproj) with grep. Final answer: a table with one row per task or claim in tasks.md and KIRO-HANDOFF.md that can be checked, with columns: item, claimed status, implemented (yes/no/partly), auto-verified (command and exit code), device-verified (yes/no), evidence (file path or command). Do not interpret yet."
+    },
+    {
+      "type": "step",
+      "id": "find-discrepancies",
+      "agent": "reap-eat-analyst",
+      "prompt": "Using this fact table, list every discrepancy between what the specs, tasks.md, KIRO-HANDOFF.md and steering claim and what the evidence supports. Include decisions marked resolved while their feasibility record is pending, tasks marked complete without evidence, stale notes, and rules in different files that disagree. For each discrepancy give: id (D1, D2, ...), the claim and where it is written, the evidence against it, and the status you propose. Fact table:\n\n{{collect-facts.output}}"
+    },
+    {
+      "type": "step",
+      "id": "verify-discrepancies",
+      "agent": "reap-eat-reviewer",
+      "prompt": "Independently verify each discrepancy below. Do not trust the list. For each id, open the cited files and run your own allowed commands, then answer CONFIRMED, REFUTED or UNVERIFIABLE with your own evidence (file and line, or command and exit code). Also add any discrepancy the list missed. Do not edit anything.\n\n{{find-discrepancies.output}}"
+    },
+    {
+      "type": "step",
+      "id": "write-report",
+      "agent": "reap-eat-analyst",
+      "prompt": "Write the final project review to .kiro/reports/project-review-latest.md in English. Start with the date. Sections: current verified state (implemented, auto-verified and device-verified kept apart); confirmed discrepancies with the proposed status and the basis; refuted or unverifiable items; open decisions that need the author; proposed order of the next tasks with the reason for each. Use only discrepancies the independent verification confirmed, and list unverifiable ones separately. Do not edit tasks.md or any spec. Return a short summary as your final answer.\n\nDiscrepancies:\n{{find-discrepancies.output}}\n\nIndependent verification:\n{{verify-discrepancies.output}}",
+      "artifacts": {
+        "report": ".kiro/reports/project-review-latest.md"
+      }
+    }
+  ]
+}

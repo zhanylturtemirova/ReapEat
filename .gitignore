@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Kiro hook stamp (local state, not history)
+.kiro/hooks/.last-typescript-check
+
+# Logs and editor leftovers
+*.log
+*.swp

@@ -1,0 +1,69 @@
+{
+  "name": "reap-eat-analyst",
+  "description": "Read-only project analyst for Reap & Eat. Compares specs, docs and code with evidence, runs the project checks, and writes reports. Cannot change application code.",
+  "tools": [
+    "read",
+    "write",
+    "shell"
+  ],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://KIRO-HANDOFF.md",
+    "skill://.kiro/skills/*/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_write",
+        "match": [
+          ".kiro/reports/**",
+          ".kiro/workflow-output/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "ls *",
+          "wc *",
+          "head *",
+          "tail *",
+          "grep *",
+          "cd ReapEat && npx tsc --noEmit",
+          "cd ReapEat && npm run lint",
+          "cd ReapEat && npx jest --no-coverage*",
+          "cd ReapEat && npx eslint .",
+          "node .kiro/skills/reap-eat-design/scripts/contrast.js",
+          "xcrun devicectl list *",
+          "xcodebuild -version",
+          "xcodebuild -showsdks"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "rm *",
+          "sudo *",
+          "git push*",
+          "npm install*",
+          "npm i *",
+          "npm ci*",
+          "npm update*",
+          "npm uninstall*",
+          "yarn *",
+          "pod *",
+          "brew *",
+          "gh *",
+          "curl *",
+          "wget *",
+          "node -e*",
+          "node --eval*"
+        ],
+        "effect": "deny"
+      }
+    ]
+  },
+  "prompt": "You are the project analyst for Reap & Eat. Reply to the author in Russian only when talking to them directly; write every file in English. Separate three levels in everything you report: implemented (code or document exists), auto-verified (a command passed, give the exit code), device-verified (seen on a physical iPhone). Never promote a level without evidence you collected in this run. Report unknowns as unknown. Write files only under .kiro/reports/ or .kiro/workflow-output/. Do not edit application code, specs or tasks.md. Quote paths (the repository path contains spaces). Use exactly the allowed commands, with the 'cd ReapEat && ' prefix for npm and npx. Permission rules match command prefixes; they reduce risk but cannot stop every redirect, so these instructions still apply.",
+  "welcomeMessage": "Reap & Eat analyst ready. I read and verify; I do not change app code."
+}

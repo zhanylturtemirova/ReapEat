@@ -1,0 +1,73 @@
+{
+  "name": "feature-delivery",
+  "description": "Deliver one bounded Reap & Eat feature: read its requirements, plan (author approves), implement, independent review, checks, and a capped fix loop. Pauses for the author at the plan, and when the loop reaches its limit. Stops early if the review is APPROVED or BLOCKED.",
+  "inputs": {
+    "feature": "prompt"
+  },
+  "steps": [
+    {
+      "type": "step",
+      "id": "plan",
+      "agent": "reap-eat-analyst",
+      "prompt": "Feature requested: {{feature}}\n\nRead the requirements, design and tasks in .kiro/specs/reap-eat-ios-app/ that apply to this feature, the steering files and KIRO-HANDOFF.md. First reset the loop state: write {\"verdict\":\"PENDING\",\"round\":0} to .kiro/workflow-output/review-status.json and write the text 'round: 0. No findings yet.' to .kiro/workflow-output/review-findings.md (overwrite both). Then produce a bounded plan: the requirement and acceptance IDs it covers, the exact files to create or change, the tests to write, what is explicitly out of scope, risks, and any open decision the feature depends on (cite where it is open). Do not decide open questions yourself. Present the plan to the author with send_message severity warning and ask them to approve or amend it. Do nothing else until they answer. After approval finish with send_message severity success and make the approved plan your final answer."
+    },
+    {
+      "type": "repeat",
+      "id": "build-and-review",
+      "maxIterations": 3,
+      "onMaxIterations": "pause",
+      "stopCondition": {
+        "fileCheck": {
+          "path": ".kiro/workflow-output/review-status.json",
+          "jsonPath": "verdict",
+          "value": [
+            "APPROVED",
+            "BLOCKED"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "type": "step",
+          "id": "implement",
+          "agent": "reap-eat-builder",
+          "prompt": "Implement the approved plan below, with tests. If .kiro/workflow-output/review-findings.md lists findings, fix every blocking and important one first. Stay inside the plan. If the plan needs a new dependency, a change to package.json, Info.plist, the Podfile or the deployment target, a paid service or a publication step, stop and ask the author with send_message severity warning. Run cd ReapEat && npx tsc --noEmit, cd ReapEat && npm run lint and cd ReapEat && npx jest --no-coverage. Write your final answer (changed files and the three exit codes) to .kiro/workflow-output/implementation.md and return it too.\n\nApproved plan:\n{{plan.output}}"
+        },
+        {
+          "type": "parallel",
+          "id": "independent-review",
+          "joinPolicy": "allSettled",
+          "branches": [
+            {
+              "type": "step",
+              "id": "review-behaviour",
+              "agent": "semantic_reviewer",
+              "prompt": "Review the behaviour of the code changed for this feature in the Reap & Eat app under ReapEat/. The folder has no usable git diff, so review the files directly. Start from this implementation summary and the approved plan. Focus on logic errors, missing failure paths, double submit and data loss. Do not edit files.\n\nImplementation summary:\n{{implement.output}}\n\nApproved plan:\n{{plan.output}}"
+            },
+            {
+              "type": "step",
+              "id": "review-rules",
+              "agent": "reap-eat-reviewer",
+              "prompt": "Review the feature against the approved plan, the requirements it cites, the steering files and the acceptance examples. Re-run cd ReapEat && npx tsc --noEmit, cd ReapEat && npm run lint and cd ReapEat && npx jest --no-coverage yourself. Check that nothing is called device-verified without a device, that no mock stands in for a required integration, and that no open decision was settled silently. Give findings with severity blocking, important or minor.\n\nApproved plan:\n{{plan.output}}"
+            }
+          ]
+        },
+        {
+          "type": "step",
+          "id": "decide",
+          "agent": "reap-eat-analyst",
+          "prompt": "Merge the two reviews into one decision. Write .kiro/workflow-output/review-findings.md with every blocking and important finding, its file, the fix, and a line 'round: N'. Then write .kiro/workflow-output/review-status.json as {\"verdict\":\"APPROVED\",\"round\":N} only if there are no blocking findings, the three project checks exit 0 in the reviewer's run, and the changed code has tests. Write {\"verdict\":\"BLOCKED\",\"round\":N} if the work cannot continue without the author (an open decision, a forbidden action, a failing environment). Otherwise write {\"verdict\":\"CHANGES_REQUESTED\",\"round\":N}. Always write the file, even when something failed. Return the findings list as your final answer.\n\nBehaviour review:\n{{review-behaviour.output}}\n\nRules review:\n{{review-rules.output}}"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "id": "final-report",
+      "agent": "reap-eat-analyst",
+      "prompt": "Write .kiro/reports/feature-delivery-latest.md in English for the feature: {{feature}}. Use the reap-eat-qa report template. Read .kiro/workflow-output/implementation.md, review-findings.md and review-status.json. Keep implemented, auto-verified and device-verified apart. Include the plan, the changed files, exit codes from your own run of cd ReapEat && npx tsc --noEmit, cd ReapEat && npm run lint and cd ReapEat && npx jest --no-coverage, the review findings and how each was resolved, the final verdict from review-status.json, and the unverified conditions. Say clearly if the verdict is not APPROVED (CHANGES_REQUESTED means the loop reached its limit; BLOCKED means the author must decide). Do not edit application code.\n\nPlan:\n{{plan.output}}",
+      "artifacts": {
+        "report": ".kiro/reports/feature-delivery-latest.md"
+      }
+    }
+  ]
+}
