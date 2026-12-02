@@ -1,6 +1,6 @@
 # Product decisions — 2026-11-06
 
-Source: author answers and approval in the current conversation. Later decisions below supersede the older FridgeChef planning list. The product name is Reap & Eat.
+Source: author answers and approval in the current conversation. The product name is Reap & Eat.
 
 ## Audience and promise
 

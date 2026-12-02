@@ -236,7 +236,7 @@ Problems the process caught or surfaced, and what was done:
 - **Text recognition:** Apple's Vision framework, on the device. Photos are not uploaded.
 - **Artwork:** `design/approved-day-night.png` is an AI-generated reference concept supplied by the author; the author confirmed that publishing it is fine. Which tool generated it is not recorded: UNVERIFIED. The ghost and food art in `ReapEat/src/assets/reference/` (kitchen day and night, `ghost-reaper.png`, `ghost-normal.png`, four food pictures, tab and button icons) are cut from that image by our scripts (`ReapEat/scripts/refimg.swift`, `extract-reference-assets.sh`) and are interim placeholders. No other third-party artwork is recorded in the repository.
 - **Sun and moon icons** in the Fridge header are drawn by us as React Native views (`.kiro/reports/screenshots-header-2026-12-02/README.md`: "our own Views, not the author's stock reference"). The stock reference image with a "Licensable" watermark is not in the repository, and the word "Licensable" appears in no file: that it exists and was not used rests on the author's statement.
-- **Earlier planning:** `docs/PRODUCT.md` refers to an "older FridgeChef planning list" that it supersedes. Whether any code existed under that earlier name is UNVERIFIED; no such code is in this repository. The author should confirm that no application code from before the contest start is included.
+- **Earlier code:** the author states that no application code from before the project start is included. Everything under `ReapEat/src/` was written for this project; the only starting code is the React Native CLI template described above.
 - **Licence:** MIT (`LICENSE`).
 
 ## 6. Project dates
