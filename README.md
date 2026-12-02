@@ -17,9 +17,14 @@ This is a work in progress built for a Kiro contest. It runs on an iOS simulator
 <em>iOS simulator (iPhone 17, iOS 26.5), Debug build, one Milk lot in the real SQLite database. Not a phone. Source: <code>.kiro/reports/screenshots-header-2026-12-02/</code>.</em>
 </p>
 
+## Built with
+
+- **[Kiro](https://kiro.dev) desktop app (the Kiro IDE)**, used for the whole project. Kiro features used: specs (requirements, design, tasks), steering files, agent skills, three custom agents with sub-agent delegation, two workflow recipes (authored, not yet run through the Kiro runtime) and one hook. How each was used, where the files are and what could not be verified: [KIRO-USAGE.md](KIRO-USAGE.md).
+- React Native 0.88 and TypeScript, SQLite and AsyncStorage on the phone, Apple Vision for text recognition, [TheMealDB](https://www.themealdb.com) for recipes.
+
 ## Status and evidence
 
-Checks run from `ReapEat/` on 2026-12-02 for this README: `npx tsc --noEmit` exit 0, `npm run lint` exit 0, `npx jest --no-coverage` 1106 tests in 59 suites pass.
+Checks run from `ReapEat/` on 2026-12-02 for this README (re-run after the latest changes): `npx tsc --noEmit` exit 0, `npm run lint` exit 0, `npx jest --no-coverage` 1123 tests in 60 suites pass.
 
 Verification levels used in this repository:
 
@@ -55,7 +60,7 @@ Installing on a physical iPhone with a free Apple ID gives a profile that expire
 - **Recipe detail** with the source link and the recipe's own measures and steps.
 - **Saved recipes**, stored in SQLite. The match against your products is recomputed each time you open one.
 - **Cooking steps** and **usage confirmation:** quantities are deducted in one transaction, and confirming the same session twice is refused.
-- **Light and dark themes,** switched with a header button.
+- **Light and dark themes,** switched with a sun / moon button in the Fridge header. One switch in "Allergens and settings" returns to following the iPhone's light or dark setting.
 - **Allergens and settings:** the 14 EU allergens plus one custom entry, and a pantry-staples rule.
 - **Ghost "costume off" animation** after cooking, with a still fallback when Reduce Motion is on (the fallback is tested in Jest only).
 
@@ -120,7 +125,7 @@ The simulator has no camera. In a Debug build on the simulator, a development-on
 - `.kiro/steering/` holds five steering files (product, tech, structure, design, recipe rules). `.kiro/skills/` holds four skills (mobile, recipes, design, QA). `.kiro/agents/` holds three custom agents (analyst, builder, reviewer). `.kiro/workflows/` holds two workflows (project review, feature delivery); they have not been run through the Kiro runtime. `.kiro/hooks/` holds one hook that runs the type check and lint after a spec task.
 - Work is reported by evidence level: implemented, auto-verified, simulator, author-reported on the device. A result is never reported at a higher level than it actually reached.
 
-Development was done by agents driven from Kiro under the author's direction. The author tested on her own phone.
+Development was done by agents driven from Kiro under the author's direction. A fuller account is in [KIRO-USAGE.md](KIRO-USAGE.md). The author tested on her own phone.
 
 The best entry point for the current state is [KIRO-HANDOFF.md](KIRO-HANDOFF.md). Screenshots and review reports are in [.kiro/reports/](.kiro/reports/). Read a folder's README before quoting its screenshots as evidence.
 
@@ -135,6 +140,7 @@ docs/            product decisions, screens, design, acceptance examples
 design/          approved visual reference
 .kiro/           spec, steering, skills, agents, workflows, hook, reports
 KIRO-HANDOFF.md  current state, decisions, next steps
+KIRO-USAGE.md    how Kiro was used and what could not be verified
 ```
 
 Documentation index:
@@ -144,6 +150,7 @@ Documentation index:
 - [docs/DESIGN.md](docs/DESIGN.md)
 - [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)
 - [requirements](.kiro/specs/reap-eat-ios-app/requirements.md), [design](.kiro/specs/reap-eat-ios-app/design.md), [tasks](.kiro/specs/reap-eat-ios-app/tasks.md)
+- [KIRO-USAGE.md](KIRO-USAGE.md) (how Kiro was used, with what is unverified)
 - [KIRO-HANDOFF.md](KIRO-HANDOFF.md)
 - [ReapEat/docs/feasibility/](ReapEat/docs/feasibility/) (TheMealDB and text-recognition results)
 

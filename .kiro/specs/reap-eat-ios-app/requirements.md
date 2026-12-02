@@ -338,6 +338,7 @@ These extend the decisions above. They were written in the spec update of 2026-1
 3. WHEN the user opens a saved Recipe on S11, THE App SHALL recompute the ingredient match against the current Inventory and display the updated matching state.
 4. WHEN the user unsaves a Recipe on S11, THE App SHALL remove it from the Saved_Recipes collection.
 5. IF the Saved_Recipes collection is empty, THEN THE App SHALL display an empty-state message on S11.
+> **Implementation note 2026-12-02.** Built and verified at Jest and on the simulator with real SQLite (`SavedRecipesService`, `SavedRecipesScreen`, `.kiro/reports/screenshots-saved-2026-12-02/`). Criterion 2 is met without cooking time (no time in this version, author decision 2026-11-26). Criterion 4 is a "Remove" button with a confirmation. Criterion 1 offline behaviour is proven in Jest only (the simulator Mac had a network). Not checked: the phone, VoiceOver, the largest text sizes.
 
 ---
 
@@ -368,7 +369,7 @@ These extend the decisions above. They were written in the spec update of 2026-1
 7. THE App SHALL comply with WCAG 2.1 AA contrast ratios for all text and interactive controls in both themes.
 
 *Note: Full WCAG compliance requires manual testing with assistive technologies and expert accessibility review.*
-> **Implementation note 2026-12-02 (criterion 1).** The first Settings version exists and its appearance control applies at once. Light, Dark or System; System is the default and follows the iPhone. No in-app switch existed before. Contrast of the newer warning, notice and placeholder colours and 3:1 non-text contrast are not measured (Q17).
+> **Implementation note 2026-12-02 (criterion 1, updated after commit 70e2784).** Criterion 1 is met in a different shape than written. The choice is no longer a Light / Dark / System control inside Settings. The Fridge header has a sun / moon toggle (icons drawn by us) that sets Light or Dark by hand and applies at once. Settings ("Allergens and settings") holds one switch, "Follow my iPhone's light or dark setting": on means System (the default, follows the iPhone), off keeps the mode that is showing. Tapping the header toggle turns the switch off. The three stored values are still `light`, `dark` and `system`. Evidence: Jest and simulator (`screenshots-header-2026-12-02`, toggle via a temporary driver, no real tap). Not checked: the phone, VoiceOver, the legibility of the toggle over the art on a phone. Contrast of the newer warning, notice and placeholder colours and 3:1 non-text contrast are not measured (Q17).
 
 ---
 
@@ -397,7 +398,7 @@ These extend the decisions above. They were written in the spec update of 2026-1
 4. THE App SHALL display a plain-language explanation of local data storage on S12, confirming that no data is sent to a remote server.
 5. THE App SHALL display a Pantry_Rule toggle on S12 labelled "Assume basic pantry staples (oil, salt, pepper)" with default state ON.
 6. THE App SHALL display the unknown-composition inclusion policy on S12 as: "Show recipes with incomplete allergen info (marked with a warning)".
-> **Implementation note 2026-12-02.** The first Settings version (`SettingsScreen`, opened by a text button "Settings" in the Fridge header) covers criteria 1 to 5 and 7 in part: allergens as 14 EU toggles plus one custom field (lower-case keys in `allergyFilter`), appearance, the pantry toggle (default on, staples listed from `PANTRY_STAPLE_NAMES`), an "About your data" text, and two always-visible honesty texts ("never says a recipe is allergy-safe"; "TheMealDB ... provides no allergen data, so this filter cannot remove any recipe yet"). NOT built: criterion 6 (the composition-policy row), the ghost beside the version, a real settings icon, the time and servings defaults (deferred). Verified in Jest and on the simulator only.
+> **Implementation note 2026-12-02 (updated after commit 70e2784).** The first Settings version (`SettingsScreen`, titled "Allergens and settings", opened by the "Allergens" pill in the Fridge header at the allergens section; the earlier text button "Settings" was replaced) covers criteria 1 to 5 and 7 in part. Criterion 3 is met by the switch "Follow my iPhone's light or dark setting" plus the sun / moon toggle in the Fridge header instead of a three-way control. Built: allergens as 14 EU toggles plus one custom field (lower-case keys in `allergyFilter`), the appearance switch, the pantry toggle (default on, staples listed from `PANTRY_STAPLE_NAMES`), an "About your data" text, and two always-visible honesty texts ("never says a recipe is allergy-safe"; "TheMealDB ... provides no allergen data, so this filter cannot remove any recipe yet"). NOT built: criterion 6 (the composition-policy row), the ghost beside the version, a real settings icon, the time and servings defaults (deferred). Verified in Jest and on the simulator only.
 
 ---
 
@@ -628,7 +629,7 @@ Each requirement ends with the Evidence_Level it can reach. Checks marked "Physi
 
 ## New Open Questions and UNKNOWN Items (2026-11-22)
 
-UNKNOWN means nobody has checked. Nothing below may be filled in from memory. Table updated 2026-12-02 (previous 2026-11-30): Q1, Q3, Q12, Q14, Q15, Q17 to Q21 changed; Q24 to Q28 added.
+UNKNOWN means nobody has checked. Nothing below may be filled in from memory. Table updated 2026-12-02 (previous 2026-11-30): Q1, Q3, Q12, Q14, Q15, Q17 to Q21 changed; Q24 to Q28 added. Later the same day: Q25 and Q27 changed (header art cropped) and Q29 added (status bar text colour).
 
 | ID | Item | Status | Needed before |
 | --- | --- | --- | --- |
@@ -656,7 +657,8 @@ UNKNOWN means nobody has checked. Nothing below may be filled in from memory. Ta
 | Q22 | React Native or Expo | No written comparison existed when B8 was made. Expo's own documentation says Expo Go can use only the libraries in the Expo SDK or libraries without custom native code. This app has a custom Swift module, `react-native-sqlite-storage` and `react-native-vision-camera`, so Expo Go cannot run it. Whether an Expo development build or prebuild would suit the project was not evaluated | Author, if the stack is reopened |
 | Q23 | A "From library" photo source (task 9.1 mentions it) | Not built; it needs an image-picker dependency, which needs the author's approval | Author decision |
 | Q24 | The phone's own recognition output (raw lines, accuracy, speed, photo quality) | NOT CAPTURED. The author reports that the scan works (AUTHOR-REPORTED, 2026-12-01). 7 camera originals were copied from the app container with her consent and recognised on the Mac. A capture of the on-device lines is needed to call any recognition result device-verified | Task 0.4, 37.3 |
-| Q25 | Final art: normal-pose ghost, food pictures, a settings icon, a celebration pose | OPEN. All art is interim, cut from the approved reference. The Fridge header art is stretched under the status bar (Q27) | Before any release |
+| Q25 | Final art: normal-pose ghost, food pictures, a settings icon, a celebration pose | OPEN. All art is interim, cut from the approved reference. The Fridge header art is now cropped, not stretched (Q27) | Before any release |
 | Q26 | Free-account re-sign every 7 days | The profile (Xcode Managed Profile) is valid until 2026-12-07. After that the installed app stops opening until it is re-signed with the phone connected (`ReapEat/docs/RESIGN.md`) | Every 7 days |
-| Q27 | Visual difference from the approved reference: the header art is stretched in the strip under the status bar | OPEN, unfixed (listed in the sync brief of 2026-12-02); no screenshot in this record | Before the design is called finished |
+| Q27 | Visual difference from the approved reference: the header art was stretched in the strip under the status bar | CHANGED 2026-12-02 (commit 70e2784): the art is cropped to its own aspect ratio, anchored bottom and 70% across, so the baked top band falls outside the box (`kitchenHeaderLayout.ts`, `KitchenHeader.tsx`). Simulator shots in `.kiro/reports/screenshots-polish-2026-12-02/` show no smeared band. Not compared with the approved reference side by side by the author; not seen on a phone. Leave open until the author accepts it | Before the design is called finished |
 | Q28 | Whether a build can run on the phone without Metro (Release build) and whether Debug over Wi-Fi is reliable | A Debug build loads JS from Metro on the Mac over the same Wi-Fi (author-reported). A Release build was never made | Before the phone is used away from the Mac |
+| Q29 | The status bar text colour does not follow the app theme in the simulator | OPEN, cause not found. In `.kiro/reports/screenshots-polish-2026-12-02/` the clock stayed dark text in mixed light / dark cases; `StatusBar barStyle`, `StatusBar.setHidden` and `UIViewControllerBasedStatusBarAppearance` YES and NO (clean rebuilds) changed nothing in six attempts. `StatusBarScrim` keeps the clock legible regardless. Not checked on a phone; it may behave differently there | Before the design is called finished |

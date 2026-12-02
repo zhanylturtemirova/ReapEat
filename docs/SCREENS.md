@@ -21,7 +21,7 @@ Welcome -> Sample fridge OR Add photo -> Review draft -> Fridge -> Cook preferen
 | S09 | Cooking | Large readable step, step number, next/back, finish | Resume within session; long text; no mandatory animation |
 | S10 | Confirm usage | Editable amounts to deduct; explicit confirm; keep inventory unchanged alternative | Partial use; insufficient stock after changes; repeat confirm must not double-deduct |
 | S11 | Saved recipes | Local collection; recipe source and time; open; unsave | Empty; offline; stale inventory match is recomputed |
-| S12 | Settings | Specific allergies; Light / Dark / System appearance; English; data-use explanation | Allergy metadata unknown; local-only collection limitations |
+| S12 | Settings | Specific allergies; appearance (built 2026-12-02 as a "Follow my iPhone's light or dark setting" switch here plus a sun / moon toggle in the Fridge header, instead of a Light / Dark / System control); English; data-use explanation | Allergy metadata unknown; local-only collection limitations |
 
 ## Cross-screen states, not extra tabs
 
