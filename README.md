@@ -95,16 +95,21 @@ The full list of open questions is in `KIRO-HANDOFF.md` and `.kiro/specs/reap-ea
 
 A phone build cannot be shared for free: TestFlight and any installable `.ipa` need the paid Apple Developer Program, and a free Apple ID only installs on devices registered to its owner. So the test build is an **iOS Simulator build** (a universal x86_64 + arm64 `.app`, Release configuration, JavaScript embedded, no Metro needed).
 
-1. Download `ReapEat-simulator.zip` from the [Releases page](https://github.com/zhanylturtemirova/ReapEat/releases). SHA-256 of the zip built on 2026-12-02: `d72edd4572a0e91023cf9d76a9b02ada1f421d040ae8a8788ccc4281e0737eff`.
-2. On a Mac with Xcode (built with Xcode 26.6 and tested only on an iOS 26.5 simulator, iPhone 17; the bundle's minimum is iOS 18.0):
+1. The build is on the [latest release](https://github.com/zhanylturtemirova/ReapEat/releases/latest) (`ReapEat-simulator.zip`, with `INSTALL.txt`). SHA-256 of the zip built on 2026-12-02: `d72edd4572a0e91023cf9d76a9b02ada1f421d040ae8a8788ccc4281e0737eff`.
+2. On a Mac with Xcode (built with Xcode 26.6, tested only on an iOS 26.5 simulator; the bundle's minimum is iOS 18.0), run in Terminal. The commands create a fresh simulator of their own, so they do not touch any simulator you already use:
 
 ```
-unzip ReapEat-simulator.zip
+curl -L -o ReapEat-simulator.zip https://github.com/zhanylturtemirova/ReapEat/releases/latest/download/ReapEat-simulator.zip
+unzip -q ReapEat-simulator.zip              # creates ReapEat.app in the current folder
 open -a Simulator
-xcrun simctl boot "iPhone 17"          # or any iPhone; skip if one is already booted
-xcrun simctl install booted ReapEat.app
-xcrun simctl launch booted com.zhanyl.reapeat
+RUNTIME=$(xcrun simctl list runtimes available | grep -Eo 'com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]+' | tail -1)
+UDID=$(xcrun simctl create "ReapEat-test" "iPhone 17 Pro" "$RUNTIME")
+xcrun simctl boot "$UDID"
+xcrun simctl install "$UDID" ReapEat.app
+xcrun simctl launch "$UDID" com.zhanyl.reapeat
 ```
+
+   If `iPhone 17 Pro` is not available in your Xcode, run `xcrun simctl list devicetypes`, pick an iPhone and use its name instead. The Simulator window shows the new device (menu Window). To remove it afterwards: `xcrun simctl delete "$UDID"`.
 
 3. A six-step test (about 5 minutes; recipe search needs internet and English product names):
    1. Fridge tab: tap **+**, add "Milk", 500 ml, Best before a date 5 days ahead. Add "Spinach", 200 g, Use by tomorrow.
