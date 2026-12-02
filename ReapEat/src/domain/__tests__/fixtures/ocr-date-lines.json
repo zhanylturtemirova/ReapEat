@@ -1,0 +1,132 @@
+{
+  "_provenance": "Text lines (no images) copied unchanged from the recorded Apple Vision output on the author's photos. Source files: ReapEat/docs/feasibility/vision-ocr-raw-closeups-2026-11-30.json (Mac, VNRecognizeTextRequest, variants A_original, B_960_jpeg_q0.5, C_gray_stretch, language correction on and off) and ReapEat/docs/feasibility/vision-ocr-raw-2026-11-30.json (the 6 messenger JPEGs; its lines equal the A_original lines of the same JPEGs here). Not the simulator app, not a physical iPhone. The JSON escape '\\/' of the source is written as '/'. Ground truth (printedDate) is the author's own reading of the printed stamps. Do not edit lines to make a test pass. 'B' and 'C' runs are language correction ON only. The two 'simulatorQuoted' entries are single lines quoted from ReapEat/docs/feasibility/vision-ocr-result.md, Result 4 (the raw simulator file was written to /tmp and no longer exists).",
+  "photos": [
+    {
+      "id": "IMG_3303",
+      "product": "Kaerntnermilch Vollmilch, carton top (HEIC)",
+      "printedDate": "13.12.26",
+      "runs": {
+        "A_off": ["13.12.26", "L260316 10", "85/A/03624"],
+        "A_on": ["13.12.26", "L260316 10", "85/A/03624"],
+        "B_on": ["13.12.26", "L260316 00", "85/P/03624"],
+        "C_on": ["13.12.26", "L260316 A", "85/A/03624"]
+      }
+    },
+    {
+      "id": "IMG_3304",
+      "product": "clever Schmelzkaese, tub bottom (HEIC, stamp sideways)",
+      "printedDate": "27.03.2027",
+      "runs": {
+        "A_off": ["9SL90S", "DE", "BY 70025", "EG", "27.03.2027", "L6258B11 14:30", "clever", "GEPRUFTE", "QUALTAT", "ZUM", "DISKONT", "PREIS", "010437 004275", "100 g enthalten durchschnittlich:", "% der RM'", "Energie", "1206 kJ/291 kcal", "15 %", "Fett", "25 g", "davon gesättigte Fettsäuren", "35 %", "16 g", "81 %", "Kohlenhydrate", "davon Zucker", "7,0 g", "3%", "6,8 g", "8%", "Eiweiß", "9,9 g", "20%", "Salz", "3,1 g", "52 %", "'RM: Referenzmenge für einen durchschnittlichen", "Erwachsenen (8400 kJ/2000 kcal).", "8 Eckerl =", "e 250 g"],
+        "A_on": ["9SL90S", "DE", "BY 70025", "EG", "27.03.2027", "L6258B11 14:30", "clever", "GEPRUFTE", "QUALTAT", "ZUM", "DISKONT", "PREIS", "010437 004275", "100 g enthalten durchschnittlich:", "% der RM'", "Energie", "1206 kJ/291 kcal", "15 %", "Fett", "25 g", "davon gesättigte Fettsäuren", "35 %", "16 g", "81 %", "Kohlenhydrate", "davon Zucker", "7,0 g", "3%", "6,8 g", "8%", "Eiweiß", "9,9 g", "20%", "Salz", "3,1 g", "52 %", "'RM: Referenzmenge für einen durchschnittlichen", "Erwachsenen (8400 kJ/2000 kcal).", "8 Eckerl =", "e 250 g"],
+        "B_on": ["9S190S", "DE", "BY 70025", "EG", "27.03.2027", "L6258B11", "14:30", "9", "V-", "clever", "GEPRUFTE", "QUALITAT", "DISKONT", "PREIS", "010437 004275", "100 g enthalten durchschnittlich:", "% der RM'", "Energie", "1206 kJ/291 kcal", "15%", "Fett", "davon gesättigte Fettsäuren", "25 g", "35 %", "16 g", "81 %", "Kohlenhydrate", "davon Zucker", "7,0 g", "3 %", "6,8 g", "8%", "Eiweiß", "9,9 g", "20 %", "Salz", "3,1 g", "52 %", "IRM: Referenzmenge für einen durchschnittlichen", "Erwachsenen (8400 kJ/2000 kcal).", "8 Eckerl =", "e 250 g"],
+        "C_on": ["9SL90S", "DE", "BY 70025", "EG", "27.03.2027", "L6258B11 14:30", "clever", "GEPRUFTE", "QUALITAT", "ZUM", "DISKONT", "PREIS", "9", "010437 004275", "100 g enthalten durchschnittlich:", "% der RM'", "EnergieR", "1206 kJ/291 kcal", "15 %", "Fett", "25 g", "davon gesättigte Fettsäuren", "35 %", "16 g", "81 %", "Kohlenhydrate", "davon Zucker", "7,0 g", "3%", "6,8 g", "8%", "Eiweiß", "9,9 g", "20%", "Salz", "3,1 g", "52 %", "'RM: Referenzmenge für einen durchschnittlichen", "Erwachsenen (8400 kJ/2000 kcal).", "8 Eckerl =", "e 250 g"]
+      }
+    },
+    {
+      "id": "IMG_3305",
+      "product": "Deluxe Tomatensauce, jar back label (HEIC), no date printed",
+      "printedDate": null,
+      "runs": {
+        "A_off": ["lonzentriel", "h tierisches", "me. Zuckef,", "Kann Spuren", "alten. Dféses", "kaufbewa", "sren", "nlestens haltbar", "azione Consorzio", "giano Reggiano.", "Fece bei mitlerer", "eeduch umrüchren.", "a mikrowellen-", "erc be 800 Waltl", "vein Appett!", "CLTENFRT", "LIDL", "~170677172~", "Fett", "davon gesättigte ie", "Kohlenhydrate", "davon Zucker", "Ballaststoffe", "Eiweiß", "Salz", "2044 8721", "La Doria Sp.Ae", "IT-43122 Parma ()", "4BRICHTIE TE", "Deckel", "Gelbe Tonne", "C/FE"],
+        "A_on": ["lonzentriel", "h tierisches", "me. Zucket,", "Kann Spuren", "alten. Dféses", "kaufbewa", "tren", "lestens haltbar", "zione Consorzio", "giano Reggiano.", "Face bei mitlerer", "educh umrühren.", "a mikrowellen-", "arc be 800 Walt", "von Appetit!", "LIDL", "~170677172~", "Fett", "davon gesättigte ic", "Kohlenhydrate", "davon Zucker", "Ballaststoffe", "Eiweiß", "Salz", "2044 8721", "La Doria Sp.Age", "IT-43122 Parma ()", "Deckel", "Gelbe Tonne", "C/FE"],
+        "B_on": ["lonzentrier", "E tierisches", "me. Zuckef,", "Kann Spuren", "iten. Deses", "detens haltbar", "zione Consorzio", "jino Reggiano.", "race bei mitlerer", "truch umrühren.", "a miltowellen", "en be BOO Watt", "GUTENFRA", "CLUTENTRE", "LIDI.", "Energie", "Fett", "davon gesätigte e", "Kohlenhydrate", "-170677172~", "davon Zucker", "Ballaststoffe", "Eiweiß", "Salz", "La Doria Spie", "2044 8721", "IT-43122 Parma", "Deckel", "Gelbe Tonne", "C/FE"],
+        "C_on": ["izentrien", "tierisches", "1c. Zucket,", ":lin Spuren", "iten. Dreses", "sufbewa", "sen", "estens haltbar", "azione Consorzio", "giano Reggiano.", "Face be mitterer", "Peduch umrühren.", "a mikrowellen-", "arche 800 Watt", "vin Appetit!", "CLUTENFRE", "•", "•", "LODI", "~170677172~", "MARA", "Fett", "davon gesättigte Fe", "Kohlenhydrate", "davon Zucker", "Ballaststoffe", "Eiweiß", "Salz", "2044 8721", "La Doria S.p.ATe", "IT-43122 Parma (L", "RICHIE TEN", "Deckel", "Gelbe Tonne"]
+      }
+    },
+    {
+      "id": "IMG_3306",
+      "product": "Deluxe Tomatensauce, jar lid (HEIC)",
+      "printedDate": "29 10 2028",
+      "runs": {
+        "A_off": ["10:34 FD5 NA32", "29 10 2028 LR302"],
+        "A_on": ["10:34 FD5 NA32", "29 10 2028 LR302"],
+        "B_on": ["10:34 FD5 NA32", "29 10 2028", "LR 302"],
+        "C_on": ["10:34", "29", "10"]
+      }
+    },
+    {
+      "id": "IMG_3307",
+      "product": "Kaerntnermilch front, lower part with barcode (HEIC), no date printed",
+      "printedDate": null,
+      "runs": {
+        "A_off": ["Latte intero", "004283 008402\">"],
+        "A_on": ["Latte intero", "1 004283 008402\">"],
+        "B_on": ["Latte intero", "9 004283 008402\">"],
+        "C_on": ["Latte intero", "9", "004283 008402\">"]
+      }
+    },
+    {
+      "id": "17.52.40",
+      "product": "clever Schmelzkaese tub bottom (messenger JPEG 960x1280); the stamp was not read in A",
+      "printedDate": "27.03.2027",
+      "runs": {
+        "A_off": ["95190S", "BY 70025", "EG", "8", "B", "1", "clever", "GEPRUFTE", "QUALITÄT", "DISKONT", "PREIS", "9 010437 004275", "100 g enthalten durchschnittlich:", "Energie", "1206 kJ/291 kcal", "Fett", "25g", "davon gesättigte Fettsäuren", "16 g", "Kohlenhydrate", "2,0 g", "davon Zucker", "6,8 g", "Eiweiß", "9,9g", "Salz", "3,1 g", "% der RM'", "15%", "35 %", "81%", "3 %", "8 %", "20%", "52 %", "'RM: Referenzmenge für einen durchschnittlichen", "Erwachsenen (8400 kJ/2000 kcal).", "8 Eckerl =", "e 250 g"],
+        "A_on": ["95190S", "BY 70025", "EG", "8", "B", "1", "clever", "GEPRÜFTE", "QUALITÄT", "DISKONT", "PREIS", "9 010437 004275", "100 g enthalten durchschnittlich:", "Energie", "1206 kJ/291 kcal", "Fett", "25 g", "davon gesättigte Fettsäuren", "16 g", "Kohlenhydrate", "2,0 g", "davon Zucker", "6,8 g", "Eiweiß", "9,9 g", "Salz", "3,1 g", "% der RM'", "15%", "35%", "81%", "3 %", "8 %", "20%", "52 %", "'RM: Referenzmenge für einen durchschnittlichen", "Erwachsenen (8400 kJ/2000 kcal).", "8 Eckerl =", "e 250 g"],
+        "C_on": ["95190S", "BY 70025", "EG", "27", ".03", "8", "2027", "2***", "clever", "GEPRÜFTE", "QUALITÄT", "ZUM", "DISKONT", "PREIS", "9 010437 004275", "100 g enthalten durchschnittlich:", "Energie", "1206 kJ/291 kcal", "Fett", "25 g", "davon gesättigte Fettsäuren", "16 g", "Kohlenhydrate", "2,0 g", "davon Zucker", "6,8 g", "Eiweiß", "9,9 g", "Salz", "3,1 g", "% der RM'", "15%", "35 %", "81 %", "3 %", "8 %", "20 %", "52 %", "'RM: Referenzmenge für einen durchschnittlichen", "Erwachsenen (8400 kJ/2000 kcal).", "8 Eckerl =", "e 250g ("]
+      }
+    },
+    {
+      "id": "17.52.54",
+      "product": "Deluxe Tomatensauce, jar back and lid (messenger JPEG)",
+      "printedDate": "29 10 2028",
+      "runs": {
+        "A_off": ["Strcichgold", "10.34 FD5 NA32", "29 10 2028 LR30", "ВILA", "UCE", "330 ml", "Tomatensauce mit Ru", "Eund Parmigian Ag", "6% Rucola, 5% Parmigialg leggiano a UL (MIX", "Lutaten: 68% gehackte", "mäten, 9% Tomati", "tab), Zwiebel, SonnenBemenoi.", "Khetlauct", "Spelisesalz, Sätureregulartor ichsae, Somae", "von anderen Schalenfrüanten und Be", "Produkt ist glutentrei. tc dem oheae", "Dis: siehe Deckel.", "end innerhalb von 4 Tagen verzehren. Unger", "350 g e/330 ml", "Zubereitungsempie", "Im Topf: Ervämmen Se-2", "Hitze ca. 5 Minute. Daecie taune", "ca. 5 Min.", "800W", "In der Mikrowelle i", "geeigneten Gesuhir an", "1-2 Min.", "ca. 1-2 Minuren ermlmee sa"],
+        "A_on": ["Strcichgold", "10.34 FD5 NA32", "29 10 2028 LR30", "BILA", "AUCE", "330 ml", "Tomatensauce mit Ru", "E und Parmigian Ag", "6% Rucola, 5% Parmigials leggiano aUL MEX", "Lataten: 68% gehackte", "maten, 9% Tomati", "tab), Zwiebel, SonnenBemenoi.", "Khetlauct", "Speisesalz, Saureregular ichse Seme", "von anderen Schalentranten und Be", "Produkt ist glutentrei. ch de dene", "Dis: siehe Deckel.", "end innerhalb von 4 Tagen verzehren. Unger", "350 g e/330 ml", "Zubereitungsemple", "Im Topf: Ervammen Se 2", "Hitze ca. 5 Minute De tene", "ca. 5 Min.", "800W", "In der Mikrowelle in", "geeigneten Geschie an", "1-2 Min."],
+        "C_on": ["Streichgold", "29", "34 FD5 NA32", "T0 2028 LR302", "NCE", "Tomatensauce mit Ru", "Zutaten: 68% gehackte", "_und Parmigias", "aten, 9% Tonar", "6% Rucola, 5% Parmigian Reggian g 4", "80), Zwiebel, SonnenBe mendl, Khol", "Speisesalz Säureregulator Milchsäure, Sch", "von anderen Schalenfrühten and Erde", "Predukt ist glutentre. ech dem fere", "und innerhalb von 4 Tagen verzehnen Use", "bis: siehe Deckel.", "350 g e/330 ml", "Zubereitungsemple", "Im Topf: Erwärmen Se l", "ca. 5 Min.", "800 W", "1-2 Min.", "In der Mikrowelle Te", "geeigneten Geschir ate", "ca. 1-2 Minuten ern"]
+      }
+    },
+    {
+      "id": "17.52.56",
+      "product": "Kaerntnermilch Vollmilch, carton top (messenger JPEG); the day was lost in A",
+      "printedDate": "13.12.26",
+      "runs": {
+        "A_off": ["OSSEE", "clevor", "HAL", "VOlL", "12.2620356", "3.", "Kämtnermilch", "Vollmilch", "Latte intero", "3,5%", "Fett/grassi", "AMA", "GOTESIEGEL", "TIERHALTUNG", "-PLUS", "10053053", "e 500 ml"],
+        "A_on": ["clevor", "HAL", "VOlL", "12.26 203056", "3.", "Kärtnermilch", "Vollmilch", "Latte intero", "3,5%", "Fett/grassi", "AMA", "GOTESIEGEL", "TIERHALTUNG", "- PLUS", "10053053", "e 500 ml"],
+        "C_on": ["clevar", "HAL", "VOLL", "13-12.26 25930362", "Kämmermilch", "Vollmilch", "Latte intero", "3,5%", "Fett/grassi", "AMA", "GOTESIEGEL", "TIERHALTUNG", "PLUS", "10053053", "e 500 ml"]
+      }
+    },
+    {
+      "id": "17.52.58",
+      "product": "Kaerntnermilch front (messenger JPEG), no date printed",
+      "printedDate": null,
+      "runs": {
+        "A_off": ["clever", "Käminermilch", "Vollmilch", "Latte intero", "3,5%", "Fett/grassi", "HUTZI", "OHNE", "Sen", "TECHNIK", "EE2OESTEL1E"],
+        "A_on": ["clever", "Käminermilch", "Vollmilch", "Latte intero", "3,5%", "Fett/grassi", "OHNE", "Sen", "TECHNIK", "BERGESELE"],
+        "C_on": ["clever", "Kaminermilch", "Vollmilch", "Latte intero", "3,5%", "Fett/grassi", "OHNE", "Sen", "TECHNIK", "HEKOBETEHE", "CHUTZI", "GU"]
+      }
+    },
+    {
+      "id": "17.53.00",
+      "product": "Deluxe Tomatensauce front (messenger JPEG), no date printed",
+      "printedDate": null,
+      "runs": {
+        "A_off": ["Deluxe", "TOMATENSAUCE", "mit aromatischem Rucola und", "Parmigiano Reggiano", "PARMESAN UND RUCOLA SORGEN", "FUR DIE FEINWÜRZIGE NOTE", "330 ml"],
+        "A_on": ["Deluxe", "TOMATENSAUCE", "mit aromatischem Rucola und", "Parmigiano Reggiano", "PARMESAN UND RUCOLA SORGEN", "FUR DIE FEINWÜRZIGE NOTE", "330 ml"],
+        "C_on": ["Deluxe", "TOMATENSAUCE", "mit aromatischem Rucola und", "Parmigiano Reggiano", "ENESAN UND RUCOLA SORGEN", "330 ml"]
+      }
+    },
+    {
+      "id": "17.53.02",
+      "product": "clever Schmelzkaese Eckerl Mix lid (messenger JPEG), no date printed",
+      "printedDate": null,
+      "runs": {
+        "A_off": ["clever", "SCHMELZKASE", "ECKERLMiX", "2X KRÄUTER,", "2X PUTENSCHiNKEN,", "2x CLASSIC,", "2X PAPRIKA", "250 g", "Serviervorschlag"],
+        "A_on": ["clever", "SCHMELZKASE", "ECKERL MiX", "2X KRÄUTER,", "2X PUTENSCHiNKEN,", "2x CLASSIC,", "2X PAPRIKA", "250 g", "Serviervorschlag"],
+        "C_on": ["clever", "SCHMELZKASE", "ECKERL MiX", "2X KRÄUTER,", "2X PUTENSCHİNKEN,", "2x CLASSIC,", "2X PAPRIKA", "250 g", "Serviervorschlag"]
+      }
+    }
+  ],
+  "simulatorQuoted": [
+    {
+      "source": "vision-ocr-result.md Result 4, simulator, messenger JPEG 17.52.56, language correction on",
+      "printedDate": "13.12.26",
+      "lines": ["13-12.26 653052"]
+    },
+    {
+      "source": "vision-ocr-result.md Result 4, simulator, messenger JPEG 17.52.56, language correction off",
+      "printedDate": "13.12.26",
+      "lines": ["13-12.26 65302"]
+    }
+  ]
+}

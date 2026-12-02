@@ -1,0 +1,2035 @@
+{
+ "_provenance": "Text, confidence and boxes (no images) copied programmatically from the recorded Apple Vision output on the author's photos: JPEGs from ReapEat/docs/feasibility/vision-ocr-raw-2026-11-30.json (Mac, VNRecognizeTextRequest, .accurate, de-DE and en-US, usesLanguageCorrection=false, key languageCorrectionOff), HEIC files from vision-ocr-raw-closeups-2026-11-30.json (variant A_original, languageCorrectionOff; that file records no boxes). Boxes are converted to the native module's shape: normalised, origin top-left, {x,y,width,height} (raw y was bottom-left: y_top = 1 - y - h). Mac output, not the simulator app and not a physical iPhone. These are RECORDED REAL lines, not fakes. Do not edit lines to make a test pass. | 2026-12-01: photos with ids starting \"dev-\" were added from ReapEat/docs/feasibility/vision-ocr-raw-device-photos-2026-12-01.json (key languageCorrectionOff, text, confidence and boxes copied unchanged; the box origin is already top-left and normalised in the upright image). The photos were taken by the app camera on a physical iPhone 17 and recognised later by Apple Vision on the Mac (macOS). NOT recognition on the phone, NOT live camera, NOT speed on the phone.",
+ "photos": [
+  {
+   "id": "17.52.40",
+   "file": "photo_2026-11-30 17.52.40.jpeg",
+   "kind": "messenger JPEG 960x1280",
+   "note": "cheese tub bottom: nutrition table, e 250 g, stamp not read",
+   "lines": [
+    {
+     "text": "95190S",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.5354,
+      "y": 0.8031,
+      "width": 0.0521,
+      "height": 0.0141
+     }
+    },
+    {
+     "text": "BY 70025",
+     "confidence": 1,
+     "box": {
+      "x": 0.4875,
+      "y": 0.4859,
+      "width": 0.0188,
+      "height": 0.0469
+     }
+    },
+    {
+     "text": "EG",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.4729,
+      "y": 0.5016,
+      "width": 0.0167,
+      "height": 0.0187
+     }
+    },
+    {
+     "text": "8",
+     "confidence": 1,
+     "box": {
+      "x": 0.3375,
+      "y": 0.3922,
+      "width": 0.0146,
+      "height": 0.0172
+     }
+    },
+    {
+     "text": "B",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.35,
+      "y": 0.3922,
+      "width": 0.0167,
+      "height": 0.0188
+     }
+    },
+    {
+     "text": "1",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.3812,
+      "y": 0.3953,
+      "width": 0.0125,
+      "height": 0.0141
+     }
+    },
+    {
+     "text": "clever",
+     "confidence": 1,
+     "box": {
+      "x": 0.3374,
+      "y": 0.4931,
+      "width": 0.039,
+      "height": 0.0967
+     }
+    },
+    {
+     "text": "GEPRUFTE",
+     "confidence": 1,
+     "box": {
+      "x": 0.3101,
+      "y": 0.4934,
+      "width": 0.0293,
+      "height": 0.0928
+     }
+    },
+    {
+     "text": "QUALITÄT",
+     "confidence": 1,
+     "box": {
+      "x": 0.2792,
+      "y": 0.4922,
+      "width": 0.0333,
+      "height": 0.0953
+     }
+    },
+    {
+     "text": "DISKONT",
+     "confidence": 1,
+     "box": {
+      "x": 0.2396,
+      "y": 0.4969,
+      "width": 0.0292,
+      "height": 0.0844
+     }
+    },
+    {
+     "text": "PREIS",
+     "confidence": 1,
+     "box": {
+      "x": 0.1958,
+      "y": 0.4922,
+      "width": 0.0458,
+      "height": 0.0906
+     }
+    },
+    {
+     "text": "9 010437 004275",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.4604,
+      "y": 0.5625,
+      "width": 0.0438,
+      "height": 0.2219
+     }
+    },
+    {
+     "text": "100 g enthalten durchschnittlich:",
+     "confidence": 1,
+     "box": {
+      "x": 0.3998,
+      "y": 0.6311,
+      "width": 0.0255,
+      "height": 0.1785
+     }
+    },
+    {
+     "text": "Energie",
+     "confidence": 1,
+     "box": {
+      "x": 0.3718,
+      "y": 0.6305,
+      "width": 0.0226,
+      "height": 0.0405
+     }
+    },
+    {
+     "text": "1206 kJ/291 kcal",
+     "confidence": 1,
+     "box": {
+      "x": 0.375,
+      "y": 0.7328,
+      "width": 0.0167,
+      "height": 0.0781
+     }
+    },
+    {
+     "text": "Fett",
+     "confidence": 1,
+     "box": {
+      "x": 0.3479,
+      "y": 0.6297,
+      "width": 0.0188,
+      "height": 0.025
+     }
+    },
+    {
+     "text": "25g",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.3437,
+      "y": 0.7875,
+      "width": 0.0208,
+      "height": 0.0234
+     }
+    },
+    {
+     "text": "davon gesättigte Fettsäuren",
+     "confidence": 1,
+     "box": {
+      "x": 0.325,
+      "y": 0.6359,
+      "width": 0.0208,
+      "height": 0.1344
+     }
+    },
+    {
+     "text": "16 g",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.3229,
+      "y": 0.7875,
+      "width": 0.0208,
+      "height": 0.0219
+     }
+    },
+    {
+     "text": "Kohlenhydrate",
+     "confidence": 1,
+     "box": {
+      "x": 0.3,
+      "y": 0.6297,
+      "width": 0.0188,
+      "height": 0.0734
+     }
+    },
+    {
+     "text": "2,0 g",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2958,
+      "y": 0.7844,
+      "width": 0.0208,
+      "height": 0.025
+     }
+    },
+    {
+     "text": "davon Zucker",
+     "confidence": 1,
+     "box": {
+      "x": 0.2812,
+      "y": 0.6344,
+      "width": 0.0167,
+      "height": 0.0656
+     }
+    },
+    {
+     "text": "6,8 g",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2771,
+      "y": 0.7828,
+      "width": 0.0208,
+      "height": 0.025
+     }
+    },
+    {
+     "text": "Eiweiß",
+     "confidence": 1,
+     "box": {
+      "x": 0.2542,
+      "y": 0.6297,
+      "width": 0.0188,
+      "height": 0.0359
+     }
+    },
+    {
+     "text": "9,9g",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2487,
+      "y": 0.7815,
+      "width": 0.0233,
+      "height": 0.0277
+     }
+    },
+    {
+     "text": "Salz",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.225,
+      "y": 0.6281,
+      "width": 0.0188,
+      "height": 0.025
+     }
+    },
+    {
+     "text": "3,1 g",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2229,
+      "y": 0.7812,
+      "width": 0.0188,
+      "height": 0.025
+     }
+    },
+    {
+     "text": "% der RM'",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.4021,
+      "y": 0.8219,
+      "width": 0.0208,
+      "height": 0.0516
+     }
+    },
+    {
+     "text": "15%",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.3729,
+      "y": 0.8484,
+      "width": 0.0167,
+      "height": 0.0266
+     }
+    },
+    {
+     "text": "35 %",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.3458,
+      "y": 0.8484,
+      "width": 0.0167,
+      "height": 0.025
+     }
+    },
+    {
+     "text": "81%",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.325,
+      "y": 0.8484,
+      "width": 0.0188,
+      "height": 0.025
+     }
+    },
+    {
+     "text": "3 %",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.3,
+      "y": 0.8516,
+      "width": 0.0167,
+      "height": 0.0203
+     }
+    },
+    {
+     "text": "8 %",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2792,
+      "y": 0.8516,
+      "width": 0.0167,
+      "height": 0.0203
+     }
+    },
+    {
+     "text": "20%",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2521,
+      "y": 0.8453,
+      "width": 0.0188,
+      "height": 0.0266
+     }
+    },
+    {
+     "text": "52 %",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.225,
+      "y": 0.8437,
+      "width": 0.0188,
+      "height": 0.0266
+     }
+    },
+    {
+     "text": "'RM: Referenzmenge für einen durchschnittlichen",
+     "confidence": 1,
+     "box": {
+      "x": 0.1958,
+      "y": 0.6281,
+      "width": 0.0188,
+      "height": 0.2375
+     }
+    },
+    {
+     "text": "Erwachsenen (8400 kJ/2000 kcal).",
+     "confidence": 1,
+     "box": {
+      "x": 0.175,
+      "y": 0.6312,
+      "width": 0.0208,
+      "height": 0.1641
+     }
+    },
+    {
+     "text": "8 Eckerl =",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.1271,
+      "y": 0.5812,
+      "width": 0.0188,
+      "height": 0.0516
+     }
+    },
+    {
+     "text": "e 250 g",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.0792,
+      "y": 0.5821,
+      "width": 0.052,
+      "height": 0.1484
+     }
+    }
+   ]
+  },
+  {
+   "id": "17.52.54",
+   "file": "photo_2026-11-30 17.52.54.jpeg",
+   "kind": "messenger JPEG 960x1280",
+   "note": "tomato sauce jar back and lid: date on the lid, 350 g e/330 ml",
+   "lines": [
+    {
+     "text": "Strcichgold",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.475,
+      "y": 0.0687,
+      "width": 0.1479,
+      "height": 0.0203
+     }
+    },
+    {
+     "text": "10.34 FD5 NA32",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.275,
+      "y": 0.2516,
+      "width": 0.1646,
+      "height": 0.0156
+     }
+    },
+    {
+     "text": "29 10 2028 LR30",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.2771,
+      "y": 0.2687,
+      "width": 0.1729,
+      "height": 0.0141
+     }
+    },
+    {
+     "text": "ВILA",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.673,
+      "y": 0.3601,
+      "width": 0.0712,
+      "height": 0.0316
+     }
+    },
+    {
+     "text": "UCE",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.1292,
+      "y": 0.6563,
+      "width": 0.0835,
+      "height": 0.0531
+     }
+    },
+    {
+     "text": "330 ml",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.1527,
+      "y": 0.9089,
+      "width": 0.1222,
+      "height": 0.0703
+     }
+    },
+    {
+     "text": "Tomatensauce mit Ru",
+     "confidence": 1,
+     "box": {
+      "x": 0.2826,
+      "y": 0.5924,
+      "width": 0.1932,
+      "height": 0.0252
+     }
+    },
+    {
+     "text": "Eund Parmigian Ag",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.4906,
+      "y": 0.5648,
+      "width": 0.1239,
+      "height": 0.0433
+     }
+    },
+    {
+     "text": "6% Rucola, 5% Parmigialg leggiano a UL (MIX",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2849,
+      "y": 0.5968,
+      "width": 0.3269,
+      "height": 0.0679
+     }
+    },
+    {
+     "text": "Lutaten: 68% gehackte",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.287,
+      "y": 0.6128,
+      "width": 0.193,
+      "height": 0.0221
+     }
+    },
+    {
+     "text": "mäten, 9% Tomati",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.4912,
+      "y": 0.5886,
+      "width": 0.1004,
+      "height": 0.0355
+     }
+    },
+    {
+     "text": "tab), Zwiebel, SonnenBemenoi.",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2864,
+      "y": 0.6347,
+      "width": 0.2615,
+      "height": 0.0395
+     }
+    },
+    {
+     "text": "Khetlauct",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.5389,
+      "y": 0.6132,
+      "width": 0.071,
+      "height": 0.0348
+     }
+    },
+    {
+     "text": "Spelisesalz, Sätureregulartor ichsae, Somae",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2843,
+      "y": 0.6298,
+      "width": 0.3285,
+      "height": 0.0722
+     }
+    },
+    {
+     "text": "von anderen Schalenfrüanten und Be",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2835,
+      "y": 0.6527,
+      "width": 0.31,
+      "height": 0.0668
+     }
+    },
+    {
+     "text": "Produkt ist glutentrei. tc dem oheae",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2852,
+      "y": 0.6697,
+      "width": 0.3077,
+      "height": 0.0662
+     }
+    },
+    {
+     "text": "Dis: siehe Deckel.",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.2875,
+      "y": 0.7365,
+      "width": 0.1502,
+      "height": 0.0195
+     }
+    },
+    {
+     "text": "end innerhalb von 4 Tagen verzehren. Unger",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.2865,
+      "y": 0.6796,
+      "width": 0.3208,
+      "height": 0.0767
+     }
+    },
+    {
+     "text": "350 g e/330 ml",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.2835,
+      "y": 0.7251,
+      "width": 0.3071,
+      "height": 0.0886
+     }
+    },
+    {
+     "text": "Zubereitungsempie",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.4173,
+      "y": 0.7556,
+      "width": 0.2013,
+      "height": 0.0838
+     }
+    },
+    {
+     "text": "Im Topf: Ervämmen Se-2",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.4517,
+      "y": 0.7984,
+      "width": 0.1696,
+      "height": 0.0781
+     }
+    },
+    {
+     "text": "Hitze ca. 5 Minute. Daecie taune",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.453,
+      "y": 0.8098,
+      "width": 0.1729,
+      "height": 0.0866
+     }
+    },
+    {
+     "text": "ca. 5 Min.",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.351,
+      "y": 0.8969,
+      "width": 0.0873,
+      "height": 0.0204
+     }
+    },
+    {
+     "text": "800W",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.3542,
+      "y": 0.9391,
+      "width": 0.0563,
+      "height": 0.0172
+     }
+    },
+    {
+     "text": "In der Mikrowelle i",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.4507,
+      "y": 0.8687,
+      "width": 0.1592,
+      "height": 0.0768
+     }
+    },
+    {
+     "text": "geeigneten Gesuhir an",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.4521,
+      "y": 0.878,
+      "width": 0.1705,
+      "height": 0.0891
+     }
+    },
+    {
+     "text": "1-2 Min.",
+     "confidence": 1,
+     "box": {
+      "x": 0.3552,
+      "y": 0.9723,
+      "width": 0.0769,
+      "height": 0.019
+     }
+    },
+    {
+     "text": "ca. 1-2 Minuren ermlmee sa",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.4526,
+      "y": 0.8828,
+      "width": 0.1829,
+      "height": 0.1044
+     }
+    }
+   ]
+  },
+  {
+   "id": "17.52.56",
+   "file": "photo_2026-11-30 17.52.56.jpeg",
+   "kind": "messenger JPEG 960x1280",
+   "note": "milk carton top: name, 500 ml, day of the date lost",
+   "lines": [
+    {
+     "text": "OSSEE",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.7292,
+      "y": 0.1547,
+      "width": 0.0917,
+      "height": 0.025
+     }
+    },
+    {
+     "text": "clevor",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.2149,
+      "y": 0.2336,
+      "width": 0.177,
+      "height": 0.0441
+     }
+    },
+    {
+     "text": "HAL",
+     "confidence": 1,
+     "box": {
+      "x": 0.225,
+      "y": 0.2844,
+      "width": 0.0771,
+      "height": 0.0297
+     }
+    },
+    {
+     "text": "VOlL",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2,
+      "y": 0.3141,
+      "width": 0.1125,
+      "height": 0.0484
+     }
+    },
+    {
+     "text": "12.2620356",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.3313,
+      "y": 0.3594,
+      "width": 0.2458,
+      "height": 0.0266
+     }
+    },
+    {
+     "text": "3.",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2667,
+      "y": 0.3812,
+      "width": 0.0687,
+      "height": 0.0141
+     }
+    },
+    {
+     "text": "Kämtnermilch",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.3563,
+      "y": 0.575,
+      "width": 0.1771,
+      "height": 0.025
+     }
+    },
+    {
+     "text": "Vollmilch",
+     "confidence": 1,
+     "box": {
+      "x": 0.2542,
+      "y": 0.6656,
+      "width": 0.3917,
+      "height": 0.0766
+     }
+    },
+    {
+     "text": "Latte intero",
+     "confidence": 1,
+     "box": {
+      "x": 0.3724,
+      "y": 0.7465,
+      "width": 0.1699,
+      "height": 0.0218
+     }
+    },
+    {
+     "text": "3,5%",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.4229,
+      "y": 0.8312,
+      "width": 0.0979,
+      "height": 0.0312
+     }
+    },
+    {
+     "text": "Fett/grassi",
+     "confidence": 1,
+     "box": {
+      "x": 0.4271,
+      "y": 0.8625,
+      "width": 0.0938,
+      "height": 0.0172
+     }
+    },
+    {
+     "text": "AMA",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.5792,
+      "y": 0.8828,
+      "width": 0.025,
+      "height": 0.0094
+     }
+    },
+    {
+     "text": "GOTESIEGEL",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.5646,
+      "y": 0.8891,
+      "width": 0.0542,
+      "height": 0.0109
+     }
+    },
+    {
+     "text": "TIERHALTUNG",
+     "confidence": 1,
+     "box": {
+      "x": 0.5344,
+      "y": 0.9036,
+      "width": 0.1152,
+      "height": 0.0217
+     }
+    },
+    {
+     "text": "-PLUS",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.5553,
+      "y": 0.9179,
+      "width": 0.0665,
+      "height": 0.0147
+     }
+    },
+    {
+     "text": "10053053",
+     "confidence": 1,
+     "box": {
+      "x": 0.5491,
+      "y": 0.9323,
+      "width": 0.0832,
+      "height": 0.0151
+     }
+    },
+    {
+     "text": "e 500 ml",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.2735,
+      "y": 0.9336,
+      "width": 0.1446,
+      "height": 0.0297
+     }
+    }
+   ]
+  },
+  {
+   "id": "17.52.58",
+   "file": "photo_2026-11-30 17.52.58.jpeg",
+   "kind": "messenger JPEG 960x1280",
+   "note": "milk carton front: name only",
+   "lines": [
+    {
+     "text": "clever",
+     "confidence": 1,
+     "box": {
+      "x": 0.5896,
+      "y": 0.2328,
+      "width": 0.1687,
+      "height": 0.0422
+     }
+    },
+    {
+     "text": "Käminermilch",
+     "confidence": 1,
+     "box": {
+      "x": 0.3389,
+      "y": 0.5083,
+      "width": 0.2056,
+      "height": 0.0375
+     }
+    },
+    {
+     "text": "Vollmilch",
+     "confidence": 1,
+     "box": {
+      "x": 0.2275,
+      "y": 0.6254,
+      "width": 0.4367,
+      "height": 0.0868
+     }
+    },
+    {
+     "text": "Latte intero",
+     "confidence": 1,
+     "box": {
+      "x": 0.3563,
+      "y": 0.7203,
+      "width": 0.1896,
+      "height": 0.025
+     }
+    },
+    {
+     "text": "3,5%",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.4083,
+      "y": 0.8172,
+      "width": 0.1146,
+      "height": 0.0375
+     }
+    },
+    {
+     "text": "Fett/grassi",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.4101,
+      "y": 0.8567,
+      "width": 0.1071,
+      "height": 0.0201
+     }
+    },
+    {
+     "text": "HUTZI",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.5979,
+      "y": 0.8797,
+      "width": 0.0479,
+      "height": 0.0125
+     }
+    },
+    {
+     "text": "OHNE",
+     "confidence": 1,
+     "box": {
+      "x": 0.2417,
+      "y": 0.8859,
+      "width": 0.075,
+      "height": 0.0297
+     }
+    },
+    {
+     "text": "Sen",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.2437,
+      "y": 0.9109,
+      "width": 0.0729,
+      "height": 0.0328
+     }
+    },
+    {
+     "text": "TECHNIK",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.2688,
+      "y": 0.9328,
+      "width": 0.0479,
+      "height": 0.0125
+     }
+    },
+    {
+     "text": "EE2OESTEL1E",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.2479,
+      "y": 0.9406,
+      "width": 0.0708,
+      "height": 0.0125
+     }
+    }
+   ]
+  },
+  {
+   "id": "17.53.00",
+   "file": "photo_2026-11-30 17.53.00.jpeg",
+   "kind": "messenger JPEG 960x1280",
+   "note": "tomato sauce jar front: name and 330 ml",
+   "lines": [
+    {
+     "text": "Deluxe",
+     "confidence": 1,
+     "box": {
+      "x": 0.425,
+      "y": 0.4641,
+      "width": 0.1375,
+      "height": 0.0391
+     }
+    },
+    {
+     "text": "TOMATENSAUCE",
+     "confidence": 1,
+     "box": {
+      "x": 0.3444,
+      "y": 0.5292,
+      "width": 0.2889,
+      "height": 0.0375
+     }
+    },
+    {
+     "text": "mit aromatischem Rucola und",
+     "confidence": 1,
+     "box": {
+      "x": 0.351,
+      "y": 0.5601,
+      "width": 0.2814,
+      "height": 0.0318
+     }
+    },
+    {
+     "text": "Parmigiano Reggiano",
+     "confidence": 1,
+     "box": {
+      "x": 0.3887,
+      "y": 0.5858,
+      "width": 0.2166,
+      "height": 0.0297
+     }
+    },
+    {
+     "text": "PARMESAN UND RUCOLA SORGEN",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.3238,
+      "y": 0.7402,
+      "width": 0.2104,
+      "height": 0.0273
+     }
+    },
+    {
+     "text": "FUR DIE FEINWÜRZIGE NOTE",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.3246,
+      "y": 0.7538,
+      "width": 0.1688,
+      "height": 0.0318
+     }
+    },
+    {
+     "text": "330 ml",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.5979,
+      "y": 0.7266,
+      "width": 0.0729,
+      "height": 0.0391
+     }
+    }
+   ]
+  },
+  {
+   "id": "17.53.02",
+   "file": "photo_2026-11-30 17.53.02.jpeg",
+   "kind": "messenger JPEG 960x1280",
+   "note": "cheese tub lid: name and 250 g",
+   "lines": [
+    {
+     "text": "clever",
+     "confidence": 1,
+     "box": {
+      "x": 0.2611,
+      "y": 0.4917,
+      "width": 0.2556,
+      "height": 0.0667
+     }
+    },
+    {
+     "text": "SCHMELZKASE",
+     "confidence": 1,
+     "box": {
+      "x": 0.2073,
+      "y": 0.5452,
+      "width": 0.3504,
+      "height": 0.063
+     }
+    },
+    {
+     "text": "ECKERLMiX",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.2172,
+      "y": 0.5846,
+      "width": 0.3154,
+      "height": 0.063
+     }
+    },
+    {
+     "text": "2X KRÄUTER,",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.2896,
+      "y": 0.633,
+      "width": 0.1701,
+      "height": 0.0385
+     }
+    },
+    {
+     "text": "2X PUTENSCHiNKEN,",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.2456,
+      "y": 0.6575,
+      "width": 0.2525,
+      "height": 0.0402
+     }
+    },
+    {
+     "text": "2x CLASSIC,",
+     "confidence": 0.5,
+     "box": {
+      "x": 0.2876,
+      "y": 0.6822,
+      "width": 0.1628,
+      "height": 0.0344
+     }
+    },
+    {
+     "text": "2X PAPRIKA",
+     "confidence": 1,
+     "box": {
+      "x": 0.2896,
+      "y": 0.7078,
+      "width": 0.1417,
+      "height": 0.025
+     }
+    },
+    {
+     "text": "250 g",
+     "confidence": 0.3,
+     "box": {
+      "x": 0.5583,
+      "y": 0.8141,
+      "width": 0.1083,
+      "height": 0.0406
+     }
+    },
+    {
+     "text": "Serviervorschlag",
+     "confidence": 1,
+     "box": {
+      "x": 0.7655,
+      "y": 0.6757,
+      "width": 0.0395,
+      "height": 0.0646
+     }
+    }
+   ]
+  },
+  {
+   "id": "IMG_3303",
+   "file": "IMG_3303.HEIC",
+   "kind": "camera original HEIC (no boxes recorded)",
+   "note": "milk carton top, stamp 13.12.26",
+   "lines": [
+    {
+     "text": "13.12.26",
+     "confidence": 1
+    },
+    {
+     "text": "L260316 10",
+     "confidence": 0.5
+    },
+    {
+     "text": "85/A/03624",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "IMG_3304",
+   "file": "IMG_3304.HEIC",
+   "kind": "camera original HEIC (no boxes recorded)",
+   "note": "cheese tub bottom, stamp 27.03.2027 (sideways), e 250 g",
+   "lines": [
+    {
+     "text": "9SL90S",
+     "confidence": 0.3
+    },
+    {
+     "text": "DE",
+     "confidence": 1
+    },
+    {
+     "text": "BY 70025",
+     "confidence": 1
+    },
+    {
+     "text": "EG",
+     "confidence": 1
+    },
+    {
+     "text": "27.03.2027",
+     "confidence": 1
+    },
+    {
+     "text": "L6258B11 14:30",
+     "confidence": 1
+    },
+    {
+     "text": "clever",
+     "confidence": 1
+    },
+    {
+     "text": "GEPRUFTE",
+     "confidence": 1
+    },
+    {
+     "text": "QUALTAT",
+     "confidence": 1
+    },
+    {
+     "text": "ZUM",
+     "confidence": 1
+    },
+    {
+     "text": "DISKONT",
+     "confidence": 1
+    },
+    {
+     "text": "PREIS",
+     "confidence": 1
+    },
+    {
+     "text": "010437 004275",
+     "confidence": 1
+    },
+    {
+     "text": "100 g enthalten durchschnittlich:",
+     "confidence": 1
+    },
+    {
+     "text": "% der RM'",
+     "confidence": 0.3
+    },
+    {
+     "text": "Energie",
+     "confidence": 1
+    },
+    {
+     "text": "1206 kJ/291 kcal",
+     "confidence": 1
+    },
+    {
+     "text": "15 %",
+     "confidence": 0.5
+    },
+    {
+     "text": "Fett",
+     "confidence": 1
+    },
+    {
+     "text": "25 g",
+     "confidence": 0.5
+    },
+    {
+     "text": "davon gesättigte Fettsäuren",
+     "confidence": 1
+    },
+    {
+     "text": "35 %",
+     "confidence": 0.5
+    },
+    {
+     "text": "16 g",
+     "confidence": 0.5
+    },
+    {
+     "text": "81 %",
+     "confidence": 0.3
+    },
+    {
+     "text": "Kohlenhydrate",
+     "confidence": 1
+    },
+    {
+     "text": "davon Zucker",
+     "confidence": 1
+    },
+    {
+     "text": "7,0 g",
+     "confidence": 0.5
+    },
+    {
+     "text": "3%",
+     "confidence": 0.3
+    },
+    {
+     "text": "6,8 g",
+     "confidence": 0.5
+    },
+    {
+     "text": "8%",
+     "confidence": 0.5
+    },
+    {
+     "text": "Eiweiß",
+     "confidence": 1
+    },
+    {
+     "text": "9,9 g",
+     "confidence": 0.5
+    },
+    {
+     "text": "20%",
+     "confidence": 0.3
+    },
+    {
+     "text": "Salz",
+     "confidence": 1
+    },
+    {
+     "text": "3,1 g",
+     "confidence": 0.5
+    },
+    {
+     "text": "52 %",
+     "confidence": 0.5
+    },
+    {
+     "text": "'RM: Referenzmenge für einen durchschnittlichen",
+     "confidence": 1
+    },
+    {
+     "text": "Erwachsenen (8400 kJ/2000 kcal).",
+     "confidence": 1
+    },
+    {
+     "text": "8 Eckerl =",
+     "confidence": 0.5
+    },
+    {
+     "text": "e 250 g",
+     "confidence": 0.5
+    }
+   ]
+  },
+  {
+   "id": "IMG_3305",
+   "file": "IMG_3305.HEIC",
+   "kind": "camera original HEIC (no boxes recorded)",
+   "note": "tomato sauce jar back label, no date printed",
+   "lines": [
+    {
+     "text": "lonzentriel",
+     "confidence": 0.5
+    },
+    {
+     "text": "h tierisches",
+     "confidence": 0.3
+    },
+    {
+     "text": "me. Zuckef,",
+     "confidence": 0.5
+    },
+    {
+     "text": "Kann Spuren",
+     "confidence": 0.5
+    },
+    {
+     "text": "alten. Dféses",
+     "confidence": 0.5
+    },
+    {
+     "text": "kaufbewa",
+     "confidence": 0.3
+    },
+    {
+     "text": "sren",
+     "confidence": 0.3
+    },
+    {
+     "text": "nlestens haltbar",
+     "confidence": 0.3
+    },
+    {
+     "text": "azione Consorzio",
+     "confidence": 0.5
+    },
+    {
+     "text": "giano Reggiano.",
+     "confidence": 0.5
+    },
+    {
+     "text": "Fece bei mitlerer",
+     "confidence": 0.3
+    },
+    {
+     "text": "eeduch umrüchren.",
+     "confidence": 0.3
+    },
+    {
+     "text": "a mikrowellen-",
+     "confidence": 0.3
+    },
+    {
+     "text": "erc be 800 Waltl",
+     "confidence": 0.3
+    },
+    {
+     "text": "vein Appett!",
+     "confidence": 0.3
+    },
+    {
+     "text": "CLTENFRT",
+     "confidence": 0.3
+    },
+    {
+     "text": "LIDL",
+     "confidence": 0.3
+    },
+    {
+     "text": "~170677172~",
+     "confidence": 1
+    },
+    {
+     "text": "Fett",
+     "confidence": 1
+    },
+    {
+     "text": "davon gesättigte ie",
+     "confidence": 0.3
+    },
+    {
+     "text": "Kohlenhydrate",
+     "confidence": 0.5
+    },
+    {
+     "text": "davon Zucker",
+     "confidence": 0.5
+    },
+    {
+     "text": "Ballaststoffe",
+     "confidence": 1
+    },
+    {
+     "text": "Eiweiß",
+     "confidence": 1
+    },
+    {
+     "text": "Salz",
+     "confidence": 1
+    },
+    {
+     "text": "2044 8721",
+     "confidence": 1
+    },
+    {
+     "text": "La Doria Sp.Ae",
+     "confidence": 0.3
+    },
+    {
+     "text": "IT-43122 Parma ()",
+     "confidence": 0.3
+    },
+    {
+     "text": "4BRICHTIE TE",
+     "confidence": 0.3
+    },
+    {
+     "text": "Deckel",
+     "confidence": 1
+    },
+    {
+     "text": "Gelbe Tonne",
+     "confidence": 1
+    },
+    {
+     "text": "C/FE",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "IMG_3306",
+   "file": "IMG_3306.HEIC",
+   "kind": "camera original HEIC (no boxes recorded)",
+   "note": "tomato sauce jar lid, stamp 29 10 2028",
+   "lines": [
+    {
+     "text": "10:34 FD5 NA32",
+     "confidence": 0.5
+    },
+    {
+     "text": "29 10 2028 LR302",
+     "confidence": 1
+    }
+   ]
+  },
+  {
+   "id": "IMG_3307",
+   "file": "IMG_3307.HEIC",
+   "kind": "camera original HEIC (no boxes recorded)",
+   "note": "milk carton front lower part, no date printed",
+   "lines": [
+    {
+     "text": "Latte intero",
+     "confidence": 1
+    },
+    {
+     "text": "004283 008402\">",
+     "confidence": 0.5
+    }
+   ]
+  },
+  {
+   "id": "dev-orange-neck",
+   "file": "device-2026-12-01/21594BC2… (private, git-ignored)",
+   "kind": "camera original 4224x2376 taken by the app on a physical iPhone 17, recognised on the Mac (NOT on the phone)",
+   "note": "bottle neck with the stamp 03.01.27 B K32G (my reading)",
+   "lines": [
+    {
+     "text": "03",
+     "confidence": 0.5,
+     "box": {
+      "height": 0.0189,
+      "width": 0.0517,
+      "x": 0.3256,
+      "y": 0.3997
+     }
+    },
+    {
+     "text": "01.",
+     "confidence": 0.30000001192092896,
+     "box": {
+      "height": 0.0203,
+      "width": 0.0517,
+      "x": 0.385,
+      "y": 0.4012
+     }
+    },
+    {
+     "text": "27 B K326",
+     "confidence": 0.30000001192092896,
+     "box": {
+      "height": 0.025,
+      "width": 0.1707,
+      "x": 0.4392,
+      "y": 0.401
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev-orange-front",
+   "file": "device-2026-12-01/3074FC1D… (private, git-ignored)",
+   "kind": "camera original 4224x2376 taken by the app on a physical iPhone 17, recognised on the Mac (NOT on the phone)",
+   "note": "S-Budget 100% Orangensaft, front, \"e 1 L\" (my reading)",
+   "lines": [
+    {
+     "text": "S",
+     "confidence": 0.5,
+     "box": {
+      "height": 0.077,
+      "width": 0.1705,
+      "x": 0.385,
+      "y": 0.3561
+     }
+    },
+    {
+     "text": "BUDGET",
+     "confidence": 1,
+     "box": {
+      "height": 0.0207,
+      "width": 0.1965,
+      "x": 0.3746,
+      "y": 0.4359
+     }
+    },
+    {
+     "text": "Urangensai",
+     "confidence": 0.30000001192092896,
+     "box": {
+      "height": 0.1017,
+      "width": 0.4893,
+      "x": 0.2063,
+      "y": 0.5037
+     }
+    },
+    {
+     "text": "direkt gepresst - mit Fruchtfleisch",
+     "confidence": 0.5,
+     "box": {
+      "height": 0.0349,
+      "width": 0.3517,
+      "x": 0.2856,
+      "y": 0.6042
+     }
+    },
+    {
+     "text": "NEGAES",
+     "confidence": 0.30000001192092896,
+     "box": {
+      "height": 0.0247,
+      "width": 0.0543,
+      "x": 0.6279,
+      "y": 0.6802
+     }
+    },
+    {
+     "text": "V",
+     "confidence": 0.30000001192092896,
+     "box": {
+      "height": 0.0116,
+      "width": 0.0181,
+      "x": 0.2196,
+      "y": 0.6948
+     }
+    },
+    {
+     "text": "hoher Vitamin C-Gehalt",
+     "confidence": 1,
+     "box": {
+      "height": 0.0273,
+      "width": 0.1433,
+      "x": 0.2344,
+      "y": 0.6992
+     }
+    },
+    {
+     "text": "ohne",
+     "confidence": 1,
+     "box": {
+      "height": 0.0073,
+      "width": 0.0284,
+      "x": 0.4625,
+      "y": 0.7093
+     }
+    },
+    {
+     "text": "Zuckerzusatz**",
+     "confidence": 1,
+     "box": {
+      "height": 0.0123,
+      "width": 0.0772,
+      "x": 0.4408,
+      "y": 0.7131
+     }
+    },
+    {
+     "text": "e11",
+     "confidence": 0.30000001192092896,
+     "box": {
+      "height": 0.032,
+      "width": 0.1085,
+      "x": 0.4186,
+      "y": 0.7427
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev-milk-top",
+   "file": "device-2026-12-01/3806F0FA… (private, git-ignored)",
+   "kind": "camera original 4224x2376 taken by the app on a physical iPhone 17, recognised on the Mac (NOT on the phone)",
+   "note": "Kärntnermilch carton top, stamp 13.12.26 (my reading)",
+   "lines": [
+    {
+     "text": "13.12.26 85/40362",
+     "confidence": 0.5,
+     "box": {
+      "height": 0.0524,
+      "width": 0.6098,
+      "x": 0.186,
+      "y": 0.4345
+     }
+    },
+    {
+     "text": "85/Д/03624",
+     "confidence": 0.30000001192092896,
+     "box": {
+      "height": 0.0174,
+      "width": 0.1964,
+      "x": 0.6072,
+      "y": 0.4535
+     }
+    },
+    {
+     "text": "Kärntermilch",
+     "confidence": 0.5,
+     "box": {
+      "height": 0.0145,
+      "width": 0.2713,
+      "x": 0.3592,
+      "y": 0.6773
+     }
+    },
+    {
+     "text": "Vollmilch",
+     "confidence": 1,
+     "box": {
+      "height": 0.048,
+      "width": 0.5401,
+      "x": 0.2119,
+      "y": 0.7253
+     }
+    },
+    {
+     "text": "Latte intere",
+     "confidence": 0.5,
+     "box": {
+      "height": 0.0174,
+      "width": 0.2259,
+      "x": 0.369,
+      "y": 0.7726
+     }
+    },
+    {
+     "text": "3,5 м",
+     "confidence": 0.30000001192092896,
+     "box": {
+      "height": 0.0205,
+      "width": 0.1138,
+      "x": 0.4289,
+      "y": 0.8124
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev-choc-date",
+   "file": "device-2026-12-01/99D93324… (private, git-ignored)",
+   "kind": "camera original 4224x2376 taken by the app on a physical iPhone 17, recognised on the Mac (NOT on the phone)",
+   "note": "chocolate box date strip 30/04/2027 2A533C 01:09:58 with printed keywords (my reading)",
+   "lines": [
+    {
+     "text": "voSchokom",
+     "confidence": 0.30000001192092896,
+     "box": {
+      "height": 0.0494,
+      "width": 0.2997,
+      "x": 0.6977,
+      "y": 0.3358
+     }
+    },
+    {
+     "text": "30/04/2027 2A533C 01:09:58",
+     "confidence": 1,
+     "box": {
+      "height": 0.0321,
+      "width": 0.7597,
+      "x": 0.1757,
+      "y": 0.4302
+     }
+    },
+    {
+     "text": "stens haltbar bis: / Best before: / À consommer de préférence avant le: / Da consumarsi preferibilmente entro il: /",
+     "confidence": 1,
+     "box": {
+      "height": 0.021,
+      "width": 0.9075,
+      "x": -0.0002,
+      "y": 0.4863
+     }
+    },
+    {
+     "text": "sumir preterentemente antes del: / Consumir de preferência antes de: / Bäst före: / Parasta ennen: / Най-добьр до:",
+     "confidence": 0.5,
+     "box": {
+      "height": 0.0174,
+      "width": 0.9199,
+      "x": 0,
+      "y": 0.5015
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev-milk-front",
+   "file": "device-2026-12-01/9C83CD82… (private, git-ignored)",
+   "kind": "camera original 4224x2376 taken by the app on a physical iPhone 17, recognised on the Mac (NOT on the phone)",
+   "note": "Kärntnermilch Vollmilch front, barcode, no date",
+   "lines": [
+    {
+     "text": "Käminermilch",
+     "confidence": 0.5,
+     "box": {
+      "height": 0.0262,
+      "width": 0.2041,
+      "x": 0.3695,
+      "y": 0.4215
+     }
+    },
+    {
+     "text": "Vollmilch",
+     "confidence": 1,
+     "box": {
+      "height": 0.0585,
+      "width": 0.4462,
+      "x": 0.2524,
+      "y": 0.5122
+     }
+    },
+    {
+     "text": "Latte intero",
+     "confidence": 1,
+     "box": {
+      "height": 0.0206,
+      "width": 0.1913,
+      "x": 0.3798,
+      "y": 0.5769
+     }
+    },
+    {
+     "text": "9",
+     "confidence": 1,
+     "box": {
+      "height": 0.0116,
+      "width": 0.0207,
+      "x": 0.261,
+      "y": 0.7442
+     }
+    },
+    {
+     "text": "004283 008402\"",
+     "confidence": 0.5,
+     "box": {
+      "height": 0.0186,
+      "width": 0.2366,
+      "x": 0.2886,
+      "y": 0.7444
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev-orange-back",
+   "file": "device-2026-12-01/BA758D79… (private, git-ignored)",
+   "kind": "camera original 4224x2376 taken by the app on a physical iPhone 17, recognised on the Mac (NOT on the phone)",
+   "note": "S-Budget Orangensaft back: address, barcode, no date",
+   "lines": [
+    {
+     "text": "Abgefüllt in Deutschland für: SPAR",
+     "confidence": 1,
+     "box": {
+      "height": 0.0146,
+      "width": 0.2791,
+      "x": 0.2455,
+      "y": 0.3532
+     }
+    },
+    {
+     "text": "Österr. Warenhandels-AG, Europastr. 3,",
+     "confidence": 1,
+     "box": {
+      "height": 0.0165,
+      "width": 0.2771,
+      "x": 0.2452,
+      "y": 0.3662
+     }
+    },
+    {
+     "text": "A-5015 Salzburg, Österreich, www.spar.at",
+     "confidence": 1,
+     "box": {
+      "height": 0.0161,
+      "width": 0.2791,
+      "x": 0.2455,
+      "y": 0.3807
+     }
+    },
+    {
+     "text": "Orar",
+     "confidence": 0.30000001192092896,
+     "box": {
+      "height": 0.0683,
+      "width": 0.137,
+      "x": 0.5788,
+      "y": 0.452
+     }
+    },
+    {
+     "text": "100000 133508",
+     "confidence": 0.5,
+     "box": {
+      "height": 0.1395,
+      "width": 0.0233,
+      "x": 0.4651,
+      "y": 0.5669
+     }
+    },
+    {
+     "text": "Symbolfoto",
+     "confidence": 0.5,
+     "box": {
+      "height": 0.0378,
+      "width": 0.0181,
+      "x": 0.5401,
+      "y": 0.6642
+     }
+    },
+    {
+     "text": "hoher Ytah i",
+     "confidence": 0.30000001192092896,
+     "box": {
+      "height": 0.028,
+      "width": 0.0818,
+      "x": 0.6045,
+      "y": 0.6615
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev-cookie-box",
+   "file": "device-2026-12-01/BBF31C95… (private, git-ignored)",
+   "kind": "camera original 4224x2376 taken by the app on a physical iPhone 17, recognised on the Mac (NOT on the phone)",
+   "note": "Herzen Sterne Brezeln box, Vollmilch in small script top right, NET WT 500g (1 LB 1.66 OZ)",
+   "lines": [
+    {
+     "text": "Tahre",
+     "confidence": 0.30000001192092896,
+     "box": {
+      "height": 0.0073,
+      "width": 0.0517,
+      "x": 0.2532,
+      "y": 0.3445
+     }
+    },
+    {
+     "text": "WEISS",
+     "confidence": 1,
+     "box": {
+      "height": 0.0131,
+      "width": 0.0698,
+      "x": 0.3282,
+      "y": 0.3372
+     }
+    },
+    {
+     "text": "SPEZIALITÄTEN",
+     "confidence": 1,
+     "box": {
+      "height": 0.0155,
+      "width": 0.1618,
+      "x": 0.2293,
+      "y": 0.3572
+     }
+    },
+    {
+     "text": "weiche",
+     "confidence": 1,
+     "box": {
+      "height": 0.0203,
+      "width": 0.1499,
+      "x": 0.2274,
+      "y": 0.3953
+     }
+    },
+    {
+     "text": "- Lebkuchen -",
+     "confidence": 0.5,
+     "box": {
+      "height": 0.0291,
+      "width": 0.4057,
+      "x": 0.0904,
+      "y": 0.4157
+     }
+    },
+    {
+     "text": "Herzen",
+     "confidence": 1,
+     "box": {
+      "height": 0.0392,
+      "width": 0.2997,
+      "x": 0.1525,
+      "y": 0.4564
+     }
+    },
+    {
+     "text": "Sterne",
+     "confidence": 1,
+     "box": {
+      "height": 0.0392,
+      "width": 0.2636,
+      "x": 0.1705,
+      "y": 0.5058
+     }
+    },
+    {
+     "text": "Brezeln",
+     "confidence": 1,
+     "box": {
+      "height": 0.0514,
+      "width": 0.3258,
+      "x": 0.1368,
+      "y": 0.5506
+     }
+    },
+    {
+     "text": "Vollmilch",
+     "confidence": 1,
+     "box": {
+      "height": 0.0802,
+      "width": 0.2594,
+      "x": 0.5728,
+      "y": 0.3156
+     }
+    },
+    {
+     "text": "NET WT 500g",
+     "confidence": 1,
+     "box": {
+      "height": 0.026,
+      "width": 0.2433,
+      "x": 0.1755,
+      "y": 0.6563
+     }
+    },
+    {
+     "text": "(1 LB 1.66 OZ)",
+     "confidence": 0.5,
+     "box": {
+      "height": 0.0307,
+      "width": 0.2444,
+      "x": 0.1711,
+      "y": 0.6808
+     }
+    }
+   ]
+  }
+ ]
+}

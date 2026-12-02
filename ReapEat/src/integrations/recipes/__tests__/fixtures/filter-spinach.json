@@ -1,0 +1,74 @@
+{
+  "meals": [
+    {
+      "strMeal": "Curried Spinach from Botswana",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/lyr07q1782505714.jpg",
+      "idMeal": "53473",
+      "strArea": null,
+      "strCountry": "Botswana"
+    },
+    {
+      "strMeal": "Potato Gratin with Chicken",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/qwrtut1468418027.jpg",
+      "idMeal": "52780",
+      "strArea": "Italian",
+      "strCountry": "Italy"
+    },
+    {
+      "strMeal": "Salmon Avocado Salad",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/1549542994.jpg",
+      "idMeal": "52960",
+      "strArea": "British",
+      "strCountry": "United Kingdom"
+    },
+    {
+      "strMeal": "Shakshuka Feta Cheese",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/wpkfin1763597958.jpg",
+      "idMeal": "53219",
+      "strArea": "Saudi Arabian",
+      "strCountry": "Saudi Arabia"
+    },
+    {
+      "strMeal": "Spanish beans with chicken & chorizo",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/bpkxtw1763332446.jpg",
+      "idMeal": "53181",
+      "strArea": "Spanish",
+      "strCountry": "Spain"
+    },
+    {
+      "strMeal": "Spinach & Ricotta Cannelloni",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/wspuvp1511303478.jpg",
+      "idMeal": "52849",
+      "strArea": "Italian",
+      "strCountry": "Italy"
+    },
+    {
+      "strMeal": "Tuna and Egg Briks",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/2dsltq1560461468.jpg",
+      "idMeal": "52975",
+      "strArea": "Tunisian",
+      "strCountry": "Tunisia"
+    },
+    {
+      "strMeal": "Tuna Nicoise",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/yypwwq1511304979.jpg",
+      "idMeal": "52852",
+      "strArea": "France",
+      "strCountry": "France"
+    },
+    {
+      "strMeal": "Tunisian Lamb Soup",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/t8mn9g1560460231.jpg",
+      "idMeal": "52972",
+      "strArea": "Tunisian",
+      "strCountry": "Tunisia"
+    },
+    {
+      "strMeal": "Vegan Lasagna",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/rvxxuy1468312893.jpg",
+      "idMeal": "52775",
+      "strArea": "Italian",
+      "strCountry": "Italy"
+    }
+  ]
+}

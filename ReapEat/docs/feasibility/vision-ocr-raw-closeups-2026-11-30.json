@@ -1,0 +1,4185 @@
+{
+  "images" : [
+    {
+      "exifOrientation" : 6,
+      "file" : "IMG_3303.HEIC",
+      "pixelHeight" : 3024,
+      "pixelWidth" : 4032,
+      "variants" : {
+        "A_original" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 211.40000000000001,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "13.12.26"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "L260316 10"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "85\/A\/03624"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 146.40000000000001,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "13.12.26"
+              },
+              {
+                "confidence" : 1,
+                "text" : "L260316 10"
+              },
+              {
+                "confidence" : 1,
+                "text" : "85\/A\/03624"
+              }
+            ]
+          }
+        },
+        "B_960_jpeg_q0.5" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 70.299999999999997,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "13.12.26"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "L260316 00"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "85\/P\/03624"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 76.200000000000003,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "13.12.26"
+              },
+              {
+                "confidence" : 1,
+                "text" : "L260316 00"
+              },
+              {
+                "confidence" : 1,
+                "text" : "85\/P\/03624"
+              }
+            ]
+          },
+          "pixelSize" : "960x720"
+        },
+        "C_gray_stretch" : {
+          "histogramPercentiles" : {
+            "p1" : 0.027450980392156862,
+            "p99" : 0.84313725490196079
+          },
+          "languageCorrectionOff" : {
+            "elapsedMs" : 132.80000000000001,
+            "lines" : [
+              {
+                "confidence" : 0.5,
+                "text" : "13.12.26"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "L260316 A"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "85\/A\/03624"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 149.09999999999999,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "13.12.26"
+              },
+              {
+                "confidence" : 1,
+                "text" : "L260316 A"
+              },
+              {
+                "confidence" : 1,
+                "text" : "85\/A\/03624"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "exifOrientation" : 1,
+      "file" : "IMG_3304.HEIC",
+      "pixelHeight" : 3024,
+      "pixelWidth" : 4032,
+      "variants" : {
+        "A_original" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 182.40000000000001,
+            "lines" : [
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "9SL90S"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "BY 70025"
+              },
+              {
+                "confidence" : 1,
+                "text" : "EG"
+              },
+              {
+                "confidence" : 1,
+                "text" : "27.03.2027"
+              },
+              {
+                "confidence" : 1,
+                "text" : "L6258B11 14:30"
+              },
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GEPRUFTE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "QUALTAT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "ZUM"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DISKONT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "PREIS"
+              },
+              {
+                "confidence" : 1,
+                "text" : "010437 004275"
+              },
+              {
+                "confidence" : 1,
+                "text" : "100 g enthalten durchschnittlich:"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "% der RM'"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Energie"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1206 kJ\/291 kcal"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "15 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "25 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon gesättigte Fettsäuren"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "35 %"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "16 g"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "81 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "7,0 g"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "3%"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "6,8 g"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "8%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "9,9 g"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "20%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "3,1 g"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "52 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "'RM: Referenzmenge für einen durchschnittlichen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Erwachsenen (8400 kJ\/2000 kcal)."
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "8 Eckerl ="
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "e 250 g"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 294.69999999999999,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "9SL90S"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "BY 70025"
+              },
+              {
+                "confidence" : 1,
+                "text" : "EG"
+              },
+              {
+                "confidence" : 1,
+                "text" : "27.03.2027"
+              },
+              {
+                "confidence" : 1,
+                "text" : "L6258B11 14:30"
+              },
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GEPRUFTE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "QUALTAT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "ZUM"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DISKONT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "PREIS"
+              },
+              {
+                "confidence" : 1,
+                "text" : "010437 004275"
+              },
+              {
+                "confidence" : 1,
+                "text" : "100 g enthalten durchschnittlich:"
+              },
+              {
+                "confidence" : 1,
+                "text" : "% der RM'"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Energie"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1206 kJ\/291 kcal"
+              },
+              {
+                "confidence" : 1,
+                "text" : "15 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 1,
+                "text" : "25 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon gesättigte Fettsäuren"
+              },
+              {
+                "confidence" : 1,
+                "text" : "35 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "16 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "81 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 1,
+                "text" : "7,0 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "6,8 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "8%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 1,
+                "text" : "9,9 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "20%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3,1 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "52 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "'RM: Referenzmenge für einen durchschnittlichen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Erwachsenen (8400 kJ\/2000 kcal)."
+              },
+              {
+                "confidence" : 1,
+                "text" : "8 Eckerl ="
+              },
+              {
+                "confidence" : 1,
+                "text" : "e 250 g"
+              }
+            ]
+          }
+        },
+        "B_960_jpeg_q0.5" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 133.09999999999999,
+            "lines" : [
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "9S190S"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "BY 70025"
+              },
+              {
+                "confidence" : 1,
+                "text" : "EG"
+              },
+              {
+                "confidence" : 1,
+                "text" : "27.03.2027"
+              },
+              {
+                "confidence" : 1,
+                "text" : "L6258B11"
+              },
+              {
+                "confidence" : 1,
+                "text" : "14:30"
+              },
+              {
+                "confidence" : 1,
+                "text" : "9"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "V-"
+              },
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GEPRUFTE"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "QUALITAT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DISKONT"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "PREIS"
+              },
+              {
+                "confidence" : 1,
+                "text" : "010437 004275"
+              },
+              {
+                "confidence" : 1,
+                "text" : "100 g enthalten durchschnittlich:"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "% der RM'"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Energie"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1206 kJ\/291 kcal"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "15%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon gesättigte Fettsäuren"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "25 g"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "35 %"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "16 g"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "81 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "7,0 g"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "3 %"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "6,8 g"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "8%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "9,9g"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "20 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3,1 g"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "52 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "IRM: Referenzmenge für einen durchschnittlichen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Erwachsenen (8400 kJ\/2000 kcal)."
+              },
+              {
+                "confidence" : 1,
+                "text" : "8 Eckerl ="
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "e 250 g"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 245.09999999999999,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "9S190S"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "BY 70025"
+              },
+              {
+                "confidence" : 1,
+                "text" : "EG"
+              },
+              {
+                "confidence" : 1,
+                "text" : "27.03.2027"
+              },
+              {
+                "confidence" : 1,
+                "text" : "L6258B11"
+              },
+              {
+                "confidence" : 1,
+                "text" : "14:30"
+              },
+              {
+                "confidence" : 1,
+                "text" : "9"
+              },
+              {
+                "confidence" : 1,
+                "text" : "V-"
+              },
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GEPRUFTE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "QUALITAT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DISKONT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "PREIS"
+              },
+              {
+                "confidence" : 1,
+                "text" : "010437 004275"
+              },
+              {
+                "confidence" : 1,
+                "text" : "100 g enthalten durchschnittlich:"
+              },
+              {
+                "confidence" : 1,
+                "text" : "% der RM'"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Energie"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1206 kJ\/291 kcal"
+              },
+              {
+                "confidence" : 1,
+                "text" : "15%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon gesättigte Fettsäuren"
+              },
+              {
+                "confidence" : 1,
+                "text" : "25 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "35 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "16 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "81 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 1,
+                "text" : "7,0 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "6,8 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "8%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 1,
+                "text" : "9,9 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "20 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3,1 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "52 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "IRM: Referenzmenge für einen durchschnittlichen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Erwachsenen (8400 kJ\/2000 kcal)."
+              },
+              {
+                "confidence" : 1,
+                "text" : "8 Eckerl ="
+              },
+              {
+                "confidence" : 1,
+                "text" : "e 250 g"
+              }
+            ]
+          },
+          "pixelSize" : "960x720"
+        },
+        "C_gray_stretch" : {
+          "histogramPercentiles" : {
+            "p1" : 0.015686274509803921,
+            "p99" : 0.62352941176470589
+          },
+          "languageCorrectionOff" : {
+            "elapsedMs" : 204.90000000000001,
+            "lines" : [
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "9SL90S"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "BY 70025"
+              },
+              {
+                "confidence" : 1,
+                "text" : "EG"
+              },
+              {
+                "confidence" : 1,
+                "text" : "27.03.2027"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "L6258B11 14:30"
+              },
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GEPRUFTE"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "QUALITAT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "ZUM"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DISKONT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "PREIS"
+              },
+              {
+                "confidence" : 1,
+                "text" : "9"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "010437 004275"
+              },
+              {
+                "confidence" : 1,
+                "text" : "100 g enthalten durchschnittlich:"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "% der RM'"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "EnergieR"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1206 kJ\/291 kcal"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "15 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "25 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon gesättigte Fettsäuren"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "35 %"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "16 g"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "81 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "7,0 g"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "3%"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "6,8 g"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "8%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "9,9 g"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "20%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3,1 g"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "52 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "'RM: Referenzmenge für einen durchschnittlichen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Erwachsenen (8400 kJ\/2000 kcal)."
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "8 Eckerl ="
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "e 250 g"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 302.19999999999999,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "9SL90S"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "BY 70025"
+              },
+              {
+                "confidence" : 1,
+                "text" : "EG"
+              },
+              {
+                "confidence" : 1,
+                "text" : "27.03.2027"
+              },
+              {
+                "confidence" : 1,
+                "text" : "L6258B11 14:30"
+              },
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GEPRUFTE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "QUALITAT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "ZUM"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DISKONT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "PREIS"
+              },
+              {
+                "confidence" : 1,
+                "text" : "9"
+              },
+              {
+                "confidence" : 1,
+                "text" : "010437 004275"
+              },
+              {
+                "confidence" : 1,
+                "text" : "100 g enthalten durchschnittlich:"
+              },
+              {
+                "confidence" : 1,
+                "text" : "% der RM'"
+              },
+              {
+                "confidence" : 1,
+                "text" : "EnergieR"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1206 kJ\/291 kcal"
+              },
+              {
+                "confidence" : 1,
+                "text" : "15 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 1,
+                "text" : "25 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon gesättigte Fettsäuren"
+              },
+              {
+                "confidence" : 1,
+                "text" : "35 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "16 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "81 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 1,
+                "text" : "7,0 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "6,8 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "8%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 1,
+                "text" : "9,9 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "20%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3,1 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "52 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "'RM: Referenzmenge für einen durchschnittlichen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Erwachsenen (8400 kJ\/2000 kcal)."
+              },
+              {
+                "confidence" : 1,
+                "text" : "8 Eckerl ="
+              },
+              {
+                "confidence" : 1,
+                "text" : "e 250 g"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "exifOrientation" : 6,
+      "file" : "IMG_3305.HEIC",
+      "pixelHeight" : 3024,
+      "pixelWidth" : 4032,
+      "variants" : {
+        "A_original" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 186,
+            "lines" : [
+              {
+                "confidence" : 0.5,
+                "text" : "lonzentriel"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "h tierisches"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "me. Zuckef,"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Kann Spuren"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "alten. Dféses"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "kaufbewa"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "sren"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "nlestens haltbar"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "azione Consorzio"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "giano Reggiano."
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Fece bei mitlerer"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "eeduch umrüchren."
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "a mikrowellen-"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "erc be 800 Waltl"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "vein Appett!"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "CLTENFRT"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "LIDL"
+              },
+              {
+                "confidence" : 1,
+                "text" : "~170677172~"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "davon gesättigte ie"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Ballaststoffe"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2044 8721"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "La Doria Sp.Ae"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "IT-43122 Parma ()"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "4BRICHTIE TE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Deckel"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Gelbe Tonne"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "C\/FE"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 274.69999999999999,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "lonzentriel"
+              },
+              {
+                "confidence" : 1,
+                "text" : "h tierisches"
+              },
+              {
+                "confidence" : 1,
+                "text" : "me. Zucket,"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kann Spuren"
+              },
+              {
+                "confidence" : 1,
+                "text" : "alten. Dféses"
+              },
+              {
+                "confidence" : 1,
+                "text" : "kaufbewa"
+              },
+              {
+                "confidence" : 1,
+                "text" : "tren"
+              },
+              {
+                "confidence" : 1,
+                "text" : "lestens haltbar"
+              },
+              {
+                "confidence" : 1,
+                "text" : "zione Consorzio"
+              },
+              {
+                "confidence" : 1,
+                "text" : "giano Reggiano."
+              },
+              {
+                "confidence" : 1,
+                "text" : "Face bei mitlerer"
+              },
+              {
+                "confidence" : 1,
+                "text" : "educh umrühren."
+              },
+              {
+                "confidence" : 1,
+                "text" : "a mikrowellen-"
+              },
+              {
+                "confidence" : 1,
+                "text" : "arc be 800 Walt"
+              },
+              {
+                "confidence" : 1,
+                "text" : "von Appetit!"
+              },
+              {
+                "confidence" : 1,
+                "text" : "LIDL"
+              },
+              {
+                "confidence" : 1,
+                "text" : "~170677172~"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon gesättigte ic"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Ballaststoffe"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2044 8721"
+              },
+              {
+                "confidence" : 1,
+                "text" : "La Doria Sp.Age"
+              },
+              {
+                "confidence" : 1,
+                "text" : "IT-43122 Parma ()"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Deckel"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Gelbe Tonne"
+              },
+              {
+                "confidence" : 1,
+                "text" : "C\/FE"
+              }
+            ]
+          }
+        },
+        "B_960_jpeg_q0.5" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 112.8,
+            "lines" : [
+              {
+                "confidence" : 0.5,
+                "text" : "lonzentrier"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "tierisches"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "me. Zuckef,"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Cann Spuren"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "iten. Deses"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "AITDENZ"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "dletens haltbar"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "azione Consorzio"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "jino Reggiano."
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "cace be mitlerer"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "taurch umrühren."
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "c milrowellen"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "enbe B0O Watt"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "CUTENFRA"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "CLUTENERE"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "LIDI."
+              },
+              {
+                "confidence" : 1,
+                "text" : "Energie"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "davon gesätigțeie."
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "-170677172~"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Ballaststoffe"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "La Doria Sp.i"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "2044 8721"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "IT-43122 Pamma )"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "43 RICHIE TEN"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Deckel"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Gelbe Tonne"
+              },
+              {
+                "confidence" : 1,
+                "text" : "C\/FE"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 205,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "lonzentrier"
+              },
+              {
+                "confidence" : 1,
+                "text" : "E tierisches"
+              },
+              {
+                "confidence" : 1,
+                "text" : "me. Zuckef,"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kann Spuren"
+              },
+              {
+                "confidence" : 1,
+                "text" : "iten. Deses"
+              },
+              {
+                "confidence" : 1,
+                "text" : "detens haltbar"
+              },
+              {
+                "confidence" : 1,
+                "text" : "zione Consorzio"
+              },
+              {
+                "confidence" : 1,
+                "text" : "jino Reggiano."
+              },
+              {
+                "confidence" : 1,
+                "text" : "race bei mitlerer"
+              },
+              {
+                "confidence" : 1,
+                "text" : "truch umrühren."
+              },
+              {
+                "confidence" : 1,
+                "text" : "a miltowellen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "en be BOO Watt"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GUTENFRA"
+              },
+              {
+                "confidence" : 1,
+                "text" : "CLUTENTRE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "LIDI."
+              },
+              {
+                "confidence" : 1,
+                "text" : "Energie"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon gesätigte e"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "-170677172~"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Ballaststoffe"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 1,
+                "text" : "La Doria Spie"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2044 8721"
+              },
+              {
+                "confidence" : 1,
+                "text" : "IT-43122 Parma"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Deckel"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Gelbe Tonne"
+              },
+              {
+                "confidence" : 1,
+                "text" : "C\/FE"
+              }
+            ]
+          },
+          "pixelSize" : "960x720"
+        },
+        "C_gray_stretch" : {
+          "histogramPercentiles" : {
+            "p1" : 0.074509803921568626,
+            "p99" : 0.92549019607843142
+          },
+          "languageCorrectionOff" : {
+            "elapsedMs" : 186.80000000000001,
+            "lines" : [
+              {
+                "confidence" : 0.5,
+                "text" : "izentrien"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "tierisches"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "1c. Zucket,"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : ":ln Spuren"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "iten. Dreses"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "sufbewa"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "sen"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "estens haltbar"
+              },
+              {
+                "confidence" : 1,
+                "text" : "azione Consorzio"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "giano Reggiano."
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Face bei mitlerer"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Fetuch umrühren."
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "ae mikrowellen-"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "arche 800 Watt"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "vcun Appetit!"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "CLTENFRT"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "•"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "•"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "LODL"
+              },
+              {
+                "confidence" : 1,
+                "text" : "~170677172~"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "MARA"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "merer"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "davon gesättigte Fe"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Ballaststoffe"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2044 8721"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "La Doria Sp.ATe"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "IT-43122 Parma (L"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "ARICHIC TEN"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Deckel"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Gelbe Tonne"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 287.39999999999998,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "izentrien"
+              },
+              {
+                "confidence" : 1,
+                "text" : "tierisches"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1c. Zucket,"
+              },
+              {
+                "confidence" : 1,
+                "text" : ":lin Spuren"
+              },
+              {
+                "confidence" : 1,
+                "text" : "iten. Dreses"
+              },
+              {
+                "confidence" : 1,
+                "text" : "sufbewa"
+              },
+              {
+                "confidence" : 1,
+                "text" : "sen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "estens haltbar"
+              },
+              {
+                "confidence" : 1,
+                "text" : "azione Consorzio"
+              },
+              {
+                "confidence" : 1,
+                "text" : "giano Reggiano."
+              },
+              {
+                "confidence" : 1,
+                "text" : "Face be mitterer"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Peduch umrühren."
+              },
+              {
+                "confidence" : 1,
+                "text" : "a mikrowellen-"
+              },
+              {
+                "confidence" : 1,
+                "text" : "arche 800 Watt"
+              },
+              {
+                "confidence" : 1,
+                "text" : "vin Appetit!"
+              },
+              {
+                "confidence" : 1,
+                "text" : "CLUTENFRE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "•"
+              },
+              {
+                "confidence" : 1,
+                "text" : "•"
+              },
+              {
+                "confidence" : 1,
+                "text" : "LODI"
+              },
+              {
+                "confidence" : 1,
+                "text" : "~170677172~"
+              },
+              {
+                "confidence" : 1,
+                "text" : "MARA"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon gesättigte Fe"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Ballaststoffe"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2044 8721"
+              },
+              {
+                "confidence" : 1,
+                "text" : "La Doria S.p.ATe"
+              },
+              {
+                "confidence" : 1,
+                "text" : "IT-43122 Parma (L"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "RICHIE TEN"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Deckel"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Gelbe Tonne"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "exifOrientation" : 6,
+      "file" : "IMG_3306.HEIC",
+      "pixelHeight" : 3024,
+      "pixelWidth" : 4032,
+      "variants" : {
+        "A_original" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 120.90000000000001,
+            "lines" : [
+              {
+                "confidence" : 0.5,
+                "text" : "10:34 FD5 NA32"
+              },
+              {
+                "confidence" : 1,
+                "text" : "29 10 2028 LR302"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 128.30000000000001,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "10:34 FD5 NA32"
+              },
+              {
+                "confidence" : 1,
+                "text" : "29 10 2028 LR302"
+              }
+            ]
+          }
+        },
+        "B_960_jpeg_q0.5" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 62.799999999999997,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "10:34 FD5 NA32"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "29 10 2028"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "LR302"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 70.900000000000006,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "10:34 FD5 NA32"
+              },
+              {
+                "confidence" : 1,
+                "text" : "29 10 2028"
+              },
+              {
+                "confidence" : 1,
+                "text" : "LR 302"
+              }
+            ]
+          },
+          "pixelSize" : "960x720"
+        },
+        "C_gray_stretch" : {
+          "histogramPercentiles" : {
+            "p1" : 0.086274509803921567,
+            "p99" : 0.9137254901960784
+          },
+          "languageCorrectionOff" : {
+            "elapsedMs" : 126.40000000000001,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "10:34"
+              },
+              {
+                "confidence" : 1,
+                "text" : "29"
+              },
+              {
+                "confidence" : 1,
+                "text" : "10"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 123.09999999999999,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "10:34"
+              },
+              {
+                "confidence" : 1,
+                "text" : "29"
+              },
+              {
+                "confidence" : 1,
+                "text" : "10"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "exifOrientation" : 6,
+      "file" : "IMG_3307.HEIC",
+      "pixelHeight" : 3024,
+      "pixelWidth" : 4032,
+      "variants" : {
+        "A_original" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 137.09999999999999,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "004283 008402\">"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 151.19999999999999,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1 004283 008402\">"
+              }
+            ]
+          }
+        },
+        "B_960_jpeg_q0.5" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 73.299999999999997,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "9 004283 008402\">"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 80.400000000000006,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 1,
+                "text" : "9 004283 008402\">"
+              }
+            ]
+          },
+          "pixelSize" : "960x720"
+        },
+        "C_gray_stretch" : {
+          "histogramPercentiles" : {
+            "p1" : 0.039215686274509803,
+            "p99" : 0.85882352941176465
+          },
+          "languageCorrectionOff" : {
+            "elapsedMs" : 147.80000000000001,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "9"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "004283 008402\">"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 159.40000000000001,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 1,
+                "text" : "9"
+              },
+              {
+                "confidence" : 1,
+                "text" : "004283 008402\">"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "exifOrientation" : 1,
+      "file" : "photo_2026-11-30 17.52.40.jpeg",
+      "pixelHeight" : 1280,
+      "pixelWidth" : 960,
+      "variants" : {
+        "A_original" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 154.09999999999999,
+            "lines" : [
+              {
+                "confidence" : 0.5,
+                "text" : "95190S"
+              },
+              {
+                "confidence" : 1,
+                "text" : "BY 70025"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "EG"
+              },
+              {
+                "confidence" : 1,
+                "text" : "8"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "B"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "1"
+              },
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GEPRUFTE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "QUALITÄT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DISKONT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "PREIS"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "9 010437 004275"
+              },
+              {
+                "confidence" : 1,
+                "text" : "100 g enthalten durchschnittlich:"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Energie"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1206 kJ\/291 kcal"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "25g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon gesättigte Fettsäuren"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "16 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "2,0 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "6,8 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "9,9g"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "3,1 g"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "% der RM'"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "15%"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "35 %"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "81%"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "3 %"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "8 %"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "20%"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "52 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "'RM: Referenzmenge für einen durchschnittlichen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Erwachsenen (8400 kJ\/2000 kcal)."
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "8 Eckerl ="
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "e 250 g"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 265.60000000000002,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "95190S"
+              },
+              {
+                "confidence" : 1,
+                "text" : "BY 70025"
+              },
+              {
+                "confidence" : 1,
+                "text" : "EG"
+              },
+              {
+                "confidence" : 1,
+                "text" : "8"
+              },
+              {
+                "confidence" : 1,
+                "text" : "B"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1"
+              },
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GEPRÜFTE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "QUALITÄT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DISKONT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "PREIS"
+              },
+              {
+                "confidence" : 1,
+                "text" : "9 010437 004275"
+              },
+              {
+                "confidence" : 1,
+                "text" : "100 g enthalten durchschnittlich:"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Energie"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1206 kJ\/291 kcal"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 1,
+                "text" : "25 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon gesättigte Fettsäuren"
+              },
+              {
+                "confidence" : 1,
+                "text" : "16 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2,0 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 1,
+                "text" : "6,8 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 1,
+                "text" : "9,9 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3,1 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "% der RM'"
+              },
+              {
+                "confidence" : 1,
+                "text" : "15%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "35%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "81%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "8 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "20%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "52 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "'RM: Referenzmenge für einen durchschnittlichen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Erwachsenen (8400 kJ\/2000 kcal)."
+              },
+              {
+                "confidence" : 1,
+                "text" : "8 Eckerl ="
+              },
+              {
+                "confidence" : 1,
+                "text" : "e 250 g"
+              }
+            ]
+          }
+        },
+        "C_gray_stretch" : {
+          "histogramPercentiles" : {
+            "p1" : 0.035294117647058823,
+            "p99" : 0.70588235294117652
+          },
+          "languageCorrectionOff" : {
+            "elapsedMs" : 152.30000000000001,
+            "lines" : [
+              {
+                "confidence" : 0.5,
+                "text" : "95190S"
+              },
+              {
+                "confidence" : 1,
+                "text" : "BY 70025"
+              },
+              {
+                "confidence" : 1,
+                "text" : "EG"
+              },
+              {
+                "confidence" : 1,
+                "text" : "27"
+              },
+              {
+                "confidence" : 1,
+                "text" : ".03"
+              },
+              {
+                "confidence" : 1,
+                "text" : "8"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2027"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "*2***"
+              },
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GEPRUFTE"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "QUALITÄT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "ZUM"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DISKONT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "PREIS"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "9 010437 004275"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "100 g enthalten durchschnittlich:"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Energie"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1206 kJ\/291 kcal"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "25 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon gesättigte Fettsauren"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "16 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "2,0 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "6,8 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "9,9g"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "3,1 g"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "% der RM'"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "15%"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "35 %"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "81%"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "3 %"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "8 %"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "20 %"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "52 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "'RM: Referenzmenge für einen durchschnittlichen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Erwachsenen (8400 kJ\/2000 kcal)."
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "8 Eckerl ="
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "e 250g ("
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 271.19999999999999,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "95190S"
+              },
+              {
+                "confidence" : 1,
+                "text" : "BY 70025"
+              },
+              {
+                "confidence" : 1,
+                "text" : "EG"
+              },
+              {
+                "confidence" : 1,
+                "text" : "27"
+              },
+              {
+                "confidence" : 1,
+                "text" : ".03"
+              },
+              {
+                "confidence" : 1,
+                "text" : "8"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2027"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2***"
+              },
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GEPRÜFTE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "QUALITÄT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "ZUM"
+              },
+              {
+                "confidence" : 1,
+                "text" : "DISKONT"
+              },
+              {
+                "confidence" : 1,
+                "text" : "PREIS"
+              },
+              {
+                "confidence" : 1,
+                "text" : "9 010437 004275"
+              },
+              {
+                "confidence" : 1,
+                "text" : "100 g enthalten durchschnittlich:"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Energie"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1206 kJ\/291 kcal"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett"
+              },
+              {
+                "confidence" : 1,
+                "text" : "25 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon gesättigte Fettsäuren"
+              },
+              {
+                "confidence" : 1,
+                "text" : "16 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kohlenhydrate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2,0 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "davon Zucker"
+              },
+              {
+                "confidence" : 1,
+                "text" : "6,8 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Eiweiß"
+              },
+              {
+                "confidence" : 1,
+                "text" : "9,9 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Salz"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3,1 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "% der RM'"
+              },
+              {
+                "confidence" : 1,
+                "text" : "15%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "35 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "81 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "8 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "20 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "52 %"
+              },
+              {
+                "confidence" : 1,
+                "text" : "'RM: Referenzmenge für einen durchschnittlichen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Erwachsenen (8400 kJ\/2000 kcal)."
+              },
+              {
+                "confidence" : 1,
+                "text" : "8 Eckerl ="
+              },
+              {
+                "confidence" : 1,
+                "text" : "e 250g ("
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "exifOrientation" : 1,
+      "file" : "photo_2026-11-30 17.52.54.jpeg",
+      "pixelHeight" : 1280,
+      "pixelWidth" : 960,
+      "variants" : {
+        "A_original" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 161.19999999999999,
+            "lines" : [
+              {
+                "confidence" : 0.5,
+                "text" : "Strcichgold"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "10.34 FD5 NA32"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "29 10 2028 LR30"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "ВILA"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "UCE"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "330 ml"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Tomatensauce mit Ru"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Eund Parmigian Ag"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "6% Rucola, 5% Parmigialg leggiano a UL (MIX"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Lutaten: 68% gehackte"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "mäten, 9% Tomati"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "tab), Zwiebel, SonnenBemenoi."
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Khetlauct"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Spelisesalz, Sätureregulartor ichsae, Somae"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "von anderen Schalenfrüanten und Be"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Produkt ist glutentrei. tc dem oheae"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Dis: siehe Deckel."
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "end innerhalb von 4 Tagen verzehren. Unger"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "350 g e\/330 ml"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Zubereitungsempie"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Im Topf: Ervämmen Se-2"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Hitze ca. 5 Minute. Daecie taune"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "ca. 5 Min."
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "800W"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "In der Mikrowelle i"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "geeigneten Gesuhir an"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1-2 Min."
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "ca. 1-2 Minuren ermlmee sa"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 278.60000000000002,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "Strcichgold"
+              },
+              {
+                "confidence" : 1,
+                "text" : "10.34 FD5 NA32"
+              },
+              {
+                "confidence" : 1,
+                "text" : "29 10 2028 LR30"
+              },
+              {
+                "confidence" : 1,
+                "text" : "BILA"
+              },
+              {
+                "confidence" : 1,
+                "text" : "AUCE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "330 ml"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Tomatensauce mit Ru"
+              },
+              {
+                "confidence" : 1,
+                "text" : "E und Parmigian Ag"
+              },
+              {
+                "confidence" : 1,
+                "text" : "6% Rucola, 5% Parmigials leggiano aUL MEX"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Lataten: 68% gehackte"
+              },
+              {
+                "confidence" : 1,
+                "text" : "maten, 9% Tomati"
+              },
+              {
+                "confidence" : 1,
+                "text" : "tab), Zwiebel, SonnenBemenoi."
+              },
+              {
+                "confidence" : 1,
+                "text" : "Khetlauct"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Speisesalz, Saureregular ichse Seme"
+              },
+              {
+                "confidence" : 1,
+                "text" : "von anderen Schalentranten und Be"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Produkt ist glutentrei. ch de dene"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Dis: siehe Deckel."
+              },
+              {
+                "confidence" : 1,
+                "text" : "end innerhalb von 4 Tagen verzehren. Unger"
+              },
+              {
+                "confidence" : 1,
+                "text" : "350 g e\/330 ml"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Zubereitungsemple"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Im Topf: Ervammen Se 2"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Hitze ca. 5 Minute De tene"
+              },
+              {
+                "confidence" : 1,
+                "text" : "ca. 5 Min."
+              },
+              {
+                "confidence" : 1,
+                "text" : "800W"
+              },
+              {
+                "confidence" : 1,
+                "text" : "In der Mikrowelle in"
+              },
+              {
+                "confidence" : 1,
+                "text" : "geeigneten Geschie an"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1-2 Min."
+              }
+            ]
+          }
+        },
+        "C_gray_stretch" : {
+          "histogramPercentiles" : {
+            "p1" : 0.039215686274509803,
+            "p99" : 0.80392156862745101
+          },
+          "languageCorrectionOff" : {
+            "elapsedMs" : 162.69999999999999,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "Strcichgold"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "F0"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "34 FD5 NA32"
+              },
+              {
+                "confidence" : 1,
+                "text" : "29"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "T0 2028 LR302"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "BIRLЛ"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "NCE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Tomatensauce mit Ru"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Zutaten: 68% gehackte"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "_und Parmigias"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "aten, 9% Tonar"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "6% Rucola, 5% Parmigian Regglano g 4"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "80), Zwiebel, SonnenBemmendl, Kholea"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Speisesalz Säureregulator Milchsäure, Sch"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "von anderen Schalenfrdthten and Erdn"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Predukt ist glutentrel. tech dem dftaer:"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "und innerhalb von 4 Tagen verzehnen Uge"
+              },
+              {
+                "confidence" : 1,
+                "text" : "bis: siehe Deckel."
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "350 g e\/330 ml"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Zubereitungsempte"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Im Topt: Ervärmen-Sel22"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "Hite ca S itirtete . aeceaea"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "ca. 5 Min."
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "In der Mikrowelle- Tn"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "800W"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1-2 Min."
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "geeigneten Geschir atey"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "ca. 1-2 Minuten ern"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 263.39999999999998,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "Streichgold"
+              },
+              {
+                "confidence" : 1,
+                "text" : "29"
+              },
+              {
+                "confidence" : 1,
+                "text" : "34 FD5 NA32"
+              },
+              {
+                "confidence" : 1,
+                "text" : "T0 2028 LR302"
+              },
+              {
+                "confidence" : 1,
+                "text" : "NCE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Tomatensauce mit Ru"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Zutaten: 68% gehackte"
+              },
+              {
+                "confidence" : 1,
+                "text" : "_und Parmigias"
+              },
+              {
+                "confidence" : 1,
+                "text" : "aten, 9% Tonar"
+              },
+              {
+                "confidence" : 1,
+                "text" : "6% Rucola, 5% Parmigian Reggian g 4"
+              },
+              {
+                "confidence" : 1,
+                "text" : "80), Zwiebel, SonnenBe mendl, Khol"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Speisesalz Säureregulator Milchsäure, Sch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "von anderen Schalenfrühten and Erde"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Predukt ist glutentre. ech dem fere"
+              },
+              {
+                "confidence" : 1,
+                "text" : "und innerhalb von 4 Tagen verzehnen Use"
+              },
+              {
+                "confidence" : 1,
+                "text" : "bis: siehe Deckel."
+              },
+              {
+                "confidence" : 1,
+                "text" : "350 g e\/330 ml"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Zubereitungsemple"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Im Topf: Erwärmen Se l"
+              },
+              {
+                "confidence" : 1,
+                "text" : "ca. 5 Min."
+              },
+              {
+                "confidence" : 1,
+                "text" : "800 W"
+              },
+              {
+                "confidence" : 1,
+                "text" : "1-2 Min."
+              },
+              {
+                "confidence" : 1,
+                "text" : "In der Mikrowelle Te"
+              },
+              {
+                "confidence" : 1,
+                "text" : "geeigneten Geschir ate"
+              },
+              {
+                "confidence" : 1,
+                "text" : "ca. 1-2 Minuten ern"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "exifOrientation" : 1,
+      "file" : "photo_2026-11-30 17.52.56.jpeg",
+      "pixelHeight" : 1280,
+      "pixelWidth" : 960,
+      "variants" : {
+        "A_original" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 103.2,
+            "lines" : [
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "OSSEE"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "clevor"
+              },
+              {
+                "confidence" : 1,
+                "text" : "HAL"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "VOlL"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "12.2620356"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "3."
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Kämtnermilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Vollmilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "3,5%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett\/grassi"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "AMA"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "GOTESIEGEL"
+              },
+              {
+                "confidence" : 1,
+                "text" : "TIERHALTUNG"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "-PLUS"
+              },
+              {
+                "confidence" : 1,
+                "text" : "10053053"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "e 500 ml"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 137.5,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "clevor"
+              },
+              {
+                "confidence" : 1,
+                "text" : "HAL"
+              },
+              {
+                "confidence" : 1,
+                "text" : "VOlL"
+              },
+              {
+                "confidence" : 1,
+                "text" : "12.26 203056"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3."
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kärtnermilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Vollmilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3,5%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett\/grassi"
+              },
+              {
+                "confidence" : 1,
+                "text" : "AMA"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GOTESIEGEL"
+              },
+              {
+                "confidence" : 1,
+                "text" : "TIERHALTUNG"
+              },
+              {
+                "confidence" : 1,
+                "text" : "- PLUS"
+              },
+              {
+                "confidence" : 1,
+                "text" : "10053053"
+              },
+              {
+                "confidence" : 1,
+                "text" : "e 500 ml"
+              }
+            ]
+          }
+        },
+        "C_gray_stretch" : {
+          "histogramPercentiles" : {
+            "p1" : 0.043137254901960784,
+            "p99" : 0.84313725490196079
+          },
+          "languageCorrectionOff" : {
+            "elapsedMs" : 107.40000000000001,
+            "lines" : [
+              {
+                "confidence" : 0.5,
+                "text" : "clevar"
+              },
+              {
+                "confidence" : 1,
+                "text" : "HAL"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "VOLL"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "13-12.26 25930362"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Käminermilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Vollmilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "3,5%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett\/grassi"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "AMA"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "GOTESIEGEL"
+              },
+              {
+                "confidence" : 1,
+                "text" : "TIERHALTUNG"
+              },
+              {
+                "confidence" : 1,
+                "text" : "PLUS"
+              },
+              {
+                "confidence" : 1,
+                "text" : "10053053"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "e 500 ml"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 145.40000000000001,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "clevar"
+              },
+              {
+                "confidence" : 1,
+                "text" : "HAL"
+              },
+              {
+                "confidence" : 1,
+                "text" : "VOLL"
+              },
+              {
+                "confidence" : 1,
+                "text" : "13-12.26 25930362"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kämmermilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Vollmilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3,5%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett\/grassi"
+              },
+              {
+                "confidence" : 1,
+                "text" : "AMA"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GOTESIEGEL"
+              },
+              {
+                "confidence" : 1,
+                "text" : "TIERHALTUNG"
+              },
+              {
+                "confidence" : 1,
+                "text" : "PLUS"
+              },
+              {
+                "confidence" : 1,
+                "text" : "10053053"
+              },
+              {
+                "confidence" : 1,
+                "text" : "e 500 ml"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "exifOrientation" : 1,
+      "file" : "photo_2026-11-30 17.52.58.jpeg",
+      "pixelHeight" : 1280,
+      "pixelWidth" : 960,
+      "variants" : {
+        "A_original" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 103.2,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Käminermilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Vollmilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "3,5%"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Fett\/grassi"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "HUTZI"
+              },
+              {
+                "confidence" : 1,
+                "text" : "OHNE"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Sen"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "TECHNIK"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "EE2OESTEL1E"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 124.59999999999999,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Käminermilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Vollmilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3,5%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett\/grassi"
+              },
+              {
+                "confidence" : 1,
+                "text" : "OHNE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Sen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "TECHNIK"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "BERGESELE"
+              }
+            ]
+          }
+        },
+        "C_gray_stretch" : {
+          "histogramPercentiles" : {
+            "p1" : 0.066666666666666666,
+            "p99" : 0.85098039215686272
+          },
+          "languageCorrectionOff" : {
+            "elapsedMs" : 99.900000000000006,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "Köminermilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Vollmilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "3,5%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett\/grassi"
+              },
+              {
+                "confidence" : 1,
+                "text" : "OHNE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Sen"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "TECHNIK"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "КЕКОЕЕТЕНТЕ"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "CHUTZI"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "GU"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 127.7,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Kaminermilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Vollmilch"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Latte intero"
+              },
+              {
+                "confidence" : 1,
+                "text" : "3,5%"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Fett\/grassi"
+              },
+              {
+                "confidence" : 1,
+                "text" : "OHNE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Sen"
+              },
+              {
+                "confidence" : 1,
+                "text" : "TECHNIK"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "HEKOBETEHE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "CHUTZI"
+              },
+              {
+                "confidence" : 1,
+                "text" : "GU"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "exifOrientation" : 1,
+      "file" : "photo_2026-11-30 17.53.00.jpeg",
+      "pixelHeight" : 1280,
+      "pixelWidth" : 960,
+      "variants" : {
+        "A_original" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 100.40000000000001,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "Deluxe"
+              },
+              {
+                "confidence" : 1,
+                "text" : "TOMATENSAUCE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "mit aromatischem Rucola und"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Parmigiano Reggiano"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "PARMESAN UND RUCOLA SORGEN"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "FUR DIE FEINWÜRZIGE NOTE"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "330 ml"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 116.7,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "Deluxe"
+              },
+              {
+                "confidence" : 1,
+                "text" : "TOMATENSAUCE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "mit aromatischem Rucola und"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Parmigiano Reggiano"
+              },
+              {
+                "confidence" : 1,
+                "text" : "PARMESAN UND RUCOLA SORGEN"
+              },
+              {
+                "confidence" : 1,
+                "text" : "FUR DIE FEINWÜRZIGE NOTE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "330 ml"
+              }
+            ]
+          }
+        },
+        "C_gray_stretch" : {
+          "histogramPercentiles" : {
+            "p1" : 0.039215686274509803,
+            "p99" : 0.70196078431372544
+          },
+          "languageCorrectionOff" : {
+            "elapsedMs" : 95.099999999999994,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "Deluxe"
+              },
+              {
+                "confidence" : 1,
+                "text" : "TOMATENSAUCE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "mit aromatischem Rucola und"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Parmigiano Reggiano"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "HENESAN UND RUCOLA SORGEN"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "HA SE FEWÜRZIGE NOTE"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "330 ml"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 123.90000000000001,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "Deluxe"
+              },
+              {
+                "confidence" : 1,
+                "text" : "TOMATENSAUCE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "mit aromatischem Rucola und"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Parmigiano Reggiano"
+              },
+              {
+                "confidence" : 1,
+                "text" : "ENESAN UND RUCOLA SORGEN"
+              },
+              {
+                "confidence" : 1,
+                "text" : "330 ml"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "exifOrientation" : 1,
+      "file" : "photo_2026-11-30 17.53.02.jpeg",
+      "pixelHeight" : 1280,
+      "pixelWidth" : 960,
+      "variants" : {
+        "A_original" : {
+          "languageCorrectionOff" : {
+            "elapsedMs" : 104.3,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "SCHMELZKASE"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "ECKERLMiX"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "2X KRÄUTER,"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "2X PUTENSCHiNKEN,"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "2x CLASSIC,"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2X PAPRIKA"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "250 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Serviervorschlag"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 132,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "SCHMELZKASE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "ECKERL MiX"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2X KRÄUTER,"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2X PUTENSCHiNKEN,"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2x CLASSIC,"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2X PAPRIKA"
+              },
+              {
+                "confidence" : 1,
+                "text" : "250 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Serviervorschlag"
+              }
+            ]
+          }
+        },
+        "C_gray_stretch" : {
+          "histogramPercentiles" : {
+            "p1" : 0.031372549019607843,
+            "p99" : 0.72549019607843135
+          },
+          "languageCorrectionOff" : {
+            "elapsedMs" : 105.8,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "SCHMELZKASE"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "ECKERLMiX"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "2X KRÄUTER,"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "2X PUTENSCHİNKEN,"
+              },
+              {
+                "confidence" : 0.30000001192092896,
+                "text" : "2x CLASSIC,"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "2XPAPRIKA"
+              },
+              {
+                "confidence" : 0.5,
+                "text" : "250 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Serviervorschlag"
+              }
+            ]
+          },
+          "languageCorrectionOn" : {
+            "elapsedMs" : 135.40000000000001,
+            "lines" : [
+              {
+                "confidence" : 1,
+                "text" : "clever"
+              },
+              {
+                "confidence" : 1,
+                "text" : "SCHMELZKASE"
+              },
+              {
+                "confidence" : 1,
+                "text" : "ECKERL MiX"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2X KRÄUTER,"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2X PUTENSCHİNKEN,"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2x CLASSIC,"
+              },
+              {
+                "confidence" : 1,
+                "text" : "2X PAPRIKA"
+              },
+              {
+                "confidence" : 1,
+                "text" : "250 g"
+              },
+              {
+                "confidence" : 1,
+                "text" : "Serviervorschlag"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "note" : "Mac only. Timings are per request after one discarded warm-up run per variant. They say nothing about an iPhone.",
+  "os" : "Version 26.7.3 (Build 25G342)",
+  "recognitionLevel" : "accurate",
+  "requestedLanguages" : [
+    "de-DE",
+    "en-US"
+  ],
+  "tool" : "scripts\/vision-ocr-check-closeups.swift"
+}
