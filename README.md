@@ -91,6 +91,31 @@ The full list of open questions is in `KIRO-HANDOFF.md` and `.kiro/specs/reap-ea
 - Recipe search sends the **names** of the selected products to TheMealDB.
 - Photos are processed on the device by Apple Vision and are not uploaded.
 
+## Try the test build
+
+A phone build cannot be shared for free: TestFlight and any installable `.ipa` need the paid Apple Developer Program, and a free Apple ID only installs on devices registered to its owner. So the test build is an **iOS Simulator build** (a universal x86_64 + arm64 `.app`, Release configuration, JavaScript embedded, no Metro needed).
+
+1. Download `ReapEat-simulator.zip` from the [Releases page](https://github.com/zhanylturtemirova/ReapEat/releases). SHA-256 of the zip built on 2026-12-02: `d72edd4572a0e91023cf9d76a9b02ada1f421d040ae8a8788ccc4281e0737eff`.
+2. On a Mac with Xcode (built with Xcode 26.6 and tested only on an iOS 26.5 simulator, iPhone 17; the bundle's minimum is iOS 18.0):
+
+```
+unzip ReapEat-simulator.zip
+open -a Simulator
+xcrun simctl boot "iPhone 17"          # or any iPhone; skip if one is already booted
+xcrun simctl install booted ReapEat.app
+xcrun simctl launch booted com.zhanyl.reapeat
+```
+
+3. A six-step test (about 5 minutes; recipe search needs internet and English product names):
+   1. Fridge tab: tap **+**, add "Milk", 500 ml, Best before a date 5 days ahead. Add "Spinach", 200 g, Use by tomorrow.
+   2. Spinach shows the small ghost in a hooded cape above its card (its date is near). Milk does not.
+   3. Cook tab: select both, tap **Find recipes**. If the list is empty, allow more missing ingredients, then tap "Check 10 more recipes".
+   4. Open a recipe, tap **Save recipe**, then **Start cooking**, go through the steps and confirm what you used.
+   5. Fridge: the quantities dropped. Saved tab: the recipe is listed and opens without internet.
+   6. Tap the moon / sun icon at the top right to switch between light and dark.
+
+What the simulator cannot show: the camera. Photo scanning (Add by photo, Cook scan) was exercised in the simulator only on still photos through a development-only button that is not in this Release build, and on one physical iPhone according to the author; there is no screen recording of it in this repository. The build was launched on a clean simulator and reached the Fridge without errors; the six steps above were not re-run on this exact Release build by an agent.
+
 ## How to run
 
 Prerequisites: macOS, Xcode (26.6 was used), Node 24, CocoaPods, and a free Apple ID for a physical device. Expo Go cannot run this app because it has its own Swift module.
