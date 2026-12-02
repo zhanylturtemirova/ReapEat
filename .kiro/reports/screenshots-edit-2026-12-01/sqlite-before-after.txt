@@ -1,0 +1,44 @@
+--- night: BEFORE launch (restored backup) (2026-12-01 21:40:42) ---
+id|name|quantity|unit|expiry|expiry_date|manufacture_date|date_type|is_sample|created_at|updated_at
+f620a529-3728-4eba-a545-4d239abcb1e3|Milk|1.0|l|2026-11-25|1795604400||useby|0|1795718808|1795718808
+cooking_sessions
+0
+
+night: seeded ids tomatoes=ee5efb0e-c716-4763-a4db-4dc7e23c3409 yogurt=e586656e-5855-4390-82b4-2f785aa09f69
+--- night: BEFORE edit (after seeding two lots through InventoryService.add) (2026-12-01 21:40:47) ---
+id|name|quantity|unit|expiry|expiry_date|manufacture_date|date_type|is_sample|created_at|updated_at
+f620a529-3728-4eba-a545-4d239abcb1e3|Milk|1.0|l|2026-11-25|1795604400||useby|0|1795718808|1795718808
+ee5efb0e-c716-4763-a4db-4dc7e23c3409|Tomatoes|400.0|g|2026-12-20|1797764400||bestbefore|0|1796157644|1796157644
+e586656e-5855-4390-82b4-2f785aa09f69|Yogurt|2.0|pcs|2026-12-10|1796900400||useby|0|1796157644|1796157644
+cooking_sessions
+0
+
+--- night: AFTER edit and remove (tomato id ee5efb0e-c716-4763-a4db-4dc7e23c3409, yogurt id e586656e-5855-4390-82b4-2f785aa09f69) (2026-12-01 21:41:24) ---
+id|name|quantity|unit|expiry|expiry_date|manufacture_date|date_type|is_sample|created_at|updated_at
+f620a529-3728-4eba-a545-4d239abcb1e3|Milk|1.0|l|2026-11-25|1795604400||useby|0|1795718808|1795718808
+ee5efb0e-c716-4763-a4db-4dc7e23c3409|Cherry tomatoes|250.0|g|2026-12-02|1796209200||bestbefore|0|1796157644|1796157665
+cooking_sessions
+0
+
+--- day: BEFORE launch (restored backup) (2026-12-01 21:41:25) ---
+id|name|quantity|unit|expiry|expiry_date|manufacture_date|date_type|is_sample|created_at|updated_at
+f620a529-3728-4eba-a545-4d239abcb1e3|Milk|1.0|l|2026-11-25|1795604400||useby|0|1795718808|1795718808
+cooking_sessions
+0
+
+day: seeded ids tomatoes=543805a1-ec7b-4647-b67b-ad8c8d2b1a21 yogurt=3e408b59-6c0b-48dd-ae0e-ad308a8edcc3
+--- day: BEFORE edit (after seeding two lots through InventoryService.add) (2026-12-01 21:41:30) ---
+id|name|quantity|unit|expiry|expiry_date|manufacture_date|date_type|is_sample|created_at|updated_at
+f620a529-3728-4eba-a545-4d239abcb1e3|Milk|1.0|l|2026-11-25|1795604400||useby|0|1795718808|1795718808
+543805a1-ec7b-4647-b67b-ad8c8d2b1a21|Tomatoes|400.0|g|2026-12-20|1797764400||bestbefore|0|1796157687|1796157687
+3e408b59-6c0b-48dd-ae0e-ad308a8edcc3|Yogurt|2.0|pcs|2026-12-10|1796900400||useby|0|1796157687|1796157687
+cooking_sessions
+0
+
+--- day: AFTER edit and remove (tomato id 543805a1-ec7b-4647-b67b-ad8c8d2b1a21, yogurt id 3e408b59-6c0b-48dd-ae0e-ad308a8edcc3) (2026-12-01 21:42:08) ---
+id|name|quantity|unit|expiry|expiry_date|manufacture_date|date_type|is_sample|created_at|updated_at
+f620a529-3728-4eba-a545-4d239abcb1e3|Milk|1.0|l|2026-11-25|1795604400||useby|0|1795718808|1795718808
+543805a1-ec7b-4647-b67b-ad8c8d2b1a21|Cherry tomatoes|250.0|g|2026-12-02|1796209200||bestbefore|0|1796157687|1796157708
+cooking_sessions
+0
+
