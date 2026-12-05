@@ -23,7 +23,7 @@ Checks that `README`/`validation.json` report (unique IDs, schema, sha256, "no u
 
 | ID | Finding | Count / example IDs |
 | --- | --- | --- |
-| D1 | Ingredient name is only a unit (`cloves`, `clove`, `can`). README claims `noUnitOnlyNamesInKnownUnitList: true`; the claim is false | 75: 32188, 28381, 479561, 38515, 424774, 483578, 38143, 404365, 248890, 88223 |
+| D1 | Ingredient name is only a unit (`cloves`, `clove`, `can`). `validation.json` check `noUnitOnlyNamesInKnownUnitList` is true, but it tests a narrow list (weights, volumes, pinch, dash) that deliberately or accidentally omits `clove`, `cloves` and `can`; a green result says nothing about name quality | 75: 32188, 28381, 479561, 38515, 424774, 483578, 38143, 404365, 248890, 88223 |
 | D2 | Name starts with a unit word | 69: 457448, 4258, 66139, 164314 |
 | D3 | Quantity text left in the name | 80 with digits: 203935, 159806, 479673, 23257, 424774, 414107, 15968 |
 | D4 | Name taken from the first wiki link, not the ingredient | 483760 ("1 green bell [[pepper]]" → `pepper`); 15295 (`chopped` instead of feta); 133321 (`boiled` instead of beef); 461943 (`deep frying` instead of cooking oil); 77701 (`black gram` instead of black gram flour); 442591 (`lentil`, `taro` instead of lentil flour and minced vegetables) |
@@ -32,7 +32,7 @@ Checks that `README`/`validation.json` report (unique IDs, schema, sha256, "no u
 | D7 | Optional subsection flattened, `optional` lost | 237175 (5 optional items), 30765 |
 | D8 | "A or B" alternatives reduced to the first item | 817 measure texts contain "or"; 15295, 457220, 461943, 452454, 457339 |
 | D9 | Steps lost or not captured | 40 recipes with unparsed procedure lines; 8 with dropped nested `#*` notes (14077, 156848, 447935, 132675, 166463, 71932, 483790, 4696) |
-| D10 | Wiki gallery markup in steps (README says remnants are excluded) | 12 steps in 56657, 4696, 230109, 294156, 291017, 165066, 66181, 174763, 149410, 234048, 34185 |
+| D10 | Wiki gallery markup in steps | 12 steps in 56657, 4696, 230109, 294156, 291017, 165066, 66181, 174763, 149410, 234048, 34185 |
 | D11 | Maintenance template `{{Incomplete recipe}}` not captured | 25 pages: 483760, 483763, 476554, 483578, 483707, 479561, 483749, 486328, 483579, 471903, 474496, 483127, 483750, 474452 … |
 | D12 | Page category list does not match text | 452454 lists "almond", 483760 lists dryfish/thyme/ginger; none is in the text |
 | D13 | Servings and time are null although 212 source pages have them | do not fill; a later parser task can read them as stated |
@@ -42,7 +42,7 @@ Checks that `README`/`validation.json` report (unique IDs, schema, sha256, "no u
 
 Semantic duplicates: 44 groups share a normalised title. Most are real variants (Guacamole I, II, III and Chile-free; Coq au Vin I to III; Zhug I to III; Hummus I, III and Greek). Titles that differ only by spelling: 483763/452684 (Msemmen/Msemen), 483127/457342 (Nshima/Nsima), 15298/200157 (Tiramisu spelling). One pair has ≥85% ingredient overlap: 439565/439567. Rule: group as variants of one dish in the UI and do not drop any; merge only after a human decision.
 
-Incomplete records: 40 with ≤2 ingredients, 46 with ≤2 steps, 25 flagged by Wikibooks itself (D11). They stay `draft`.
+Possibly incomplete: 40 with ≤2 ingredients, 46 with ≤2 steps. A small count alone does not prove a record is incomplete (Frappé has 5 steps, Igbouh Ahi 3 ingredients, both match the source); these are a review queue. 25 are flagged by Wikibooks itself (D11). All stay `draft`.
 
 ## 4. The 20 checked records
 
@@ -86,13 +86,15 @@ Keep `measureText` and the original ingredient line unchanged. Add a derived fie
 | Strip leading quantity, unit and bracketed amounts | `(½ cup) uncooked rice` → `rice` |
 | Strip prep words after comma or in front | `medium tomatoes, diced` → `tomato` |
 | Singular form | `cloves of garlic` → `garlic` |
-| `clove`/`cloves` is garlic when the line mentions garlic or has no other noun; the spice only when the line says "ground/whole cloves" or "clove (spice)" | 32188, 28381, 479561 |
+| `clove`/`cloves`: garlic only when the same line names garlic (169 lines); spice when the line says whole/ground (13 lines). With no evidence (17 lines, e.g. 424774 "10 cloves", 88223, 19267) the name stays **ambiguous** (garlic or clove spice); recipe context is weak evidence and does not resolve it. *Corrected 2026-12-05; the first version of this row wrongly defaulted to garlic.* | 32188, 28381, 479561 (garlic); 38143 (spice); 424774 (ambiguous) |
 | `pepper` stays ambiguous (black, bell, chilli); resolve from link target or neighbouring word, else mark `ambiguous` and do not match | 483760, 447334, 15295 |
 | Use the head noun of the line, never the first link text | D4 list |
 | Alternatives `A or B` become a group, matching either | 15295, 457220 |
 | Optional marker from text or from an "Optional" subsection | 237175, 20252 |
 | Synonyms (needs reviewer): cilantro/coriander leaf, aubergine/eggplant, courgette/zucchini, caster/superfine sugar, plain/all-purpose flour | |
 | Heading lines (end with ":" or "following") are not ingredients | D5 |
+
+Alternatives (`or`): 817 lines contain "or", which can be alternative products, alternative measures ("1 cup or 240 ml") or explanation; classify each, keep the raw text, never drop it.
 
 Acceptance for the table: regression tests on all 75 D1, 69 D2, 80 D3 names and the 20 records above.
 
@@ -144,6 +146,10 @@ Rules:
 | 10 | Legal check of section 8 | Written answers or an accepted risk by the author |
 | 11 | Shared-catalog evaluation (7B) | Document only; decision by the author |
 
-## 10. Changes made
+## 10. Corrections after review (2026-12-05)
+
+The author's roadmap review corrected four points, applied above: the `cloves` rule, the wording about the unit-only check, the meaning of small ingredient and step counts, and the treatment of `or`. I could not find a README sentence saying gallery remnants were excluded, so that claim was removed. A frozen copy of the catalog and audit evidence is in `reapeat-catalog-research/baseline-v0-2026-12-05/` (outside git, read-only, SHA-256 manifest).
+
+## 11. Changes made
 
 Only this report was added, on the local branch `catalog-audit`. Pre-existing uncommitted release-cleanup changes in the working tree are not part of it. Nothing was pushed.
