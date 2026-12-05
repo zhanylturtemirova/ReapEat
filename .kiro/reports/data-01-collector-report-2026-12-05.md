@@ -23,11 +23,11 @@ Status: proposal-stage work from the reconstructed roadmap, not an approved plan
 | Stated servings or time text (no number invented) | 0 | 167 recipes |
 | Citations (`<ref>`) removed from text, URLs kept | 0 | 9 recipes |
 | Page categories identical to old `provenance.categories` | n/a | 1000 of 1000 |
-| `pilotExcluded` (steps only in gallery) | n/a | 4 recipes: wikibooks:56657, wikibooks:291017, wikibooks:165066, wikibooks:174763 |
+| `pilotExcluded` | n/a | 8 recipes, by reason in section 7 |
 | Ingredient lines present in old but not in new | n/a | 0 |
 | Old steps not carried as a step | n/a | 14: moved to gallery (not a step) x11; old paragraph was split into new items (bullets or headings) x3 (listed with text in `legacy-not-carried.jsonl`) |
 
-Extraction flags (labels for review, not decisions): instructionsWithoutNumberedSteps 6, maintenanceTemplate 25, multipleProcedures 7, someProcedureOnlyInGallery 4, stepsOnlyInGallery 4, tableInIngredients 2.
+Extraction flags (labels for review, not decisions): incompleteExtraction 4, instructionsWithoutNumberedSteps 6, maintenanceTemplate 25, multipleProcedures 7, someProcedureOnlyInGallery 4, stepsOnlyInGallery 4, tableInIngredients 2, unclaimedSectionDoubtful 5, unclaimedSectionLikelyIngredients 2, unclaimedSectionQuantityList 6.
 
 ## 3. Hints (labels, not decisions)
 "to taste" is stored as `quantityByTaste`, never as `optional`. `optional` is set only by the word "optional" in the line or its heading or its parent header (`explicit`), or by phrases such as "if desired" (`possible`). "A or B" is classified but both sides stay in the text.
@@ -68,12 +68,13 @@ Every exclusion is in `excluded-lines.jsonl` with `id`, `area`, `section`, `raw`
 | Reason | Lines | Records | Sample (id: raw) |
 | --- | --- | --- | --- |
 | category link (kept in sourceCategories) | 3466 | 430 | wikibooks:414626: `[[Category:Algerian recipes/{{PAGENAME}}]]` |
-| table markup (table content is not parsed) | 78 | 2 | wikibooks:155935: `{/ class="wikitable" style="background: none;color:inherit;"` |
 | image markup | 33 | 29 | wikibooks:159806: `[[image:serviettenknoedel_combine.jpg/thumb/308x308px/Mixing the ingre` |
 | interlanguage link | 24 | 13 | wikibooks:13114: `[[ru:Блины]]` |
 | inline image markup removed from a line (caption kept here) | 7 | 6 | wikibooks:96894: `[[Image:Jern Toum.jpg/thumb/Wooden mortar used to prepare toum/300x300` |
 | template line (kept in templates) | 4 | 4 | wikibooks:4696: `{{DEFAULTSORT:Chocolate Cake, 1-2-3-4}}` |
-| empty after removing markup | 4 | 3 | wikibooks:464385: `#` |
+| empty after removing markup | 3 | 2 | wikibooks:464385: `#` |
+| table in ingredient list (content not parsed; full text in manual review queue) | 2 | 2 | wikibooks:155935: `{/ class="wikitable" style="background: none;color:inherit;"
+!Ingredie` |
 
 Category lines are kept as `sourceCategories`; template lines are kept in `templates`. Table markup content is not parsed (flag `tableInIngredients`). All other exclusions are image, empty or language-link markup. Examples of the non-category rows:
 
@@ -85,29 +86,49 @@ Category lines are kept as `sourceCategories`; template lines are kept in `templ
 - wikibooks:4696 (procedure): `[[ar:كعكة-1-2-3-4]]` (interlanguage link)
 - wikibooks:464385 (procedure): `#` (empty after removing markup)
 - wikibooks:99174 (ingredients): `<div style="column-count: 2; -moz-column-count: 2;">` (empty after removing markup)
-- wikibooks:155935 (ingredients): `{| class="wikitable" style="background: none;color:inherit;"` (table markup (table content is not parsed))
-- wikibooks:155935 (ingredients): `!Ingredient` (table markup (table content is not parsed))
+- wikibooks:155935 (ingredients): `{| class="wikitable" style="background: none;color:inherit;"
+!Ingredient
+!Count
+!Volume
+<ref group="` (table in ingredient list (content not parsed; full text in manual review queue))
+- wikibooks:481689 (ingredients): `{| class="wikitable"
+!Ingredient
+!Volume
+!Weight
+|-
+|[[Cookbook:Vegetable Oil|Vegetable oil]] or ano` (table in ingredient list (content not parsed; full text in manual review queue))
 
 ## 6. Checks
-`python3 -m unittest discover -s collector-v1/tests`: Ran 66 tests in 2.438s OK
+`python3 -m unittest discover -s collector-v1/tests`: Ran 79 tests in 3.136s OK
 
-- `test_rules.py`: 37 hand-written rule tests on synthetic wikitext (subsections, headers, hints, or kinds, notes, gallery, templates, citations, cloves untouched).
-- `test_fixtures.py`: 24 pinned pages with expected results, status `agentChecked`, `humanSignOff:null`, plus 12 hand-written defect tests (the 24-fixture comparison is one test).
-- `test_whole_set.py`: 16 invariants on all 1000 records (no markup residue, no old ingredient line lost, every old step accounted for, every exclusion has source text and reason, D6 counts equal the audit, baseline hash unchanged, deterministic output).
+- `test_rules.py`: 46 hand-written rule tests on synthetic wikitext (subsections, headers, hints, or kinds, notes, gallery, templates, citations, cloves untouched).
+- `test_fixtures.py`: 27 pinned pages with expected results, status `agentChecked`, `humanSignOff:null`, plus 12 hand-written defect tests (the 27-fixture comparison is one test).
+- `test_whole_set.py`: 20 invariants on all 1000 records (no markup residue, no old ingredient line lost, every old step accounted for, every exclusion has source text and reason, D6 counts equal the audit, baseline hash unchanged, deterministic output).
 These checks show that the extractor does what the rules say. They do not show that a recipe is correct, safe or approved.
 
-## 7. Remaining errors and limits
-1. Names are not fixed yet. All 75 unit-only, 69 unit-prefixed and 80 quantity-in-name defects of the old names still exist in `legacyName` and are untouched by design (DATA-02).
-2. Table content is not parsed: 2 recipes (155935, 481689) keep ingredient tables as excluded markup and are flagged `tableInIngredients`.
-3. A few sections outside the "ingredient" headings may hold ingredients: 486328 ("Boil/Braising paste", "Balado chili sambal"), 155618 ("Additional fillings"). They are not read and not flagged by the extractor; decision for the DATA-04 review.
-4. A header-like line that also has a digit (25802 "1 or more toppings (optional):") stays an `ingredient` with children; its children get `optional possible` from the parent, not `explicit`.
-4b. `wordOr` mixes real alternatives with adjective pairs and lists; `quantityByTaste possible` and `optional possible` are guesses by phrase and need review.
-5. Prose-only instructions (6 recipes) are kept as `prose` items. Whether they are steps is a review decision.
-6. Fixtures were checked only by the agent: ingredient lines were read against the wikitext; step counts were compared with the `#` lines. No human has signed them off.
-7. The page text itself may be wrong, unsafe or incomplete (for example 483701 cites outside blogs); extraction does not judge this.
-8. Photos, licences and servings numbers are untouched in this step (DATA-03).
+## 7. Closure step: incomplete extraction, review queue, exclusion reasons
+- Pilot exclusion is a list of reasons per record, not one rule. Excluded: 8 records. Reasons: ingredientTableNotRead 2, stepsOnlyInGallery 4, unclaimedSectionLikelyIngredients 2.
+  - `stepsOnlyInGallery`: 56657, 291017, 165066, 174763
+  - `ingredientTableNotRead`: 155935, 481689 (the whole table text is in the review queue)
+  - `unclaimedSectionLikelyIngredients`: 486328, 155618 (486328: "Boil/Braising Paste", "Balado Chili Sambal"; 155618: "Additional Fillings", a variations list under Notes)
+- `incompleteExtraction=true` on 4 records (every reason except gallery-only). Their missing sections are saved as raw text in `manual-review-queue.jsonl`; they are not turned into ingredients.
+- Every list section outside the recognised ingredient/procedure area is stored per record (`unclaimedSections`, raw text kept): doubtful 5, knownNonRecipe 834, likelyIngredients 3, quantityListInNotes 6. `knownNonRecipe` means a standard heading such as Notes, Equipment, Serving with no quantity lines.
+- Review queue: 16 items ({'doubtful': 5, 'likelyIngredients': 3, 'quantityListInNotes': 6, 'tableNotRead': 2}). `doubtful` and `quantityListInNotes` records are queued for a person but are not excluded from the pilot; `manualReviewRequired=true` on 15 records.
+- Independent accounting check against the pinned wikitext: every `*`/`#` list line of every page is found in an ingredient line, step, unclaimed section, table, exclusion, gallery or template of the record (tested, 0 unaccounted).
 
-## 8. Five before and after examples
+## 8. Final list of DATA-01 limitations
+1. Product names are not determined (`name:null`); the old name errors live on in `legacyName` only. DATA-02 handles them.
+2. Table content is not read: 155935, 481689 are excluded (`ingredientTableNotRead`) until their tables are restored by hand.
+3. Sections outside the "ingredient" headings are never promoted to ingredients. 486328 and 155618 are excluded until a person decides; other `likelyIngredients`, `quantityListInNotes` and `doubtful` sections are only queued. The triage uses title words and quantity-plus-unit lines, so it can miss an ingredient list that has neither, and it can queue notes that are not ingredients.
+4. Prose-only sections (no list lines) outside the recognised area are not queued; their titles are listed in `sectionTitles`.
+5. `wordOr`, `quantityByTaste possible` and `optional possible` are phrase-based labels, not decisions. "to taste" inside a sentence is only `possible`.
+6. Instructions without numbered steps (6 recipes) are kept as `prose` or `bullet` items; whether they count as steps is a review decision. Steps that mix several procedures (7 recipes) are kept separate.
+7. Gallery captions are never promoted to steps; recipes that rely on them are excluded.
+8. Fixtures (27 pages) and the five-page D6 check are agent-checked only; no human sign-off. Tests prove the rules, not recipe correctness or safety.
+9. Page text may be wrong or unsafe, or may cite outside sources (483701); extraction does not judge this. Page categories can disagree with the text and are metadata only.
+10. Photos, licences, servings and time numbers are untouched (DATA-03). Nothing is approved: all 1000 records are `draft`, `releaseApproved=false`, `appCompatible=false`.
+
+## 9. Five before and after examples
 ### 1. 393530 Arisa Pitha: subsections of the ingredient list
 - Before: 2 ingredient lines (only "Additional ingredients"): 200 g vegetable oil or ghee; Sesame seeds
 - After: 11 lines in groups Dough (6), Filling (3), Additional ingredients (2). Dough lines now present, e.g. 2 L (8.5 cups) water / 0.5 kg jaggery or raw sugar / ½ tsp salt
@@ -128,9 +149,9 @@ These checks show that the extractor does what the rules say. They do not show t
 - Before: name `chopped` for the line `2 tablespoons chopped feta cheese` (feta lost as a name).
 - After: `name:null`, `text` `2 tablespoons chopped feta cheese`, `links` ['Cookbook:Tablespoon', 'Cookbook:Chopping', 'Cookbook:Feta_Cheese'], `legacyName` `chopped`. The product name (feta) is chosen in DATA-02, not guessed here.
 
-## 9. Deviations from the DATA-01 plan
+## 10. Deviations from the DATA-01 plan
 - `productOr` became `wordOr`: the heuristic cannot tell a product alternative from an adjective pair, so the label does not claim it.
 - "to taste" is `quantityByTaste` (author correction); `optional` needs the word "optional" or a phrase like "if desired" (`possible`).
 - Added kinds not in the plan: `note` lines, `substep`, `prose`, `bullet` items, `inlineImages` exclusions, interlanguage-link exclusions, `tableInIngredients` flag, `schemaVersion` and `appCompatible:false`.
-- Fixtures cover 24 pages instead of 12; D6 uses all 17 audit pages as a count check and 5 as a line-by-line check.
+- Fixtures cover 27 pages instead of 12; D6 uses all 17 audit pages as a count check and 5 as a line-by-line check.
 
