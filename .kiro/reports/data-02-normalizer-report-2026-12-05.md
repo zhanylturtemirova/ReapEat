@@ -19,7 +19,7 @@ Status: proposal-stage work (roadmap is a reconstruction, not an approved plan).
 | notAnIngredient | 13 | group header or note line |
 | total | 8249 | = the number of v1 lines (8249) |
 
-Distinct product names: 2177. Lines in the ambiguity queue: 976.
+Distinct product names: 2162. Lines in the ambiguity queue: 976.
 
 | Open status | Reason | Lines |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ Distinct product names: 2177. Lines in the ambiguity queue: 976.
 - Bare "coriander" is never mapped to cilantro (leaf or seed).
 
 ## 7. Checks
-`python3 -m unittest discover -s normalizer-v2/tests`: Ran 57 tests in 1.524s OK
+`python3 -m unittest discover -s normalizer-v2/tests`: Ran 59 tests in 1.560s OK
 - Hand-written cases (agentChecked, no human sign-off): known errors, cloves (garlic, spice, ambiguous, link-only), pepper, forms, measures, alternatives, nothing dropped silently.
 - Whole-set invariants: one row per v1 line with unchanged `rawLine`/`text`/`legacyName`; names clean (no digits, no unit words, no leftover state words, none of `chopped`, `boiled`, `deep frying`, `cloves`, `can`, bare `pepper`); every ambiguous line has at least two candidates and `name:null`; the clove classification is recomputed from the source text and compared; the ambiguity queue holds every open line; output is deterministic.
 - Manual spot checks of random `derived`/`generic` lines (three rounds of 45, 60 and 50 lines) found and fixed: a slash alternative, `medium-size`, the shared-noun alternatives, purpose phrases that swallowed a second product, trailing nouns (`head`, `stalk`), `branches`/`serving` as units, and prep phrases without a comma. After the last round three faults had been found in 50 lines; the fixes were tested on those lines but a fourth fresh sample was not drawn. The error rate on the whole set is therefore unknown and probably not zero. `derived` means "built from the text by documented rules", not "verified".
