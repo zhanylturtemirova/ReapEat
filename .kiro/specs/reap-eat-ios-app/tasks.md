@@ -855,6 +855,252 @@ Start task 37 early; it does not wait for Part A. Tasks 38 and 39 are pure and c
 
 ---
 
+---
+
+## Roadmap stages 2–5 (planned, not started)
+
+Added 2026-12-09 as a plan. Nothing here is implemented or verified. Existing tasks are not renumbered or changed. Stage 1 has no task numbers; it is referenced as `S1`:
+- S1 Stage 1 (in progress): real catalog and verifiable matching. S1-a admitted local catalog (or another permitted source) behind `RecipeProviderAdapter`. S1-b verifiable matching (line states, groups). S1-c owner decision on the release recipe source (TheMealDB supporter key, Wikibooks CC BY-SA, own authored set, or no store release).
+- "Spec first" means the requirement and design text must be written and approved by the author before the task starts (the lists are in the roadmap report `.kiro/reports/roadmap-stages-2-5-plan.md`, section 4).
+- Budget rule for every task below: no paid API, no server, no telephony. A dependency install needs the author's approval.
+
+### Stage 2 — Adding products
+
+- [ ] 43. Spec first: requirements and design for produce recognition and the add-by-name flow
+  - Goal: write R29 (produce recognition) and the design section; decide the on-device route and the abstain rules before code.
+  - Depends on: 9.1, 10.1, 11.1 (done), Q23 (library photo, open).
+  - Spec first: this task is the spec.
+  - Evidence level: document review by the author.
+  - Open decisions: model route (Apple built-in image classification, or a Core ML model with a licence), model size, whether a dependency or a bundled model file is allowed.
+
+- [ ] 44. Camera denied: manual entry stays available (audit and fix)
+  - Goal: with camera permission denied or restricted, Add and Cook scan show a clear recovery and a working manual path; no dead end.
+  - Depends on: 34.1, 9.2, 21.
+  - Spec first: no (R21, ST06 exist).
+  - Evidence level: Jest + Simulator (permission reset with `simctl privacy`); the real denial dialog is Physical iPhone.
+  - Open decisions: none.
+
+- [ ] 45. Produce recognition feasibility: route, licence, size, speed
+  - Goal: try the chosen on-device route on still photos on the Mac and simulator; record model licence, bundle size and time per image. No image leaves the device.
+  - Depends on: 43, owner decision on the model route.
+  - Spec first: yes, 43.
+  - Evidence level: Mac and Simulator for the record; speed on a phone is Physical iPhone only and stays "unmeasured" until run.
+  - Open decisions: model licence; whether a pretrained model is accepted; dependency approval; confirm no cloud option (cloud needs consent and is outside the EUR 0 rule).
+
+- [ ] 46. Produce test protocol and photo set (white cabbage first)
+  - Goal: write the protocol and run it. At least: several angles (whole, cut, in a bag, on a shelf), lighting (daylight, fridge light, dim, glare), backgrounds, and look-alikes (green cabbage, savoy, Chinese cabbage, iceberg lettuce, cauliflower, kohlrabi). Record per photo: true label, first choice, confidence, top-3. Report first-choice accuracy, top-3 accuracy, and every confident-wrong case separately. Do not publish a single accuracy number without the count.
+  - Depends on: 45.
+  - Spec first: protocol is in 43.
+  - Evidence level: Mac or Simulator for photos taken earlier; Physical iPhone for photos taken in the app and recognised on the phone (record the raw output).
+  - Open decisions: minimum photos per class; accepted rate of confident-wrong results; photos stay private and git-ignored (as the OCR samples).
+
+- [ ] 47. ProduceRecognizer interface, fake, and abstain rule
+  - Goal: a `ProduceRecognizer` behind an interface (like `TextRecognizer`), a fake for Jest, thresholds taken from 46, and an abstain result when the top choice is weak or the top two are close. Never writes to the inventory.
+  - Depends on: 46, 38.1 pattern, `scanGuard` (extend it).
+  - Spec first: yes, 43.
+  - Evidence level: Jest. Native part: Simulator.
+  - Open decisions: thresholds (owner reviews the 46 numbers).
+
+- [ ] 48. Name-first confirm flow with choices and manual fallback
+  - Goal: after a produce photo show up to three named choices plus "Something else" (manual entry). An unclear frame shows the choices and manual entry, never a silent first guess. The user confirms the name; quantity and date are entered afterwards, in separate fields. Unknown date stays allowed.
+  - Depends on: 47, 11.1 (S04), 44.
+  - Spec first: yes, 43.
+  - Evidence level: Jest + Simulator (temporary driver for taps, labelled as such).
+  - Open decisions: English display names for produce; whether the name field is prefilled from the first choice (proposal: not prefilled, shown as a chip, in line with the OCR name rule).
+
+- [ ] BARCODE-01. Barcode lookup for packaged sauces and pastes (Open Food Facts API v2), plan only
+  - Added 2026-12-13 as a future task. Nothing is implemented. `requirements.md` lists "Barcode lookup and product databases" as out of scope, so this task starts with a spec change the author approves (new requirement and design section); until then no code. Full plan: `.kiro/reports/roadmap-stages-2-5-plan.md`, section 9.
+  - Goal (iOS): scan the EAN-13, EAN-8, UPC-A or UPC-E code of a sauce or paste → one HTTPS lookup in Open Food Facts API v2 → an editable draft in the existing `ProductDraftForm` with name, brand, ingredients, kcal, protein, fat and carbohydrates per 100 g, and allergen information, each field only when the response has it → the user confirms the quantity and the expiry date from the package → save through the existing confirm path. Nothing is written before the user confirms.
+  - Privacy: only the code is sent (no photo, no device id, no fridge data). The photo stays on the phone and follows the SEC-02A temporary-photo rules.
+  - Allergens: an empty or missing allergen field is shown as "Allergen information incomplete". A filled field is shown as information from the database, never as "allergen-free" or "safe" (the existing allergy honesty text applies).
+  - Fallback: for not found, offline, timeout, HTTP 429, other errors and incomplete fields the existing OCR and manual entry stay available and keep what the user already has. A lookup never blocks adding a product.
+  - Before integration (blocking): read and record with dates the current API terms, the required User-Agent format, the rate limits, and the ODbL (database), DbCL (content) and image licence terms and attribution text; decide where attribution is shown (S08-like credits, sources screen of task 70). Add the new network destination to the privacy list (SEC-10, task 71).
+  - Pilot: 20 packages (sauces and pastes) bought in Austria, with the label photographed and kept private and git-ignored. Measure: on-device scan success, found rate, per-field coverage (name, brand, ingredients, each nutrient, allergens), and agreement with the label per field (same, minor difference, wrong). Report counts, not only percentages. The pilot needs the author's approval for the network calls and a Physical iPhone.
+  - Depends on: 9.1, 10.1, 11.1, 34.1, 38.1 (scan, draft form, manual add; done), SEC-02A (temporary photos; done), 44 (camera denied), SEC-09 (validate the response like an import), 70 and 71 (attribution, privacy).
+  - Spec first: yes (requirement, design, and the decision on the scan route: Vision barcode detection on the captured still photo, or a live scanner).
+  - Evidence level: plan and live-terms reading are documents; parser and fallbacks Jest with recorded synthetic responses; scan and pilot Physical iPhone only.
+  - Open decisions: whether a new third-party network call is acceptable for the release build; timeout value; whether the OFF `quantity` field is shown as a hint (proposal: a hint only, the user types the package amount); German ingredient text (`ingredients_text_de`) against English recipe names (Q16).
+
+- [ ] 49. Checkpoint — Stage 2 complete
+  - Goal: the author runs Add by photo (packaging and produce), manual add, and camera-denied on the iPhone; the run is recorded in a separate file.
+  - Depends on: 44, 46, 48, 0.4, 37.3.
+  - Evidence level: Physical iPhone. Report "author-reported" unless the output is captured.
+
+### Stage 3 — Seasonality and shopping
+
+- [ ] 50. Spec first: requirements and design for seasonality, shopping list and prices
+  - Goal: write R30 (seasonality), R31 (shopping list), R32 (prices) and the design sections.
+  - Depends on: S1-b.
+  - Evidence level: document review by the author.
+  - Open decisions: see 51, 54, 56.
+
+- [ ] 51. Seasonal reference data for Austria (versioned, with sources)
+  - Goal: a versioned data file: region, product name, months, source, source URL, retrieved date, licence, version. Austria first. Unknown product or region gives no entry.
+  - Depends on: 50, owner decision on the data source.
+  - Spec first: yes, 50.
+  - Evidence level: Jest (schema and a test that every entry has a source). Data accuracy is a document review, not a test.
+  - Open decisions: which source (a public Austrian agency calendar or a similar publication) and whether its licence allows bundling; who reviews the months. UNKNOWN: no source has been checked.
+
+- [ ] 52. Region setting (manual, no geolocation)
+  - Goal: a region choice in Settings stored in `UserPreferences`, default "not set". No location permission, no network call.
+  - Depends on: 25.1 (Settings first version, open), 3.1.
+  - Spec first: yes, 50.
+  - Evidence level: Jest + Simulator.
+  - Open decisions: wording; list of regions at first release (only Austria).
+
+- [ ] 53. Seasonal label and boost after base filtering
+  - Goal: show "In season in Austria" only when the region has data for that product and month. A region without data shows no label. The boost is a ranking key applied only to recipes that already pass N, allergies and expired-use-by; a Jest test proves the set of passing recipes is identical with and without the boost.
+  - Depends on: 51, 52, S1-b, 14.3 (matching, done).
+  - Spec first: yes, 50.
+  - Evidence level: Jest + Simulator.
+  - Open decisions: how the boost orders against "more selected products used" (proposal: after missing count, before input order); how a recipe is called seasonal (all produce lines, or at least one).
+
+- [ ] 54. Shopping list domain and storage
+  - Goal: items from confirmed shortages only: need 50 g, have 20 g, list 30 g. For an alternative group the user picks one option before it enters the list. A line with an unknown measure is listed as "amount unknown" and keeps the source line text. Same product from two recipes is merged only inside one unit family. Storage: a new table in a schema v3 migration with backup and a migration test.
+  - Depends on: S1-a, S1-b, 14.3, 2.2, 32.1 (migration pattern), 50.
+  - Spec first: yes, 50.
+  - Evidence level: Jest (fake database) + Simulator (real SQLite, v2 to v3 migration with a hand-made file).
+  - Open decisions: what "confirmed" means (proposal: the user taps "Add to shopping list" on S08 and sees each line first); pantry staples (proposal: not listed unless the pantry toggle is off); whether the list survives cooking.
+
+- [ ] 55. Shopping list screen and entry points
+  - Goal: a list screen reachable from S08 and from the Cook tab, with check-off and remove, loading, empty and error states. No fourth bottom tab unless the author agrees.
+  - Depends on: 54.
+  - Spec first: yes, 50 (and `docs/SCREENS.md` needs a new screen id, e.g. S15, plus a low-fidelity layout for review).
+  - Evidence level: Jest + Simulator; VoiceOver and large text are Physical iPhone or open.
+  - Open decisions: place in navigation.
+
+- [ ] 56. Prices v1: manual, per package or per unit
+  - Goal: the user types a price per package (with package size) or per unit for a product. Show two numbers separately: cost of the needed quantity (30 g of a 500 g pack at 2.00 EUR is 0.12 EUR) and the total to pay for whole packages (1 pack, 2.00 EUR). Unknown unit family, missing price or missing package size shows "No price". Currency: EUR only at first.
+  - Depends on: 54, 55, 50.
+  - Spec first: yes, 50.
+  - Evidence level: Jest (calculation, rounding up to whole packages) + Simulator.
+  - Open decisions: currency and rounding display; whether prices are stored per product name or per lot.
+
+- [ ] 57. Research: nearby-store prices (no build)
+  - Goal: a written report for one region and one store chain: is there a data source with permission to use it in an app (not scraping), the store, price date, package size, coverage of our ingredient names, update frequency, licence. Without a source that passes, the app shows "No price".
+  - Depends on: 50.
+  - Spec first: no.
+  - Evidence level: document (live pages read with dates, as in REL-02). No code.
+  - Open decisions: region; whether an open-data feed counts; budget stays EUR 0, so any paid or key-gated API is excluded unless the owner decides.
+
+- [ ] 58. Checkpoint — Stage 3 complete
+  - Goal: seasonal label, boost, shopping list and manual prices work in Jest and on the simulator; the owner checks the list and prices on the iPhone.
+  - Depends on: 53, 55, 56, 57.
+  - Evidence level: Jest + Simulator; Physical iPhone recorded separately.
+
+### Stage 4 — Calories and cooking mode
+
+- [ ] 59. Spec first: requirements and design for calories and cooking mode
+  - Goal: write R33 (calorie estimate) and R34 (cooking mode extensions), and mark R20 as the base. Define wording: "about", the data source label, raw or cooked, and the "cannot calculate" texts.
+  - Depends on: S1-a, 20.1, 29.1 (optional, open).
+  - Evidence level: document review by the author.
+
+- [ ] 60. Nutrition data source decision
+  - Goal: pick one source with a licence that allows bundling a subset in the app, with attribution text. Record name, version, licence, fields (kcal per 100 g, edible portion, raw or cooked state).
+  - Depends on: 59.
+  - Spec first: no (this is the decision for 61).
+  - Evidence level: document (pages read with dates).
+  - Open decisions: the source. Candidates are not checked and are named only as leads: USDA FoodData Central, Open Food Facts, an Austrian or German national food composition table. Licence, share-alike effects and size are UNKNOWN. No paid source.
+
+- [ ] 61. Reviewed ingredient mapping table
+  - Goal: a reviewed mapping from normalized ingredient names (catalog and TheMealDB) to nutrition entries, with edible mass factor (peel, core, bones), raw or cooked state, and a review status per row. Unmapped or ambiguous ingredients (for example generic "pepper", "cheese") stay unmapped, never guessed.
+  - Depends on: 60, S1-a, `ingredientName.ts`.
+  - Spec first: yes, 59.
+  - Evidence level: Jest (schema, every row has source and reviewer status). Mapping correctness is human review, state the sample size.
+  - Open decisions: who reviews; coverage target before the feature is shown at all.
+
+- [ ] 62. Calorie calculation engine with limits
+  - Goal: total kcal for a recipe from mapped lines with comparable units (g, ml with a density only when the mapping gives it). kcal per serving only when servings are known from the source and the data is sufficient. Otherwise show the limit: which lines are unmapped, which have unknown quantity, that servings are unknown. Cooked versus raw: use the state in the mapping; do not apply cooking yield factors unless the source supplies them. Never show 0 for missing data (R20.3).
+  - Depends on: 61, 14.3, 59. Uses the servings field, which is null for TheMealDB and for most catalog recipes (14.1 deferred, Q8).
+  - Spec first: yes, 59.
+  - Evidence level: Jest (including property tests only if `fast-check` is approved, Q14).
+  - Open decisions: minimum share of lines mapped to show a number (proposal: all lines of the position set that affect more than a small share, owner decides); whether to reopen servings (Q8, Q9) for the catalog.
+
+- [ ] 63. Show the estimate on S08 with source and limits
+  - Goal: a "Calories (approximate)" block on S08 with source label, "about", and the limit text. Extends 29.1 and replaces its provider-only parsing; 29.1 stays as it is.
+  - Depends on: 62, 18.1.
+  - Spec first: yes, 59.
+  - Evidence level: Jest + Simulator. Never a health or diet claim.
+  - Open decisions: exact copy.
+
+- [ ] 64. Cooking mode review: one step, Back/Next, large text
+  - Goal: check S09 against the stage 4 wording: one step at a time, Back and Next, text that scales to the largest Dynamic Type, long steps scroll, session resume, no mandatory animation. Fix only what fails.
+  - Depends on: 20.1, 20.2 (done), 27.2.
+  - Spec first: yes, 59 (R34 only states what exists today plus the large-text check).
+  - Evidence level: Jest + Simulator at the largest accessibility size; reading comfort on the phone is Physical iPhone.
+  - Open decisions: none.
+
+- [ ] 65. Step photos with author and licence
+  - Goal: an optional photo per step in the recipe type, shown only on its own step, with author, licence and source URL kept next to it and shown on a credits line. A step without a licence record shows no photo. Steps must read correctly with no photo.
+  - Depends on: S1-a (catalog schema must carry per-step images), 64, 59.
+  - Spec first: yes, 59 (and a design change to the recipe type and the catalog package schema).
+  - Evidence level: Jest + Simulator.
+  - Open decisions: which sources have step photos at all (UNKNOWN: DATA-06 reports recipe photos only, 535 with metadata, 398 with issues); whether photos are stored offline (licence dependent, as in REL-02).
+
+- [ ] 66. Checkpoint — Stage 4 complete
+  - Depends on: 63, 64, 65.
+  - Evidence level: Jest + Simulator; Physical iPhone recorded separately.
+
+### Stage 5 — Design and App Store preparation
+
+- [ ] 67. Spec first: release readiness requirements
+  - Goal: write R35 (sources and attribution screen), R36 (privacy and data), R37 (release test matrix). Add the sources screen to `docs/SCREENS.md`.
+  - Depends on: S1-c.
+  - Evidence level: document review by the author.
+
+- [ ] 68. Design pass on working screens
+  - Goal: keep the watercolour art and both themes; reduce decoration on dense screens (S04, S07, S08, S09, S10, shopping list). Production assets replace the interim art, with generation prompts kept. Source art is checked at 3x resolution.
+  - Depends on: 22.1, 25.1, 7.3, 55, 63, 65, Q19, Q25, Q27.
+  - Spec first: no (steering `design.md` and `docs/DESIGN.md` apply); new screens need low-fidelity layouts first.
+  - Evidence level: Simulator screenshots; sharpness on the phone is Physical iPhone.
+  - Open decisions: who produces the final art; licence of any font (Georgia stand-in).
+
+- [ ] 69. Accessibility pass on all stage 2 to 4 screens
+  - Goal: contrast, Dynamic Type at the largest sizes, VoiceOver and Reduce Motion. Fold into 27.1 to 27.4; no second parallel pass. Fix the success text colour before its first use (3.82:1 today) and measure the notice and warning colours (Q17, Q18).
+  - Depends on: 27.1, 27.2, 27.3, 68.
+  - Evidence level: Jest (contrast script) + Simulator; VoiceOver order and Reduce Motion smoothness are Physical iPhone only.
+
+- [ ] 70. Release recipe source, sources screen and attribution
+  - Goal: ship with the permitted source chosen in S1-c. Build the sources screen: source name, licence, link, attribution per recipe, changes made, and the statement that the app never says a recipe is allergy-safe. Remove the TheMealDB test-key path from a release build if it is not the chosen source.
+  - Depends on: S1-a, S1-c, 67, Q7, Q13.
+  - Spec first: yes, 67.
+  - Evidence level: Jest + Simulator (offline attribution visible); legal reading is the owner's.
+  - Open decisions: TheMealDB supporter key (GBP 10, outside the budget, needs the provider's written answer) versus Wikibooks CC BY-SA (share-alike on adapted text) versus own authored set versus no store release. UNKNOWN: whether a CC BY-SA adapted catalog bundled in a closed app is acceptable.
+
+- [ ] 71. Privacy and data declarations
+  - Goal: a privacy policy and a support page at public URLs, `PrivacyInfo.xcprivacy` filled to match the real behaviour, the empty `NSLocationWhenInUseUsageDescription` removed (Q21), camera text kept. Statement: data stays on the phone; no account; images are not sent anywhere (check that stays true after stage 2).
+  - Depends on: 67, 52 (no geolocation), 45 (on-device only).
+  - Spec first: yes, 67.
+  - Evidence level: Jest (a test that no analytics or network call exists outside the recipe adapter) + document. App Store privacy answers are the owner's.
+  - Open decisions: where the URLs are hosted at EUR 0; the owner's name and contact in the policy.
+
+- [ ] 72. Release build hygiene
+  - Goal: a Release build that runs without Metro (Q28); confirm the dev-only files and screens are absent (Q20, `FeasibilityVisionScreen`, Cook developer buttons); the existing `release-bundle-check-2026-12-06.md` is the starting point.
+  - Depends on: 70, 28.1.
+  - Evidence level: command output (bundle inspection), then Physical iPhone for the run.
+  - Open decisions: signing for a store build needs the paid Apple Developer Program (the only approved payment per the recipe-source report); the owner confirms.
+
+- [ ] 73. Release test matrix
+  - Goal: a written matrix and a run record for: clean install; update from the previous build with an existing v2 and v3 database; camera allowed and denied; matching and N; shopping list; offline use (airplane mode: Fridge, Saved, shopping list, cooking); sources screen; privacy texts. Each row says Jest, Simulator or Physical iPhone, and what was not run.
+  - Depends on: 26.3, 49, 58, 66, 69, 70, 71, 72.
+  - Evidence level: all three, listed per row. Never promote a Simulator result to a device result.
+
+- [ ] 74. Store materials (no publishing)
+  - Goal: app icon, screenshots from real app screens (not mock-ups), support URL, privacy URL, a review note (no login, camera use, recipe sources, no medical claims), age rating answers, app description in English.
+  - Depends on: 68, 70, 71, 73.
+  - Evidence level: document and screenshots. Nothing is submitted, uploaded or published by an agent.
+  - Open decisions: icon art; screenshot device sizes; owner approves all copy.
+
+- [ ] 75. Physical iPhone run record (separate file)
+  - Goal: the owner or an agent with the device runs the full journey (add, select, recipe, shopping list, cook, confirm) and the camera cases; raw output and photos are saved as one dated record. Author-reported statements stay marked.
+  - Depends on: 72, 28.1, 0.2.
+  - Evidence level: Physical iPhone only.
+  - Open decisions: iPhone 18 availability (unknown).
+
+- [ ] 76. Checkpoint — Stage 5 ready for owner's go/no-go
+  - Depends on: 73, 74, 75.
+  - Evidence level: review only. Publishing is not part of this plan and needs the owner's explicit approval.
+
 ## Notes
 
 - Tasks marked with `*` are optional and can be skipped for a faster MVP build.
@@ -900,7 +1146,18 @@ Start task 37 early; it does not wait for Part A. Tasks 38 and 39 are pure and c
     {"id": 15, "tasks": ["20.3", "21.2", "22.1", "26.4"]},
     {"id": 16, "tasks": ["24"]},
     {"id": 17, "tasks": ["22.2", "27.3", "28.1"]},
-    {"id": 18, "tasks": ["28.2"]}
+    {"id": 18, "tasks": ["28.2"]},
+    {"id": 19, "tasks": ["S1"]},
+    {"id": 20, "tasks": ["43", "50", "59", "67"]},
+    {"id": 21, "tasks": ["44", "45", "51", "52", "54", "57", "60"]},
+    {"id": 22, "tasks": ["46", "53", "55", "61", "70"]},
+    {"id": 23, "tasks": ["47", "56", "62", "64", "71"]},
+    {"id": 24, "tasks": ["48", "63", "65", "72", "BARCODE-01"]},
+    {"id": 25, "tasks": ["49", "58", "66", "68"]},
+    {"id": 26, "tasks": ["69"]},
+    {"id": 27, "tasks": ["73"]},
+    {"id": 28, "tasks": ["74", "75"]},
+    {"id": 29, "tasks": ["76"]}
   ]
 }
 ```
