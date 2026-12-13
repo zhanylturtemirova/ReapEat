@@ -7,11 +7,12 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { RecipeMatchResult } from '../types';
 import {
   ALLERGEN_INCOMPLETE_BANNER,
-  missingItemTexts,
+  matchGroups,
   missingSummary,
   pantryTexts,
   quantityNotVerifiedTexts,
 } from '../domain/recipeResultText';
+import { shoppingGroups } from '../domain/shoppingList';
 import { useTheme } from '../theme/ThemeContext';
 import { ThemeTokens } from '../theme/tokens';
 import { serifFamily } from '../theme/typography';
@@ -72,18 +73,28 @@ interface Props {
   /** Opens the recipe details. When absent the card is plain, not a button. */
   onPress?: (result: RecipeMatchResult) => void;
   testID?: string;
+  /**
+   * "Cook with this" wording: Uses selected, Also uses from your fridge, To buy (with amounts) and
+   * Check quantity, from the same engine result. Default: the groups of the normal search.
+   */
+  shopping?: boolean;
 }
 
-export default function RecipeResultCard({ result, onPress, testID }: Props) {
+export default function RecipeResultCard({
+  result,
+  onPress,
+  testID,
+  shopping = false,
+}: Props) {
   const { tokens } = useTheme();
   const styles = useMemo(() => makeStyles(tokens), [tokens]);
   const [imageFailed, setImageFailed] = useState(false);
   const { recipe } = result;
 
-  const missing = missingItemTexts(result);
-  const unverified = quantityNotVerifiedTexts(result);
+  const groups: Array<{ key: string; label: string; items: string[] }> =
+    shopping ? shoppingGroups(result) : matchGroups(result, 'search');
+  const unverified = shopping ? [] : quantityNotVerifiedTexts(result);
   const pantry = pantryTexts(result);
-  const used = result.usedSelectedNames;
 
   const a11y = onPress
     ? {
@@ -127,21 +138,27 @@ export default function RecipeResultCard({ result, onPress, testID }: Props) {
         </View>
       </View>
 
-      <Text style={styles.line} testID={`${testID ?? 'recipe'}-used`}>
-        <Text style={styles.label}>Uses your: </Text>
-        {used.length > 0
-          ? used.join(', ')
-          : 'none of the chosen products matched by name'}
-      </Text>
-
-      <Text style={styles.line} testID={`${testID ?? 'recipe'}-missing`}>
-        <Text style={styles.label}>{missingSummary(result.missingCount)}</Text>
-        {missing.length > 0 ? `: ${missing.join('; ')}` : ''}
-      </Text>
+      {groups.map(g => (
+        <Text
+          key={g.key}
+          style={styles.line}
+          testID={`${testID ?? 'recipe'}-group-${g.key}`}
+        >
+          <Text style={styles.label}>{g.label}: </Text>
+          {g.items.join(
+            g.key === 'missing' ||
+              g.key === 'optional' ||
+              g.key === 'toBuy' ||
+              g.key === 'check'
+              ? '; '
+              : ', ',
+          )}
+        </Text>
+      ))}
 
       {unverified.length > 0 ? (
         <Text style={styles.note} testID={`${testID ?? 'recipe'}-unverified`}>
-          Quantity not verified: {unverified.join('; ')}
+          Quantity not verified: {unverified.join(' · ')}
         </Text>
       ) : null}
 

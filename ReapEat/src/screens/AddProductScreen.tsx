@@ -34,6 +34,7 @@ import PillButton from '../components/PillButton';
 import ProductDraftForm from '../components/ProductDraftForm';
 import ProductDraftScreen from './ProductDraftScreen';
 import ScanFlow from './ScanFlow';
+import { useScanCaptureOwnership } from '../state/useScanCaptureOwnership';
 
 export interface AddProductService {
   createNew(partial: Omit<Ingredient, 'id'>): Ingredient;
@@ -115,6 +116,9 @@ export default function AddProductScreen({
   const [recognized, setRecognized] = useState<RecognizedProductDraft | null>(
     null,
   );
+  // SEC-02A: the review screen shows the scanned label photo; it is released when this screen goes away
+  // (save, cancel, discard, back) or the draft is replaced. The saved product never keeps the photo.
+  useScanCaptureOwnership(recognized?.photoUri);
   const [draft, setDraft] = useState<ProductDraft>(emptyDraft);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [saving, setSaving] = useState(false);

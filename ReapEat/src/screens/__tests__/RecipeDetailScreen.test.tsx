@@ -216,7 +216,7 @@ describe('S08 ingredient lines', () => {
     const potatoes = lineOf('Potatoes');
     expect(within(potatoes).getByText('Missing')).toBeTruthy();
     expect(
-      within(potatoes).getByText('need 800 g, have 500 g, short 300 g'),
+      within(potatoes).getByText('need 800 g, have 500 g, short by 300 g'),
     ).toBeTruthy();
     expect(within(potatoes).getByText('800g')).toBeTruthy();
     expect(screen.getByTestId('detail-why').props.children).toMatch(
@@ -268,7 +268,7 @@ describe('S08 ingredient lines', () => {
       'Potatoes, 800g, available, allergen status unknown',
     );
     expect(lineOf('Spinach').props.accessibilityLabel).toBe(
-      'Spinach, Topping, quantity not verified, allergen status unknown',
+      'Spinach, Topping, quantity not verified, no amount given, allergen status unknown',
     );
   });
 });

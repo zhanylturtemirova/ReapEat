@@ -18,6 +18,7 @@ import {
   RecipeMatchResult,
 } from '../types';
 import { match } from '../domain/recipeMatching';
+import { normalizeIngredientName } from '../domain/ingredientName';
 import {
   MAX_DETAIL_REQUESTS,
   MAX_TOTAL_DETAIL_REQUESTS,
@@ -58,6 +59,11 @@ export interface RecipeSearchParams {
   pantryEnabled: boolean;
   allergyFilter: readonly string[];
   now: Date;
+  /**
+   * "Cook with this": product names every shown recipe must use (and have in stock). Applied after
+   * match(), so N, pantry and the allergy filter are unchanged and no request is added.
+   */
+  mustUseNames?: readonly string[];
 }
 
 export interface RecipeSearchState extends CappedInfo {
@@ -256,14 +262,18 @@ export function useRecipeSearch(params: RecipeSearchParams): RecipeSearchState {
   }, [adapter]);
 
   const filterKey = JSON.stringify(allergyFilter);
+  const mustUseKey = JSON.stringify(params.mustUseNames ?? []);
   const matched = useMemo(() => {
     if (fetched.kind !== 'done') {
       return [];
     }
+    const must = (JSON.parse(mustUseKey) as string[])
+      .map(n => normalizeIngredientName(n))
+      .filter(n => n !== '');
     // Everything opened so far is matched again. A new batch can add recipes that rank above
     // ones already shown (more selected products used, or fewer missing), so new results can
     // interleave with the old ones. The list keeps its scroll offset: it is never reset.
-    return match(
+    const all = match(
       fetched.opened.map(c => c.recipe),
       [...inventory],
       {
@@ -274,7 +284,24 @@ export function useRecipeSearch(params: RecipeSearchParams): RecipeSearchState {
       },
       now,
     );
-  }, [fetched, inventory, thresholdN, pantryEnabled, filterKey, names, now]);
+    if (must.length === 0) {
+      return all;
+    }
+    // usedSelectedNames lists a selected product only when the recipe uses it and it is in stock.
+    return all.filter(r => {
+      const used = r.usedSelectedNames.map(n => normalizeIngredientName(n));
+      return must.every(m => used.includes(m));
+    });
+  }, [
+    fetched,
+    inventory,
+    thresholdN,
+    pantryEnabled,
+    filterKey,
+    names,
+    now,
+    mustUseKey,
+  ]);
 
   if (fetched.kind === 'loading') {
     return {

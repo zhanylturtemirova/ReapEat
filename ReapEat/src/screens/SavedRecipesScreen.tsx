@@ -471,6 +471,7 @@ export default function SavedRecipesScreen({
             )}.`}
             allergenWarning={opened.allergenWarning}
             linksNeedNetwork
+            matchContext="saved"
             save={{
               saved: saved.isSaved(openedRecipe),
               busy: saved.busy,

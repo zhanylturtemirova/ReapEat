@@ -1,17 +1,24 @@
 /**
  * The live camera with one "Take photo" button. THE ONLY app file that imports
- * `react-native-vision-camera` (besides the development-only FeasibilityVisionScreen). It is loaded
+ * `react-native-vision-camera` (besides the development-only Vision test screen). It is loaded
  * with `require` from ScanCaptureView, only after camera permission was granted, so screens that
  * never scan never load the camera module (guard test: cameraGuard).
- * Pattern from FeasibilityVisionScreen: useCameraDevice('back'), takePhoto, `file://` + path.
+ * Pattern from the development-only Vision test screen: useCameraDevice('back'), takePhoto, `file://` + path.
  * Device-only: the simulator has no camera, so this file is Jest-tested with a mocked module.
+ * SEC-02A: each photo is written into the scanner's own folder and claimed (integrations/recognition/scanCaptures.ts),
+ * so it can be removed after its last use. The path is never shown or logged.
  */
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Camera, useCameraDevice } from 'react-native-vision-camera';
 import { useTheme } from '../theme/ThemeContext';
 import { ThemeTokens } from '../theme/tokens';
 import PillButton from './PillButton';
+import {
+  claimScanCapture,
+  releaseScanCapture,
+  scanCaptureFolder,
+} from '../integrations/recognition/scanCaptures';
 
 export interface ScanCameraViewProps {
   onCaptured: (uri: string) => void;
@@ -45,6 +52,13 @@ export default function ScanCameraView({ onCaptured }: ScanCameraViewProps) {
   const cameraRef = useRef<Camera>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   const take = async () => {
     if (!cameraRef.current || busy) {
@@ -53,14 +67,33 @@ export default function ScanCameraView({ onCaptured }: ScanCameraViewProps) {
     setBusy(true);
     setError(null);
     try {
-      const photo = await cameraRef.current.takePhoto({ flash: 'off' });
-      onCaptured(`file://${photo.path}`);
-    } catch (e) {
-      setError(
-        `The photo could not be taken. ${e instanceof Error ? e.message : ''}`,
+      const folder = await scanCaptureFolder();
+      const camera = cameraRef.current;
+      if (!camera || !mounted.current) {
+        return;
+      }
+      const photo = await camera.takePhoto(
+        folder ? { flash: 'off', path: folder } : { flash: 'off' },
       );
+      const uri = `file://${photo.path}`;
+      if (folder) {
+        claimScanCapture(uri);
+      }
+      if (!mounted.current) {
+        // The screen went away while the photo was being taken: nobody will use it.
+        releaseScanCapture(uri);
+        return;
+      }
+      onCaptured(uri);
+    } catch {
+      // No error text from the camera: it can contain a file path.
+      if (mounted.current) {
+        setError('The photo could not be taken. Please try again.');
+      }
     } finally {
-      setBusy(false);
+      if (mounted.current) {
+        setBusy(false);
+      }
     }
   };
 

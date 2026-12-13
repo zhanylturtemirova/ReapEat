@@ -5,6 +5,7 @@
  * Release terms and rate limits of the free key are UNKNOWN.
  */
 import axios from 'axios';
+import { safeHttpsURL } from '../../domain/externalLink';
 import {
   NetworkUnavailableError,
   Recipe,
@@ -59,7 +60,7 @@ export function mapMealToRecipe(meal: RawMeal): Recipe {
       continue;
     }
     const measureText = text(meal[`strMeasure${i}`]);
-    const parsed = parseMeasure(measureText);
+    const parsed = parseMeasure(measureText, name);
     ingredients.push({
       name,
       quantity: parsed ? parsed.quantity : null,
@@ -84,7 +85,9 @@ export function mapMealToRecipe(meal: RawMeal): Recipe {
     // Fallback is the TheMealDB page of the meal, named as TheMealDB (not the original author).
     sourceURL: sourceHost ? source : mealPageURL(id),
     sourceName: sourceHost ?? THEMEALDB_SOURCE_NAME,
-    youtubeURL: /^https?:\/\//i.test(youtube) ? youtube : null,
+    // SEC-02B: a video link is kept only when it is a safe https link. The source link is kept as given (it is
+    // provenance, saved offline with the source name); the recipe screen offers it only when it is safe https.
+    youtubeURL: safeHttpsURL(youtube),
     isDemo: false,
     nutrition: null,
   };

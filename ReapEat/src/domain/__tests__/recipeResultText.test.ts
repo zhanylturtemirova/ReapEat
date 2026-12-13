@@ -73,7 +73,7 @@ describe('missingItemTexts', () => {
     )[0];
     expect(r.missingCount).toBe(1);
     expect(missingItemTexts(r)).toEqual([
-      'Spinach: need 400 g, have 300 g, short 100 g',
+      'Spinach: need 400 g, have 300 g, short by 100 g',
     ]);
   });
 
@@ -86,7 +86,7 @@ describe('missingItemTexts', () => {
     )[0];
     expect(r.missingCount).toBe(1);
     expect(missingItemTexts(r)).toEqual([
-      'Eggs: need 3 pcs, have 1 pcs, short 2 pcs',
+      'Eggs: need 3 pcs, have 1 pcs, short by 2 pcs',
     ]);
   });
 
@@ -143,7 +143,7 @@ describe('quantityNotVerifiedTexts', () => {
       NOW,
     )[0];
     expect(r.missingCount).toBe(0);
-    expect(quantityNotVerifiedTexts(r)).toEqual(['Basil (Bunch)']);
+    expect(quantityNotVerifiedTexts(r)).toEqual(['Basil (Bunch): no amount given']);
     expect(missingItemTexts(r)).toEqual([]);
   });
 });

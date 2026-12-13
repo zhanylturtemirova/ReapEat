@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { Ingredient } from '../types';
 import { isNearDate } from '../domain/nearDate';
+import { canCookWith } from '../domain/cookWith';
 import { FridgeMode, FridgeStatus } from '../state/useFridge';
 import { useTheme } from '../theme/ThemeContext';
 import { ThemeTokens } from '../theme/tokens';
@@ -43,6 +44,8 @@ export interface FridgeViewProps {
    * Allowed in sample mode too: settings are not sample data.
    */
   onOpenSettings?: () => void;
+  /** "Cook with this" on a highlighted, cookable saved lot. Never offered in sample mode. */
+  onCookWith?: (item: Ingredient) => void;
 }
 
 const makeStyles = (t: ThemeTokens) =>
@@ -130,6 +133,7 @@ export default function FridgeView({
   onAdd,
   onOpenItem,
   onOpenSettings,
+  onCookWith,
 }: FridgeViewProps) {
   const { tokens } = useTheme();
   const styles = useMemo(() => makeStyles(tokens), [tokens]);
@@ -281,6 +285,11 @@ export default function FridgeView({
                         extras={extras}
                         onPress={
                           sample || item.isSample ? undefined : onOpenItem
+                        }
+                        onCookWith={
+                          !sample && onCookWith && canCookWith(item, now)
+                            ? onCookWith
+                            : undefined
                         }
                       />
                     </React.Fragment>

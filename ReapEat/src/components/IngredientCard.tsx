@@ -21,6 +21,8 @@ import { serifFamily } from '../theme/typography';
 import DatePill from './DatePill';
 import Ghost from './Ghost';
 import FoodThumb from './FoodThumb';
+import PillButton from './PillButton';
+import { COOK_WITH_LABEL } from '../domain/cookWith';
 
 /** Ghost art width and how far its lower edge overlaps the card top. */
 export const GHOST_WIDTH = 120;
@@ -90,11 +92,17 @@ interface Props {
    * alone budgets only for what it shows itself.
    */
   extras?: CardExtras;
+  /**
+   * "Cook with this" under the card. Given only for a highlighted, cookable saved lot; the card
+   * itself still opens S05 on a tap.
+   */
+  onCookWith?: (ingredient: Ingredient) => void;
 }
 
 const makeStyles = (t: ThemeTokens) =>
   StyleSheet.create({
     cell: { flex: 1, minWidth: 0 },
+    cookWith: { marginTop: 6 },
     ghostSlot: {
       height: GHOST_SLOT_HEIGHT,
       paddingLeft: 4,
@@ -148,6 +156,7 @@ export default function IngredientCard({
   reserveGhostSlot,
   onPress,
   extras,
+  onCookWith,
 }: Props) {
   const { tokens } = useTheme();
   const styles = useMemo(() => makeStyles(tokens), [tokens]);
@@ -224,6 +233,19 @@ export default function IngredientCard({
           note={past ? DATE_PASSED_NOTE : undefined}
         />
       </Pressable>
+      {onCookWith ? (
+        <View style={styles.cookWith}>
+          <PillButton
+            label={COOK_WITH_LABEL}
+            variant="secondary"
+            compact
+            accessibilityLabel={`${COOK_WITH_LABEL}: ${ingredient.name}`}
+            hint="Opens the Cook tab with this product selected"
+            onPress={() => onCookWith(ingredient)}
+            testID={`cook-with-${ingredient.id}`}
+          />
+        </View>
+      ) : null}
     </View>
   );
 }

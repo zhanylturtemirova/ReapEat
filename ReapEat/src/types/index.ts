@@ -36,6 +36,18 @@ export interface RecipeIngredient {
   /** The provider's original measure text, kept for display. */
   measureText?: string;
   allergenStatus: AllergenStatus;
+  /**
+   * True only when the source says the ingredient is optional ("optional" in the line or its
+   * heading). Absent or false = required, the behaviour before this field existed (TheMealDB,
+   * older saved rows). "To taste" alone is not optional. An optional position never counts toward N.
+   */
+  optional?: boolean;
+  /**
+   * Other amounts the SOURCE states for the same line, e.g. "1 cup (240 ml) milk" -> [{240, 'ml'}].
+   * Used only when the main unit cannot be compared with the stock. Never computed from a density
+   * or a spoon size. Absent = none (TheMealDB, older rows).
+   */
+  equivalents?: Array<{ quantity: number; unit: string }>;
 }
 
 /** One search hit. Summaries carry no ingredient list, so they cannot be matched. */
@@ -53,6 +65,32 @@ export interface NutritionInfo {
   sourceLabel: string;
 }
 
+/**
+ * Source and licence credits of a recipe from a local catalog (DATA-05a). Optional on Recipe:
+ * TheMealDB recipes and rows saved before this field existed have none. Kept as part of the
+ * saved JSON, so it is readable offline. It records what the source says; it is not legal advice.
+ */
+export interface RecipeAttribution {
+  /** Catalog id and version, e.g. "localtest" / "1". */
+  catalogId: string;
+  catalogVersion: string;
+  /** Pinned source version (for example a page revision id), or null when the source has none. */
+  sourceVersion: string | null;
+  /** Text authors as the source credits them. */
+  textAuthors: string;
+  textLicense: string;
+  textLicenseURL: string | null;
+  /** What was changed from the source text, or null when nothing was changed. */
+  changes: string | null;
+  /** Photo credits; null when the recipe has no photo. */
+  photo: {
+    author: string;
+    license: string;
+    licenseURL: string | null;
+    sourceURL: string | null;
+  } | null;
+}
+
 export interface Recipe {
   id: string; // UUID or TheMealDB idMeal
   title: string;
@@ -66,6 +104,8 @@ export interface Recipe {
   youtubeURL?: string | null; // strYoutube when the provider has one
   isDemo: boolean; // true → must display "Demo" or "Cached" badge
   nutrition: NutritionInfo | null; // null = not available
+  /** Local-catalog credits (DATA-05a). Absent for TheMealDB and older saved rows. */
+  attribution?: RecipeAttribution;
 }
 
 // ─── Recipe matching ─────────────────────────────────────────────────────────
@@ -75,6 +115,11 @@ export interface IngredientShortfall {
   needed: number;
   available: number;
   unit: string;
+  /**
+   * Only when two or more recipe lines of this product were added up: each line's amount in
+   * `unit`, in recipe order. Absent for a single line.
+   */
+  parts?: number[];
   // deficit = needed - available; computed at display time
 }
 
@@ -97,6 +142,29 @@ export interface MatchedLine {
   state: MatchLineState;
   /** True when the product exists only as Expired_Use_By_Lots (R27.5). */
   onlyExpiredLots: boolean;
+  /** True when every line of this position is marked optional by the source: not counted toward N. */
+  optional: boolean;
+  /**
+   * Why a 'quantityNotVerified' line could not be compared: the recipe gives no usable amount,
+   * or its unit (and every stated equivalent) is of another kind than the stock. Unset otherwise.
+   */
+  unverifiedReason?: 'noQuantity' | 'unitNotComparable';
+  /** For 'unitNotComparable': the base units the stock of this product is counted in. */
+  stockUnits?: string[];
+  /**
+   * With state 'short': true when this line alone needs more than the stock. False when the line
+   * would fit by itself and is short only together with other lines of the same product.
+   */
+  shortAlone?: boolean;
+  /** True when the amount compared was a stated equivalent, not the main measure. */
+  usedEquivalent?: boolean;
+  /** With usedEquivalent: the stated equivalent that was compared, e.g. {240, 'ml'}. */
+  comparedWith?: { quantity: number; unit: string };
+  /**
+   * True when this line's product is one of the names the user selected for the search. Set by
+   * match() from `selectedNames`; false for every line when none was given (saved recipes).
+   */
+  selected: boolean;
 }
 
 export interface RecipeMatchResult {

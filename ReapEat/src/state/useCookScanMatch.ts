@@ -11,6 +11,7 @@ import { Ingredient, RecognizedProductDraft } from '../types';
 import { ProductMatchResult, productMatcher } from '../domain/productMatcher';
 import { isExpiredUseBy } from '../domain/nearDate';
 import { buildScanQuery, scannedDateOf } from '../domain/cookScanQuery';
+import { useScanCaptureOwnership } from './useScanCaptureOwnership';
 
 export type CookScanView =
   | { kind: 'scan' }
@@ -36,6 +37,8 @@ export function useCookScanMatch({
 }: UseCookScanMatchOptions) {
   const [view, setView] = useState<CookScanView>({ kind: 'scan' });
   const [draft, setDraft] = useState<RecognizedProductDraft | null>(null);
+  // SEC-02A: the label photo of the current draft is shown on the result; released when replaced or left.
+  useScanCaptureOwnership(draft?.photoUri);
   const [name, setName] = useState<string | null>(null);
   const [pickedId, setPickedId] = useState<string | null>(null);
   const mounted = useRef(true);

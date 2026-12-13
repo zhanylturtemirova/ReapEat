@@ -37,6 +37,7 @@ import {
   RecipeMatchResult,
 } from '../types';
 import { isPantryStaple, normalizeIngredientName } from './ingredientName';
+import { isCountableProduct } from './countableProducts';
 import { normalizeUnit } from './measureParser';
 import { isExpiredUseBy } from './nearDate';
 
@@ -64,6 +65,12 @@ export function familyOf(rawUnit: string): Family {
       return { key: 'mass', factor: 1, baseUnit: 'g' };
     case 'kg':
       return { key: 'mass', factor: 1000, baseUnit: 'g' };
+    case 'mg':
+      return { key: 'mass', factor: 0.001, baseUnit: 'g' };
+    // A pound is a unit of mass by definition (453.59237 g). Ounces are NOT converted: in recipes
+    // "oz" can be a weight or a fluid ounce.
+    case 'lb':
+      return { key: 'mass', factor: 453.59237, baseUnit: 'g' };
     case 'ml':
       return { key: 'volume', factor: 1, baseUnit: 'ml' };
     case 'l':
@@ -132,6 +139,20 @@ export function hasFilteredAllergen(
   );
 }
 
+/**
+ * The amount of a line that may be compared. A quantity with no unit is a bare number: pieces
+ * only for a reviewed countable product (countableProducts.ts), else unknown (null).
+ */
+export function lineAmount(l: RecipeIngredient): { quantity: number; unit: string } | null {
+  if (l.quantity === null) {
+    return null;
+  }
+  if (l.unit.trim() === '') {
+    return isCountableProduct(l.name) ? { quantity: l.quantity, unit: 'pcs' } : null;
+  }
+  return { quantity: l.quantity, unit: l.unit };
+}
+
 interface Evaluated {
   lines: MatchedLine[];
   missingCount: number;
@@ -155,6 +176,11 @@ function evaluate(
 
   const states = new Map<RecipeIngredient, MatchLineState>();
   const expiredOnly = new Map<RecipeIngredient, boolean>();
+  const selectedLine = new Set<RecipeIngredient>();
+  const optionalLine = new Set<RecipeIngredient>();
+  const unverified = new Map<RecipeIngredient, { reason: 'noQuantity' | 'unitNotComparable'; stockUnits?: string[] }>();
+  const usedEquivalent = new Map<RecipeIngredient, { quantity: number; unit: string }>();
+  const shortAlone = new Map<RecipeIngredient, boolean>();
   const shortfalls: IngredientShortfall[] = [];
   let missingCount = 0;
   const usedSelected: string[] = [];
@@ -162,6 +188,14 @@ function evaluate(
   positions.forEach((lines, key) => {
     const lots = stock.get(key);
     const isStaple = options.pantryEnabled && isPantryStaple(lines[0].name);
+    if (selected.some(s => s.norm === key)) {
+      lines.forEach(l => selectedLine.add(l));
+    }
+    // A position is optional only when every one of its lines says so (DATA-06 follow-up).
+    const isOptional = lines.every(l => l.optional === true);
+    if (isOptional) {
+      lines.forEach(l => optionalLine.add(l));
+    }
 
     if (lots && selected.some(s => s.norm === key)) {
       for (const s of selected) {
@@ -180,22 +214,36 @@ function evaluate(
         states.set(l, 'missing');
         expiredOnly.set(l, expiredNames.has(key));
       });
-      missingCount += 1;
+      if (!isOptional) {
+        missingCount += 1;
+      }
       return;
     }
 
     const have = sumByFamily(lots);
-    // Needed per family, over lines with a quantity.
-    const need = new Map<string, { total: number; baseUnit: string }>();
+    // The amount compared for each line: the main measure when the stock has its kind, else the
+    // first equivalent the source states whose kind the stock has. Never a density or spoon size.
+    const chosen = new Map<RecipeIngredient, { quantity: number; unit: string; equivalent: boolean }>();
     for (const l of lines) {
-      if (l.quantity === null) {
+      const amt = lineAmount(l);
+      if (amt !== null && have.has(familyOf(amt.unit).key)) {
+        chosen.set(l, { quantity: amt.quantity, unit: amt.unit, equivalent: false });
         continue;
       }
-      const f = familyOf(l.unit);
-      const cur = need.get(f.key) ?? { total: 0, baseUnit: f.baseUnit };
-      cur.total += l.quantity * f.factor;
-      need.set(f.key, cur);
+      const eq = (l.equivalents ?? []).find(e => have.has(familyOf(e.unit).key));
+      if (eq) {
+        chosen.set(l, { quantity: eq.quantity, unit: eq.unit, equivalent: true });
+      }
     }
+    // Needed per family, over the compared amounts.
+    const need = new Map<string, { total: number; baseUnit: string; parts: number[] }>();
+    chosen.forEach(m => {
+      const f = familyOf(m.unit);
+      const cur = need.get(f.key) ?? { total: 0, baseUnit: f.baseUnit, parts: [] };
+      cur.total += m.quantity * f.factor;
+      cur.parts.push(m.quantity * f.factor);
+      need.set(f.key, cur);
+    });
 
     let short = false;
     need.forEach((n, famKey) => {
@@ -207,26 +255,36 @@ function evaluate(
           needed: n.total,
           available: h.total,
           unit: n.baseUnit,
+          ...(n.parts.length > 1 ? { parts: n.parts } : {}),
         });
       }
     });
 
+    const stockUnits = Array.from(have.values()).map(h => h.baseUnit);
     for (const l of lines) {
-      if (l.quantity === null) {
+      const m = chosen.get(l);
+      if (!m) {
         states.set(l, 'quantityNotVerified');
+        const noAmount = lineAmount(l) === null && (l.equivalents ?? []).length === 0;
+        unverified.set(l, noAmount ? { reason: 'noQuantity' } : { reason: 'unitNotComparable', stockUnits });
         continue;
       }
-      const fam = familyOf(l.unit).key;
-      if (!have.has(fam)) {
-        states.set(l, 'quantityNotVerified');
-      } else {
+      if (m.equivalent) {
+        usedEquivalent.set(l, { quantity: m.quantity, unit: normalizeUnit(m.unit) });
+      }
+      const fam = familyOf(m.unit).key;
+      {
         const n = need.get(fam);
         const h = have.get(fam);
         const lineShort = n && h ? n.total > h.total + EPS : false;
         states.set(l, lineShort ? 'short' : 'ok');
+        if (lineShort && h) {
+          // Short only together with the other lines of this product when its own amount fits.
+          shortAlone.set(l, m.quantity * familyOf(m.unit).factor > h.total + EPS);
+        }
       }
     }
-    if (short) {
+    if (short && !isOptional) {
       missingCount += 1;
     }
   });
@@ -236,6 +294,18 @@ function evaluate(
       ingredient,
       state: states.get(ingredient) ?? 'ok',
       onlyExpiredLots: expiredOnly.get(ingredient) ?? false,
+      selected: selectedLine.has(ingredient),
+      ...(shortAlone.has(ingredient) ? { shortAlone: shortAlone.get(ingredient) } : {}),
+      optional: optionalLine.has(ingredient),
+      ...(unverified.has(ingredient)
+        ? {
+            unverifiedReason: unverified.get(ingredient)!.reason,
+            ...(unverified.get(ingredient)!.stockUnits ? { stockUnits: unverified.get(ingredient)!.stockUnits } : {}),
+          }
+        : {}),
+      ...(usedEquivalent.has(ingredient)
+        ? { usedEquivalent: true, comparedWith: usedEquivalent.get(ingredient) }
+        : {}),
     })),
     missingCount,
     shortfalls,

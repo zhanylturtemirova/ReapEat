@@ -130,12 +130,12 @@ describe('S07 results', () => {
     const card = screen.getByTestId(`recipe-${GRATIN_ID}`);
     expect(within(card).getByText('Source: instagram.com')).toBeTruthy();
     expect(within(card).getByText('⚠ Allergen info incomplete')).toBeTruthy();
-    expect(within(card).getByTestId(`recipe-${GRATIN_ID}-used`)).toBeTruthy();
-    expect(within(card).getByText(/Chicken breast/)).toBeTruthy();
     expect(
-      within(card).getByTestId(`recipe-${GRATIN_ID}-missing`).props.children,
-    ).toBeTruthy();
-    expect(within(card).getByText('Missing: nothing')).toBeTruthy();
+      textOf(within(card).getByTestId(`recipe-${GRATIN_ID}-group-usesSelected`)),
+    ).toMatch(/^Uses selected: .*Chicken breast/i);
+    // Nothing missing: the Missing group is hidden; the count stays in the accessibility label.
+    expect(within(card).queryByTestId(`recipe-${GRATIN_ID}-group-missing`)).toBeNull();
+    expect(card.props.accessibilityLabel).toMatch(/Missing: nothing/);
     // Parmesan, Spinach and Peas are "Topping": no usable quantity.
     const unverified = within(card).getByTestId(
       `recipe-${GRATIN_ID}-unverified`,
@@ -164,10 +164,11 @@ describe('S07 results', () => {
     await screen.findByTestId('results-list');
     const card = screen.getByTestId(`recipe-${WATERZOOI_ID}`);
     const missing = textOf(
-      within(card).getByTestId(`recipe-${WATERZOOI_ID}-missing`),
+      within(card).getByTestId(`recipe-${WATERZOOI_ID}-group-missing`),
     );
-    expect(missing).toMatch(/Missing: \d+ ingredients/);
+    expect(missing).toMatch(/^Missing: /);
     expect(missing).toContain('Chicken Legs');
+    expect(card.props.accessibilityLabel).toMatch(/Missing: \d+ ingredients/);
     expect(within(card).getByText('Source: junedarville.com')).toBeTruthy();
   });
 

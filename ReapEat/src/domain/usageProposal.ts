@@ -15,7 +15,7 @@
 import { Ingredient, MatchLineState, RecipeMatchResult } from '../types';
 import { normalizeIngredientName } from './ingredientName';
 import { dateLabel, formatQuantity, sortByDate } from './nearDate';
-import { availableLots, familyOf } from './recipeMatching';
+import { availableLots, familyOf, lineAmount } from './recipeMatching';
 
 export interface UsageLotRow {
   lot: Ingredient;
@@ -69,11 +69,13 @@ export function buildUsageLines(
     // Recipe need per unit family, only from lines with a parsed quantity.
     const need = new Map<string, number>();
     for (const l of g.lines) {
-      const q = l.ingredient.quantity;
-      if (q === null || !(q > 0)) {
+      // A bare number counts as pieces only for a reviewed countable product (lineAmount).
+      const amt = lineAmount(l.ingredient);
+      const q = amt === null ? null : amt.quantity;
+      if (amt === null || q === null || !(q > 0)) {
         continue;
       }
-      const f = familyOf(l.ingredient.unit);
+      const f = familyOf(amt.unit);
       need.set(f.key, (need.get(f.key) ?? 0) + q * f.factor);
     }
 

@@ -85,7 +85,8 @@ describe('buildUsageLines prefill', () => {
     expect(sug('Chicken Stock')).toBe(100); // "100ml" of 500 ml
     expect(sug('Creme Fraiche')).toBe(1); // "1 pot" of 2 pot (same unit word)
     expect(sug('Chicken Breasts')).toBe(4);
-    expect(sug('Bacon')).toBe(4);
+    // Bacon is not a reviewed countable product, so its bare "4" is an unknown quantity.
+    expect(sug('Bacon')).toBeNull();
 
     // "Topping" has no quantity: empty, asks the user, never guessed.
     for (const name of ['Parmesan', 'Spinach', 'Peas']) {

@@ -66,6 +66,33 @@ function validAllergenStatus(v: unknown): v is AllergenStatus {
   return v.type === 'free' || v.type === 'unknown';
 }
 
+function validAttribution(v: unknown): boolean {
+  if (v === undefined) {
+    return true;
+  }
+  if (!isObject(v)) {
+    return false;
+  }
+  const photo = v.photo;
+  const photoOk =
+    photo === null ||
+    (isObject(photo) &&
+      typeof photo.author === 'string' &&
+      typeof photo.license === 'string' &&
+      isStringOrNull(photo.licenseURL) &&
+      isStringOrNull(photo.sourceURL));
+  return (
+    typeof v.catalogId === 'string' &&
+    typeof v.catalogVersion === 'string' &&
+    isStringOrNull(v.sourceVersion) &&
+    typeof v.textAuthors === 'string' &&
+    typeof v.textLicense === 'string' &&
+    isStringOrNull(v.textLicenseURL) &&
+    isStringOrNull(v.changes) &&
+    photoOk
+  );
+}
+
 function validIngredient(v: unknown): v is RecipeIngredient {
   return (
     isObject(v) &&
@@ -74,6 +101,18 @@ function validIngredient(v: unknown): v is RecipeIngredient {
       (typeof v.quantity === 'number' && Number.isFinite(v.quantity))) &&
     typeof v.unit === 'string' &&
     (v.measureText === undefined || typeof v.measureText === 'string') &&
+    (v.optional === undefined || typeof v.optional === 'boolean') &&
+    (v.equivalents === undefined ||
+      (Array.isArray(v.equivalents) &&
+        v.equivalents.every(
+          e =>
+            isObject(e) &&
+            typeof e.quantity === 'number' &&
+            Number.isFinite(e.quantity) &&
+            e.quantity > 0 &&
+            typeof e.unit === 'string' &&
+            e.unit !== '',
+        ))) &&
     validAllergenStatus(v.allergenStatus)
   );
 }
@@ -93,7 +132,8 @@ export function parseStoredRecipe(json: string): Recipe {
     !v.ingredients.every(validIngredient) ||
     !isStringOrNull(v.sourceURL) ||
     typeof v.sourceName !== 'string' ||
-    typeof v.isDemo !== 'boolean'
+    typeof v.isDemo !== 'boolean' ||
+    !validAttribution(v.attribution)
   ) {
     throw new Error('Stored recipe is not valid');
   }

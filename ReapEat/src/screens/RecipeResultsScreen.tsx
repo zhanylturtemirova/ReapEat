@@ -57,6 +57,11 @@ export interface RecipeResultsScreenProps {
   /** After a recorded cooking: the caller refreshes the Fridge, clears the selection and leaves. */
   onCookingFinished?: () => void;
   adapter?: RecipeProviderAdapter;
+  /**
+   * "Cook with this": the product(s) every recipe must use. Shows only such recipes, with the
+   * shopping wording (To buy, Check quantity), and offers a way back when none fits.
+   */
+  mustUseNames?: readonly string[];
   /** Saved-recipe storage for the Save toggle on S08. Tests inject one. */
   savedRecipes?: SavedRecipesApi;
 }
@@ -130,6 +135,7 @@ const makeStyles = (t: ThemeTokens) =>
       marginBottom: 16,
     },
     actions: { alignSelf: 'stretch' },
+    backGap: { marginTop: 10 },
     skeleton: {
       height: 120,
       borderRadius: 16,
@@ -168,6 +174,7 @@ export default function RecipeResultsScreen(props: RecipeResultsScreenProps) {
   const styles = useMemo(() => makeStyles(tokens), [tokens]);
   const insets = useSafeAreaInsets();
   const search = useRecipeSearch(props);
+  const mustUse = (props.mustUseNames ?? []).length > 0;
   const [openId, setOpenId] = useState<string | null>(null);
   const [cooking, setCooking] = useState(false);
   const sessions = useCookingSessions();
@@ -334,6 +341,7 @@ export default function RecipeResultsScreen(props: RecipeResultsScreenProps) {
                   key={result.recipe.id}
                   result={result}
                   onPress={openDetail}
+                  shopping={mustUse}
                   testID={`recipe-${result.recipe.id}`}
                 />
               ))}
@@ -357,6 +365,12 @@ export default function RecipeResultsScreen(props: RecipeResultsScreenProps) {
                   thresholdN,
                 )}
               </Text>
+              {mustUse ? (
+                <Text style={styles.centerText} testID="results-must-use">
+                  Only recipes that use {(props.mustUseNames ?? []).join(', ')}{' '}
+                  are shown.
+                </Text>
+              ) : null}
               {moreControls}
               <View style={styles.actions}>
                 <PillButton
@@ -364,6 +378,16 @@ export default function RecipeResultsScreen(props: RecipeResultsScreenProps) {
                   onPress={onClose}
                   testID="results-change-n"
                 />
+                {mustUse ? (
+                  <View style={styles.backGap}>
+                    <PillButton
+                      label="Back to my selection"
+                      variant="secondary"
+                      onPress={onClose}
+                      testID="results-back-to-selection"
+                    />
+                  </View>
+                ) : null}
               </View>
             </View>
           ) : null}
@@ -427,6 +451,7 @@ export default function RecipeResultsScreen(props: RecipeResultsScreenProps) {
             result={opened}
             selectedCount={chosenNames.length}
             onBack={closeDetail}
+            shopping={mustUse}
             onStartCooking={() => setCooking(true)}
             resumeStep={sessions.get(opened.recipe.id)?.currentStepIndex}
             save={{

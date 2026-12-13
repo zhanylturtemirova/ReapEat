@@ -32,6 +32,11 @@ import { useFridge } from '../state/useFridge';
 import { isCookSelectable, useCookSelection } from '../state/useCookSelection';
 import { isExpiredUseBy, USE_BY_PASSED_NOTE } from '../domain/nearDate';
 import { UserPreferencesStore } from '../storage/UserPreferencesStore';
+import { InventoryService } from '../storage/InventoryService';
+import {
+  COOK_WITH_GONE_TEXT,
+  isCookableLot,
+} from '../domain/cookWith';
 import { useTheme } from '../theme/ThemeContext';
 import { ThemeTokens } from '../theme/tokens';
 import { HEADING_MAX_SCALE, serifFamily } from '../theme/typography';
@@ -44,11 +49,19 @@ import CookingDoneScreen from './CookingDoneScreen';
 import CookScanScreen from './CookScanScreen';
 import ProductDraftScreen from './ProductDraftScreen';
 import RecipeResultsScreen from './RecipeResultsScreen';
+import { RecipeProviderAdapter } from '../integrations/recipes/RecipeProviderAdapter';
 import type { RootTabParamList } from '../navigation/types';
 
 export const MIN_THRESHOLD_N = 0;
 export const MAX_THRESHOLD_N = 10;
 export { STRICT_LABEL, thresholdLabel };
+
+/** Debug recipe source names (type only; the module itself is loaded under `__DEV__`). */
+type DevSourceName = 'themealdb' | 'local' | 'batch';
+interface DevSourceModule {
+  readDevRecipeSource: () => Promise<DevSourceName>;
+  adapterFor: (source: DevSourceName) => RecipeProviderAdapter | undefined;
+}
 
 /** Everything S07 needs, frozen when the user taps "Find recipes". */
 interface SearchRequest {
@@ -58,6 +71,10 @@ interface SearchRequest {
   pantryEnabled: boolean;
   allergyFilter: string[];
   now: Date;
+  /** "Cook with this": every shown recipe must use these products. */
+  mustUseNames?: string[];
+  /** Debug only: the recipe source chosen when the user tapped. Undefined = the normal TheMealDB source. */
+  adapter?: RecipeProviderAdapter;
 }
 
 const makeStyles = (t: ThemeTokens) =>
@@ -83,6 +100,15 @@ const makeStyles = (t: ThemeTokens) =>
     groupNote: { fontSize: 14, color: t.secondaryText, marginBottom: 8 },
     cardGap: { height: 10 },
     scanBox: { marginBottom: 12 },
+    cookWithBox: {
+      padding: 12,
+      borderRadius: 12,
+      backgroundColor: t.warningBackground,
+      borderColor: t.datePillNearBackground,
+      borderWidth: 1,
+      marginBottom: 12,
+    },
+    cookWithText: { fontSize: 14, color: t.warningText },
     center: { alignItems: 'center', paddingVertical: 24 },
     centerTitle: {
       fontFamily: serifFamily,
@@ -188,6 +214,7 @@ function StepButton({
 
 export default function CookScreen({
   navigation,
+  route,
 }: BottomTabScreenProps<RootTabParamList, 'Cook'>) {
   const { tokens } = useTheme();
   const styles = useMemo(() => makeStyles(tokens), [tokens]);
@@ -209,11 +236,18 @@ export default function CookScreen({
     [lots, now],
   );
   const selection = useCookSelection(lots, now);
+  const { clear: clearSel, add: addSel } = selection;
 
   const [n, setN] = useState(DEFAULT_USER_PREFERENCES.thresholdN);
   const [nLoaded, setNLoaded] = useState(false);
   const [nProblem, setNProblem] = useState(false);
   const [request, setRequest] = useState<SearchRequest | null>(null);
+  // "Cook with this": the lot the scenario started from. While it stays selected, the search
+  // shows only recipes that use it. A note explains a lot that is gone.
+  const cookWithParam = route.params?.cookWithLotId;
+  const [cookWithId, setCookWithId] = useState<string | null>(null);
+  const [cookWithChecked, setCookWithChecked] = useState<string | null>(null);
+  const [cookWithNote, setCookWithNote] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   // Cook scan (S13): 'scan' shows the scan screens, 'add' shows the existing Add review (S04)
   // for a product the scan did not find. One modal, so two modals are never stacked.
@@ -221,8 +255,75 @@ export default function CookScreen({
     'off' | 'scan' | { add: RecognizedProductDraft }
   >('off');
   const [devOpen, setDevOpen] = useState(false);
+  // Developer-only recipe source (DATA-05 pilot). Both requires sit inside `__DEV__` conditionals,
+  // so a production bundle contains neither the switch nor the pilot recipes, and the Release app
+  // keeps the default TheMealDB source.
+  const [devSource, setDevSource] = useState<DevSourceName>('themealdb');
+  // The stored choice is read ASYNCHRONOUSLY after launch (DevRecipeSourceBox). Until it is known (read, or
+  // chosen by the user) a tap on "Find recipes" waits for the stored value, so it can never fall back to
+  // TheMealDB when a local source was chosen earlier (DATA-08).
+  const devSourceModule: DevSourceModule | null = __DEV__
+    ? (require('../dev/devRecipeSource') as DevSourceModule)
+    : null;
+  const devSourceKnown = useRef(false);
+  const devSourceNow = useRef<DevSourceName>('themealdb');
+  const changeDevSource = useCallback((next: DevSourceName) => {
+    devSourceKnown.current = true;
+    devSourceNow.current = next;
+    setDevSource(next);
+  }, []);
   const [donePreview, setDonePreview] = useState(false);
+  const [cookingLineOpen, setCookingLineOpen] = useState(false);
+  const [shoppingCallOpen, setShoppingCallOpen] = useState(false);
   const mounted = useRef(true);
+
+  // "Cook with this" arrives as a lot id. Read the fridge again first (the Fridge may be newer than
+  // this tab), then select exactly that lot. A new arrival replaces the earlier selection.
+  useEffect(() => {
+    if (!cookWithParam) {
+      return;
+    }
+    refresh().then(() => {
+      if (mounted.current) {
+        setCookWithChecked(cookWithParam);
+      }
+    });
+  }, [cookWithParam, refresh]);
+  useEffect(() => {
+    if (!cookWithParam || cookWithChecked !== cookWithParam) {
+      return;
+    }
+    if (fridge.status !== 'ready') {
+      return;
+    }
+    const lot = lots.find(l => l.id === cookWithParam);
+    if (isCookableLot(lot, now)) {
+      clearSel();
+      addSel(lot.id);
+      setCookWithId(lot.id);
+      setCookWithNote(null);
+    } else {
+      setCookWithId(null);
+      setCookWithNote(COOK_WITH_GONE_TEXT);
+    }
+    setCookWithChecked(null);
+    navigation.setParams({ cookWithLotId: undefined });
+  }, [
+    cookWithParam,
+    cookWithChecked,
+    fridge.status,
+    lots,
+    now,
+    clearSel,
+    addSel,
+    navigation,
+  ]);
+  // The scenario ends when the user takes the starting lot out of the selection.
+  const cookWithLot = cookWithId
+    ? lots.find(l => l.id === cookWithId) ?? null
+    : null;
+  const cookWithActive =
+    cookWithLot !== null && selection.isSelected(cookWithLot.id);
 
   useEffect(() => {
     mounted.current = true;
@@ -279,6 +380,58 @@ export default function CookScreen({
     if (chosen.length === 0) {
       return;
     }
+    // Debug: freeze the recipe source with the rest of the request (see the note at `devSourceKnown`).
+    let adapter: RecipeProviderAdapter | undefined;
+    if (devSourceModule !== null) {
+      let source = devSourceNow.current;
+      if (!devSourceKnown.current) {
+        const stored = await devSourceModule.readDevRecipeSource();
+        // A choice made while waiting wins over the stored value.
+        source = devSourceKnown.current ? devSourceNow.current : stored;
+      }
+      adapter = devSourceModule.adapterFor(source);
+      if (!mounted.current) {
+        return;
+      }
+    }
+    if (cookWithActive && cookWithLot) {
+      // "Cook with this": check the product and its date again, against the stored fridge and
+      // today's date, before searching. A used-up lot or an expired Use by lot ends the scenario.
+      let fresh: Ingredient[];
+      try {
+        fresh = await InventoryService.allIngredients();
+      } catch {
+        fresh = [];
+      }
+      if (!mounted.current) {
+        return;
+      }
+      const clock = new Date();
+      const saved = fresh.filter(i => !i.isSample && i.quantity > 0);
+      const startLot = saved.find(i => i.id === cookWithLot.id);
+      if (!isCookableLot(startLot, clock)) {
+        selection.remove(cookWithLot.id);
+        setCookWithId(null);
+        setCookWithNote(COOK_WITH_GONE_TEXT);
+        refresh();
+        return;
+      }
+      const stillChosen = chosen
+        .map(l => saved.find(i => i.id === l.id))
+        .filter((l): l is Ingredient => isCookableLot(l, clock));
+      setCookWithNote(null);
+      setRequest({
+        lots: stillChosen,
+        inventory: saved,
+        thresholdN: n,
+        pantryEnabled: prefs.pantryEnabled,
+        allergyFilter: prefs.allergyFilter,
+        now: clock,
+        mustUseNames: [startLot.name],
+        adapter,
+      });
+      return;
+    }
     setRequest({
       lots: chosen,
       inventory: fridge.items,
@@ -286,14 +439,26 @@ export default function CookScreen({
       pantryEnabled: prefs.pantryEnabled,
       allergyFilter: prefs.allergyFilter,
       now,
+      adapter,
     });
-  }, [lots, selection, fridge.items, n, now]);
+  }, [
+    lots,
+    selection,
+    fridge.items,
+    n,
+    now,
+    cookWithActive,
+    cookWithLot,
+    refresh,
+    devSourceModule,
+  ]);
 
   // After a recorded cooking: close the results, clear the selection, reload and show the Fridge.
   const { clear: clearSelection } = selection;
   const handleCookingFinished = useCallback(() => {
     setRequest(null);
     clearSelection();
+    setCookWithId(null);
     refresh();
     navigation.navigate('Fridge');
   }, [clearSelection, refresh, navigation]);
@@ -311,12 +476,37 @@ export default function CookScreen({
   }, [refresh]);
   const closeScan = useCallback(() => setScanMode('off'), []);
 
-  // Developer-only tool for the Vision feasibility test (task 0.4). Loaded
-  // lazily so the camera module is not touched unless it is opened.
-  const Feasibility = devOpen
-    ? (require('./FeasibilityVisionScreen').default as React.ComponentType)
+  // Developer-only tool for the Vision feasibility test (task 0.4). The `require` sits inside an
+  // `__DEV__` conditional: Metro folds it to `false` in a production bundle, so the screen is not
+  // in a Release bundle (a require behind only a runtime state would still be bundled). In a
+  // development build it is loaded lazily, so the camera module is not touched until it opens.
+  const Feasibility: React.ComponentType | null = __DEV__
+    ? devOpen
+      ? (require('./FeasibilityVisionScreen').default as React.ComponentType)
+      : null
     : null;
 
+  // Cooking Line demo (Debug only): the `require` sits inside an `__DEV__` conditional, so it is
+  // loaded only when opened and a production bundle does not contain it.
+  const CookingLine: React.ComponentType<{ onClose: () => void }> | null =
+    __DEV__
+      ? cookingLineOpen
+        ? require('../dev/CookingLineScreen').default
+        : null
+      : null;
+
+  // Shopping Call simulation (Debug only), same rule as above.
+  const ShoppingCall: React.ComponentType<{ onClose: () => void }> | null =
+    __DEV__
+      ? shoppingCallOpen
+        ? require('../dev/ShoppingCallScreen').default
+        : null
+      : null;
+
+  const DevSourceBox: React.ComponentType<{
+    source: DevSourceName;
+    onChange: (s: DevSourceName) => void;
+  }> | null = __DEV__ ? require('../dev/DevRecipeSourceBox').default : null;
   const ready = fridge.status === 'ready';
   const empty = ready && lots.length === 0;
 
@@ -388,6 +578,19 @@ export default function CookScreen({
             Tap the products you want to cook with. Choosing a product does not
             change your fridge.
           </Text>
+
+          {cookWithActive && cookWithLot ? (
+            <View style={styles.cookWithBox} testID="cook-with-note">
+              <Text style={styles.cookWithText}>
+                {`Cooking with ${cookWithLot.name} from your fridge. Only recipes that use it are shown. Add other products or change the limit below, then tap Find recipes.`}
+              </Text>
+            </View>
+          ) : null}
+          {cookWithNote ? (
+            <View style={styles.cookWithBox} testID="cook-with-gone">
+              <Text style={styles.cookWithText}>{cookWithNote}</Text>
+            </View>
+          ) : null}
 
           <View style={styles.scanBox}>
             <PillButton
@@ -541,6 +744,10 @@ export default function CookScreen({
 
       {__DEV__ ? (
         <View style={styles.devButton}>
+          {DevSourceBox ? (
+            <DevSourceBox source={devSource} onChange={changeDevSource} />
+          ) : null}
+          <View style={styles.cardGap} />
           <PillButton
             label="Developer: Vision camera test"
             variant="secondary"
@@ -554,6 +761,20 @@ export default function CookScreen({
             variant="secondary"
             onPress={() => setDonePreview(true)}
             testID="dev-done-preview"
+          />
+          <View style={styles.cardGap} />
+          <PillButton
+            label="Developer: Cooking Line demo (voice)"
+            variant="secondary"
+            onPress={() => setCookingLineOpen(true)}
+            testID="dev-cooking-line"
+          />
+          <View style={styles.cardGap} />
+          <PillButton
+            label="Developer: Shopping Call (simulation)"
+            variant="secondary"
+            onPress={() => setShoppingCallOpen(true)}
+            testID="dev-shopping-call"
           />
         </View>
       ) : null}
@@ -569,12 +790,38 @@ export default function CookScreen({
           ) : null}
         </Modal>
       ) : null}
-      <Modal visible={devOpen} animationType="slide">
-        {Feasibility ? <Feasibility /> : null}
-        <View style={styles.close}>
-          <PillButton label="Close" onPress={() => setDevOpen(false)} />
-        </View>
-      </Modal>
+      {__DEV__ ? (
+        <Modal
+          visible={cookingLineOpen}
+          animationType="slide"
+          presentationStyle="fullScreen"
+          onRequestClose={() => setCookingLineOpen(false)}
+        >
+          {CookingLine ? (
+            <CookingLine onClose={() => setCookingLineOpen(false)} />
+          ) : null}
+        </Modal>
+      ) : null}
+      {__DEV__ ? (
+        <Modal
+          visible={shoppingCallOpen}
+          animationType="slide"
+          presentationStyle="fullScreen"
+          onRequestClose={() => setShoppingCallOpen(false)}
+        >
+          {ShoppingCall ? (
+            <ShoppingCall onClose={() => setShoppingCallOpen(false)} />
+          ) : null}
+        </Modal>
+      ) : null}
+      {__DEV__ ? (
+        <Modal visible={devOpen} animationType="slide">
+          {Feasibility ? <Feasibility /> : null}
+          <View style={styles.close}>
+            <PillButton label="Close" onPress={() => setDevOpen(false)} />
+          </View>
+        </Modal>
+      ) : null}
       <Modal
         visible={request !== null}
         animationType="slide"
@@ -589,8 +836,10 @@ export default function CookScreen({
             pantryEnabled={request.pantryEnabled}
             allergyFilter={request.allergyFilter}
             now={request.now}
+            mustUseNames={request.mustUseNames}
             onClose={() => setRequest(null)}
             onCookingFinished={handleCookingFinished}
+            adapter={request.adapter}
           />
         ) : null}
       </Modal>

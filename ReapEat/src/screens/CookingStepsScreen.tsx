@@ -30,6 +30,8 @@ export interface CookingStepsScreenProps {
   onBack: () => void;
   /** "I finished cooking" on the last step: opens S10. */
   onFinish: () => void;
+  /** Optional extra controls between the step text and the footer. Debug Cooking Line only. */
+  extra?: React.ReactNode;
 }
 
 const makeStyles = (t: ThemeTokens) =>
@@ -90,6 +92,7 @@ export default function CookingStepsScreen({
   onStepChange,
   onBack,
   onFinish,
+  extra,
 }: CookingStepsScreenProps) {
   const { tokens } = useTheme();
   const styles = useMemo(() => makeStyles(tokens), [tokens]);
@@ -152,6 +155,8 @@ export default function CookingStepsScreen({
           {recipe.steps[index]}
         </Text>
       </ScrollView>
+
+      {extra ?? null}
 
       <View
         style={[

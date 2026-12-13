@@ -41,17 +41,17 @@ class ReapEatTextRecognizer: NSObject {
 
     workQueue.async {
       guard let url = ReapEatTextRecognizer.fileURL(from: imageUri) else {
-        reject("E_BAD_URI", "Not a file path or file:// URI: \(imageUri)", nil)
+        reject("E_BAD_URI", "The photo reference is not a local file.", nil)
         return
       }
       guard FileManager.default.isReadableFile(atPath: url.path) else {
-        reject("E_FILE_NOT_FOUND", "No readable file at \(url.path)", nil)
+        reject("E_FILE_NOT_FOUND", "The photo file could not be read.", nil)
         return
       }
       guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
         let cgImage = CGImageSourceCreateImageAtIndex(source, 0, nil)
       else {
-        reject("E_IMAGE_UNREADABLE", "Could not decode an image from \(url.lastPathComponent)", nil)
+        reject("E_IMAGE_UNREADABLE", "The photo could not be decoded.", nil)
         return
       }
       // EXIF orientation: the decoded pixels are not rotated, Vision needs the orientation.
@@ -92,6 +92,34 @@ class ReapEatTextRecognizer: NSObject {
         ])
       }
       resolve(lines)
+    }
+  }
+
+  // MARK: Scanner photo files (SEC-02A). Paths are never put into messages or logs.
+
+  /// Creates `<tmp>/ReapEatScan` if needed and resolves its path, for TakePhotoOptions `path`.
+  @objc(scanCaptureDirectory:rejecter:)
+  func scanCaptureDirectory(
+    _ resolve: @escaping RCTPromiseResolveBlock,
+    rejecter reject: @escaping RCTPromiseRejectBlock
+  ) {
+    do {
+      resolve(try ScanCaptureFiles.ensureFolder())
+    } catch {
+      reject("E_SCAN_FOLDER", "The scanner folder could not be prepared.", nil)
+    }
+  }
+
+  /// Removes one scanner capture (see ScanCaptureFiles.remove). Resolves true when a file was removed.
+  /// Runs on the same serial queue as recognizeText, so it never removes a file that an OCR call is still reading.
+  @objc(removeScanCapture:resolver:rejecter:)
+  func removeScanCapture(
+    _ uri: String,
+    resolver resolve: @escaping RCTPromiseResolveBlock,
+    rejecter reject: @escaping RCTPromiseRejectBlock
+  ) {
+    workQueue.async {
+      resolve(ScanCaptureFiles.remove(uri: uri))
     }
   }
 

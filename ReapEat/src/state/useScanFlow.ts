@@ -11,6 +11,15 @@
  *  - recognising: the adapter runs (30 s timeout inside the adapter); Back cancels
  *  - error: noText, unavailable (native module missing), timeout, failed. Every error offers
  *    "Enter it by hand" in the screen; Inventory is never changed here.
+ *
+ * Photo files (SEC-02A). The flow holds the photos it was given until their last use here:
+ *  - Retake, a newer photo for the same step, Start over: the dropped photo is released at once.
+ *  - Success: the date photo is released (only OCR read it); the label photo goes to the caller with the draft
+ *    (`draft.photoUri`), which shows it and releases it when it leaves (useScanCaptureOwnership).
+ *  - Leaving the flow (Back, unmount) and errors: every photo still held is released. An OCR call that is still
+ *    running is waited for first, so a file is never removed while it is being read; a cancelled result is ignored.
+ * Releasing only ever removes a photo the scanner camera claimed (integrations/recognition/scanCaptures.ts); development
+ * sample photos are never removed. Paths are never logged.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -27,6 +36,7 @@ import {
   RecognitionAdapter,
   createRecognitionAdapter,
 } from '../integrations/recognition';
+import { releaseScanCapture } from '../integrations/recognition/scanCaptures';
 
 export type ScanStep = 'label' | 'date';
 export type ScanErrorKind = 'noText' | 'unavailable' | 'timeout' | 'failed';
@@ -95,14 +105,43 @@ export function useScanFlow({
   const cameraOn = useRef(true);
   const onRecognisedRef = useRef(onRecognised);
   onRecognisedRef.current = onRecognised;
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  // Photos this flow still holds, and the OCR call that may be reading them.
+  const held = useRef<Set<string>>(new Set());
+  const inflight = useRef<Promise<unknown> | null>(null);
+
+  /** Lets go of one photo: removed now, or after the running OCR call has finished with it. */
+  const drop = useCallback((uri: string | null | undefined) => {
+    if (!uri) {
+      return;
+    }
+    held.current.delete(uri);
+    const reading = inflight.current;
+    const release = () => {
+      releaseScanCapture(uri);
+    };
+    if (reading) {
+      reading.then(release, release);
+    } else {
+      release();
+    }
+  }, []);
+
+  const dropAll = useCallback(() => {
+    for (const uri of Array.from(held.current)) {
+      drop(uri);
+    }
+  }, [drop]);
 
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
       run.current += 1;
+      dropAll();
     };
-  }, []);
+  }, [dropAll]);
 
   /** Asks for camera permission. Call only after the user tapped "Scan with camera". */
   const start = useCallback(async () => {
@@ -128,28 +167,58 @@ export function useScanFlow({
   /** Dev sample photos work without camera permission; they enter the same capture steps. */
   const startWithoutCamera = useCallback(() => {
     cameraOn.current = false;
-    setState(captureLabel(false));
+    const next = captureLabel(false);
+    // A sample photo is handed over in the same tick (ScanFlow: startWithoutCamera, then photoTaken).
+    stateRef.current = next;
+    setState(next);
   }, []);
 
-  const photoTaken = useCallback((uri: string) => {
-    setState(s => (s.phase === 'capture' ? { ...s, pending: uri } : s));
-  }, []);
+  const photoTaken = useCallback(
+    (uri: string) => {
+      const s = stateRef.current;
+      if (s.phase !== 'capture' || !mounted.current) {
+        // Arrived too late for the capture step: nobody will use it.
+        releaseScanCapture(uri);
+        return;
+      }
+      if (s.pending && s.pending !== uri) {
+        drop(s.pending);
+      }
+      held.current.add(uri);
+      setState(cur => (cur.phase === 'capture' ? { ...cur, pending: uri } : cur));
+    },
+    [drop],
+  );
 
   const retake = useCallback(() => {
-    setState(s => (s.phase === 'capture' ? { ...s, pending: null } : s));
-  }, []);
+    const s = stateRef.current;
+    if (s.phase === 'capture') {
+      drop(s.pending);
+    }
+    setState(cur => (cur.phase === 'capture' ? { ...cur, pending: null } : cur));
+  }, [drop]);
 
   const recognise = useCallback(
     async (labelUri: string, dateUri: string | null) => {
       const id = ++run.current;
       setState({ phase: 'recognising', labelUri, dateUri });
+      let ocr: Promise<RecognizedProductDraft> | null = null;
       try {
         const adapter = recognition ?? createRecognitionAdapter();
-        const draft = await adapter.recognise(
+        ocr = adapter.recognise(
           dateUri
             ? { labelPhotoUri: labelUri, datePhotoUri: dateUri }
             : { labelPhotoUri: labelUri },
         );
+        inflight.current = ocr;
+        let draft: RecognizedProductDraft;
+        try {
+          draft = await ocr;
+        } finally {
+          if (inflight.current === ocr) {
+            inflight.current = null;
+          }
+        }
         if (id !== run.current || !mounted.current) {
           return;
         }
@@ -163,6 +232,9 @@ export function useScanFlow({
           });
           return;
         }
+        // Last use of the date photo; the label photo now belongs to the caller (draft.photoUri).
+        held.current.delete(labelUri);
+        drop(dateUri);
         onRecognisedRef.current(draft);
       } catch (e) {
         if (id !== run.current || !mounted.current) {
@@ -171,7 +243,7 @@ export function useScanFlow({
         setState({ phase: 'error', ...classifyError(e), labelUri, dateUri });
       }
     },
-    [recognition],
+    [recognition, drop],
   );
 
   const acceptPhoto = useCallback(() => {
@@ -204,11 +276,11 @@ export function useScanFlow({
     }
   }, [state, recognise]);
 
-  /** Start over with new photos. */
-  const restart = useCallback(
-    () => setState(captureLabel(cameraOn.current)),
-    [],
-  );
+  /** Start over with new photos. The old ones are no longer needed. */
+  const restart = useCallback(() => {
+    dropAll();
+    setState(captureLabel(cameraOn.current));
+  }, [dropAll]);
 
   /** Back during recognition: the running call is ignored and nothing is kept. */
   const cancel = useCallback(() => {

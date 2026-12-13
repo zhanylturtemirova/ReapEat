@@ -28,10 +28,14 @@ import {
   NO_SOURCE_LINK_TEXT,
   NO_STEPS_TEXT,
   detailLineViews,
-  isWebURL,
+  INSECURE_SOURCE_LINK_TEXT,
   whySuggested,
+  creditLines,
 } from '../domain/recipeDetailText';
 import { SAVED_LINK_NETWORK_NOTE } from '../domain/savedRecipe';
+import { safeHttpsURL } from '../domain/externalLink';
+import { MatchContext, matchGroups } from '../domain/recipeResultText';
+import { shoppingGroups } from '../domain/shoppingList';
 import { NO_COOKABLE_STEPS_NOTE } from '../domain/cookingText';
 import { useTheme } from '../theme/ThemeContext';
 import { ThemeTokens } from '../theme/tokens';
@@ -61,6 +65,16 @@ export interface RecipeDetailScreenProps {
   allergenWarning?: string | null;
   /** Shows "(requires network)" beside the source and YouTube links. */
   linksNeedNetwork?: boolean;
+  /**
+   * 'search' (default): opened from S07, groups say what was selected. 'saved': opened from
+   * S11, nothing was selected, so no "Uses selected" group is shown.
+   */
+  matchContext?: MatchContext;
+  /**
+   * "Cook with this": show the compact shopping list (To buy, Check quantity) built from the same
+   * result, instead of the default groups.
+   */
+  shopping?: boolean;
 }
 
 const makeStyles = (t: ThemeTokens) =>
@@ -120,6 +134,9 @@ const makeStyles = (t: ThemeTokens) =>
       borderWidth: 1,
     },
     bannerText: { fontSize: 15, fontWeight: '700', color: t.warningText },
+    groups: { marginTop: 12 },
+    groupLine: { fontSize: 16, lineHeight: 23, color: t.primaryText, marginTop: 4 },
+    groupLabel: { fontWeight: '700' },
     lineCard: {
       backgroundColor: t.cardSurface,
       borderColor: t.cardBorder,
@@ -200,6 +217,8 @@ export default function RecipeDetailScreen({
   whyText,
   allergenWarning,
   linksNeedNetwork,
+  matchContext = 'search',
+  shopping = false,
 }: RecipeDetailScreenProps) {
   const { tokens } = useTheme();
   const styles = useMemo(() => makeStyles(tokens), [tokens]);
@@ -209,6 +228,14 @@ export default function RecipeDetailScreen({
   const [linkError, setLinkError] = useState<LinkKind | null>(null);
 
   const lines = useMemo(() => detailLineViews(result), [result]);
+  const groups: Array<{ key: string; label: string; items: string[] }> =
+    useMemo(
+      () =>
+        shopping
+          ? shoppingGroups(result)
+          : matchGroups(result, matchContext),
+      [result, matchContext, shopping],
+    );
   const hasSteps = recipe.steps.length > 0;
   const canStart = hasSteps && onStartCooking !== undefined;
   const resuming = canStart && resumeStep !== undefined && resumeStep > 0;
@@ -222,23 +249,30 @@ export default function RecipeDetailScreen({
 
   const openLink = useCallback(async (kind: LinkKind, url: string) => {
     setLinkError(null);
+    // SEC-02B: checked again right before the system is asked, whatever the caller passed.
+    const safe = safeHttpsURL(url);
+    if (safe === null) {
+      setLinkError(kind);
+      return;
+    }
     try {
       // Honest failure: if the system says it cannot open the link, we say so too.
-      const can = await Linking.canOpenURL(url);
+      const can = await Linking.canOpenURL(safe);
       if (!can) {
         setLinkError(kind);
         return;
       }
-      await Linking.openURL(url);
+      await Linking.openURL(safe);
     } catch {
       setLinkError(kind);
     }
   }, []);
 
-  const sourceURL = isWebURL(recipe.sourceURL) ? recipe.sourceURL.trim() : null;
-  const youtubeURL = isWebURL(recipe.youtubeURL)
-    ? recipe.youtubeURL.trim()
-    : null;
+  // SEC-02B: only https links with a real host are offered; anything else is hidden (also in old saved copies).
+  const sourceURL = safeHttpsURL(recipe.sourceURL);
+  const youtubeURL = safeHttpsURL(recipe.youtubeURL);
+  const sourceLinkHidden =
+    sourceURL === null && (recipe.sourceURL ?? '').trim() !== '';
 
   return (
     <View style={styles.screen} testID="recipe-detail-screen">
@@ -333,6 +367,27 @@ export default function RecipeDetailScreen({
           <Text style={styles.bannerText}>{ALLERGEN_PERSISTENT_NOTE}</Text>
         </View>
 
+        {groups.length > 0 ? (
+          <View style={styles.groups} testID="detail-groups">
+            {groups.map(g => (
+              <Text
+                key={g.key}
+                style={styles.groupLine}
+                testID={`detail-group-${g.key}`}
+              >
+                <Text style={styles.groupLabel}>{g.label}: </Text>
+                {g.items.join(
+                  g.key === 'missing' ||
+                    g.key === 'optional' ||
+                    g.key === 'toBuy' ||
+                    g.key === 'check'
+                    ? '; '
+                    : ', ',
+                )}
+              </Text>
+            ))}
+          </View>
+        ) : null}
         <Text
           style={styles.section}
           accessibilityRole="header"
@@ -398,6 +453,15 @@ export default function RecipeDetailScreen({
         <Text style={styles.sourceName} testID="detail-source">
           Source: {recipe.sourceName}
         </Text>
+        {recipe.attribution ? (
+          <View testID="detail-credits">
+            {creditLines(recipe.attribution).map((line, i) => (
+              <Text key={i} style={styles.plain} testID={`detail-credit-${i}`}>
+                {line}
+              </Text>
+            ))}
+          </View>
+        ) : null}
         {sourceURL ? (
           <Pressable
             accessibilityRole="link"
@@ -417,7 +481,7 @@ export default function RecipeDetailScreen({
           </Pressable>
         ) : (
           <Text style={styles.plain} testID="detail-no-source-link">
-            {NO_SOURCE_LINK_TEXT}
+            {sourceLinkHidden ? INSECURE_SOURCE_LINK_TEXT : NO_SOURCE_LINK_TEXT}
           </Text>
         )}
         {linkError === 'source' ? (

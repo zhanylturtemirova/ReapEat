@@ -72,6 +72,9 @@ export default function FridgeScreen({ navigation }: Props) {
         onBackToReal={fridge.showReal}
         onRetry={fridge.retry}
         onCook={() => navigation.navigate('Cook')}
+        onCookWith={item =>
+          navigation.navigate('Cook', { cookWithLotId: item.id })
+        }
         onAdd={() => setAdding(true)}
         onOpenItem={openItem}
         onOpenSettings={() => setSettingsOpen(true)}

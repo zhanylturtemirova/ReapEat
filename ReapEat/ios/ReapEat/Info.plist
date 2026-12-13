@@ -35,8 +35,12 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>ReapEat uses the camera to photograph your ingredients and product labels.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Debug builds only: the Cooking Line demo listens to your spoken cooking commands.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Debug builds only: the Cooking Line demo turns your spoken cooking commands into text.</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
