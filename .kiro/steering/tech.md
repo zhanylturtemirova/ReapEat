@@ -77,7 +77,7 @@ Confirmed by 31 live requests on 2026-11-26 from the Mac (`ReapEat/docs/feasibil
 
 Known gaps:
 - No servings, no cooking time, no allergens, no nutrition. The first version shows none of them and does no scaling (author decision 2026-11-26).
-- Measures are free text ("3 tbsp", "Bunch", "3 400g Cans", "pinch", "2" with no unit).
+- Measures are free text ("3 tbsp", "Bunch", "3 400g Cans", "pinch", "2" with no unit). A bare number is pcs only for a product on the draft countable list (`src/domain/countableProducts.ts`), otherwise an unknown quantity; "2 eggs" is pcs (rules in `recipe-rules.md`).
 - One ingredient per search. Intersecting several ingredients happens in the app.
 - English names only. TheMealDB needs "milk", not "Vollmilch", and a German product name returns nothing. No translation exists (open question Q16).
 

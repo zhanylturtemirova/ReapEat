@@ -38,9 +38,14 @@ Duplicate recipe lines: TheMealDB can repeat a name (Parmesan twice). Lines with
 Implemented 2026-11-26 as the author's proposal Q11. The author has not confirmed it. Never treat these silently as "available" or as "missing". Each gets its own visible state.
 
 - A product absent from the available inventory is **missing** and counted, even when the recipe line has no usable quantity. The line keeps its unknown quantity.
-- A product present, with a recipe quantity that cannot be compared, is flagged **"quantity not verified"** (state `quantityNotVerified`). It is not counted as missing and not claimed as enough. This covers a line without a usable quantity ("Bunch", "pinch", "to taste", "2" with no unit) and a unit from another family than the stock (g against pcs, tbsp against ml).
+- A product present, with a recipe quantity that cannot be compared, is flagged **"quantity not verified"** (state `quantityNotVerified`). It is not counted as missing and not claimed as enough. This covers a line without a usable quantity ("Bunch", "pinch", "to taste", a bare number such as "2" for a product that is not on the countable list) and a unit from another family than the stock (g against pcs, tbsp against ml).
 - If the same position has one verified shortfall, the position is missing and counted, even when another of its lines is unverified.
-- Units are compared inside one family only: g and kg (mass), ml and l (volume), counts (pcs). Every other unit word compares only with the same word. There is no conversion across families (no density, no spoon sizes).
+- Units are compared inside one family only: mass (mg, g, kg, lb), volume (ml, l) and counts (pcs). A pound is mass by definition (453.59237 g). Every other unit word (cup, tbsp, tsp, clove, can and so on) compares only with the same word. There is no conversion across families: no density, no spoon or cup sizes. **oz is never converted**, because it can be a weight or a fluid ounce.
+- `RecipeIngredient.equivalents` holds only amounts the SOURCE states ("1 cup (240 ml)" gives `[{240, 'ml'}]`). TheMealDB gives none. `evaluate()` compares the main measure when the stock has its family; otherwise the first stated equivalent whose family the stock has (`MatchedLine.usedEquivalent`, `comparedWith`). Otherwise the line is `quantityNotVerified` with `unverifiedReason`: `noQuantity` ("no amount given") or `unitNotComparable` ("recipe in cup, your stock in g; no equivalent given", or "...; stated equivalent 240 ml does not match your stock"). Neither reason counts toward N.
+- "To taste", "pinch" and similar lines are required with an unknown quantity, never optional. Only an explicit "optional" in the source takes a position out of N. The original line text (`measureText`) is always kept.
+- A short line shows the shortfall as "need 2 pcs, have 1 pcs, short by 1 pcs", with "(compared using source equivalent 240 ml)" when an equivalent was used. Saved recipes keep `equivalents`; `parseStoredRecipe` rejects an equivalent without a positive finite quantity and a non-empty unit.
+- **Count rule (owner decision, list is a draft awaiting owner review).** An explicit count word is pcs for any product: "2 eggs", "3 large eggs" (the words after the number are the product's own name, with size words ignored), "2 pieces". A bare number, or a number with only a size word ("2", "3 Large"), is pcs ONLY when the product is on the reviewed countable list in `src/domain/countableProducts.ts` (`COUNTABLE_PRODUCT_NAMES`, `isCountableProduct`; 28 normalised names, whole-name match; garlic and cloves are deliberately not on it). Otherwise the quantity is unknown: the line has no quantity and, with the product in stock, `unverifiedReason` `noQuantity`. `parseMeasure(text, productName)` applies it when TheMealDB lines are mapped; `lineAmount()` in `recipeMatching.ts` applies it to a stored line with a quantity and no unit (also used by S10 `usageProposal.ts`). A stored line with an explicit unit "pcs" is trusted as written. The original `measureText` is always kept.
+- The measure parser reads "1/2", "1 1/2", "½ ¼ ¾ ⅓ ⅔" and "1½". Ranges ("1 to 2", "1½-2") and free text ("to taste") return null.
 - A shortfall of any size counts once. A product whose only lots are expired is missing and shown with "Your lot: Use by date has passed".
 
 ## Pantry staples
@@ -54,6 +59,30 @@ The user toggle decides (default on, decided in requirement B5). The first Setti
 - TheMealDB gives no allergen data, so every ingredient from it is "unknown". With the rule above, every TheMealDB recipe carries the warning. How known allergens are derived from ingredient names is not decided. Do not invent a keyword map without asking.
 - Allergy filter keys (Settings, `src/domain/allergens.ts`, since 2026-12-02): `UserPreferences.allergyFilter` holds plain lower-case strings; the matcher compares them with `normalizeIngredientName` on both sides, so "Peanuts" and "peanut" are one allergen. The 14 EU allergens use these keys: `gluten` (label "Cereals containing gluten"), `crustaceans`, `eggs`, `fish`, `peanuts`, `soy`, `milk`, `tree nuts`, `celery`, `mustard`, `sesame`, `sulphites`, `lupin`, `molluscs`. A custom allergen is trimmed and lower-cased (at most 40 characters, no duplicates). Nothing but the user's own action removes an entry. Settings always shows two texts: "Reap & Eat never says a recipe is allergy-safe..." and "TheMealDB ... provides no allergen data, so this filter cannot remove any recipe yet." Both are true today: no TheMealDB recipe carries known allergens.
 - Never call a result "allergy-safe". Only the one negated sentence in Settings may contain the words.
+
+## Optional ingredients (since 2026-12-07, owner rule)
+
+- `RecipeIngredient.optional?: boolean`. Only an explicit "optional" in the source (the line, its heading or its parent line) sets it; "to taste" or "if desired" alone do not. Absent or false means required: TheMealDB recipes and rows saved before the field keep the old behaviour.
+- `match()`: a position whose lines are all optional never adds to `missingCount`, missing or short; `MatchedLine.optional` marks it. One required line makes the whole position required.
+- Display: the group `Optional (not counted)` on S07 and S08 lists each optional position with "in your fridge", "not in your fridge", "not enough in your fridge", "pantry staple" or "quantity not verified". Optional positions are left out of Missing, the uses groups, the pantry note and the quantity-not-verified note. The S08 line says "Optional · …".
+- Saved copies keep the field (`parseStoredRecipe` rejects a non-boolean value); the local catalog keeps it.
+- Proven in Jest (`optionalIngredients.test.ts`, `MatchGroupsScreens.test.tsx`): Palatschinken with optional rum passes at N=0. Not checked visually on a simulator or phone.
+
+## Result groups (S07 card and S08, since 2026-12-06)
+
+Display only; matching, N and ranking are unchanged. Source: `matchGroups(result, context)` in `src/domain/recipeResultText.ts`, built from the line states of `match()` (each `MatchedLine` carries `selected`, set from the search's selected names). The UI never compares names again.
+
+- One entry per recipe position (lines with the same normalised name are one position).
+- `Uses selected`: a selected product whose lines are all `ok` (enough stock in a comparable unit).
+- `Also uses from your fridge`: a product that was not selected, lines all `ok`. Enough stock costs no N; the recipe stays in the results.
+- `Missing`: any `missing` or `short` line; the text is the shortfall from `missingItemTexts` ("Cheese: need 50 g, have 20 g, short 30 g"), each position once, expired Use by lots keep "Your lot: Use by date has passed".
+- Several lines of one product that together need more than the stock ("3 eggs" and "1 egg", have 2): one position, counted once. `IngredientShortfall.parts` holds each line's amount. The card's Missing entry and the S08 group say it once: "Eggs: need 4 pcs in total (3 pcs + 1 pcs), have 2 pcs, short by 2 pcs". On S08 the first short line carries that text; the other lines say "see the total above". A line that would fit alone (`MatchedLine.shortAlone === false`) shows "Part of a total shortage", not "Missing". A single short line keeps "need 2 pcs, have 1 pcs, short by 1 pcs".
+- A position with any `quantityNotVerified` line (unit not comparable, no usable quantity) is in no group: it stays in "Quantity not verified: ..." on the card and in the line state on S08, even if another line of it is `ok`.
+- `pantry` positions are in no group: "Not counted (pantry staples): ..." on the card, "Pantry staple assumed" on the S08 line.
+- Empty groups are hidden; "Missing: N ingredients" stays in the card's accessibility label.
+- Saved recipes opened from S11 (`matchContext="saved"`): `In your fridge` and `Missing`. There was no selection, so no "Uses selected" or "Also uses" group.
+
+Verified by commands only (Jest, tsc, lint: `src/domain/__tests__/matchGroups.test.ts`, `src/screens/__tests__/MatchGroupsScreens.test.tsx`). Not verified visually: layout, Dynamic Type and VoiceOver reading of the group lines on the simulator or a phone.
 
 ## Search batches (S07, since 2026-12-02)
 
